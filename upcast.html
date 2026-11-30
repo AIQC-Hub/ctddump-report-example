@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-78a54c79.js";
+            window.path_to_searchindex_js = "searchindex-3afa518a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-0cb9b218.js"></script>
@@ -203,6 +203,35 @@
 <tr><td>Mediterranean Sea: Near Real Time, global product (GL)</td><td>dropped</td><td>118</td><td>5,740</td><td>275</td><td>0</td><td>5,740</td><td>2,616,204</td><td>14</td><td>14</td></tr>
 <tr><td>Mediterranean Sea: CORA reanalysis</td><td>dropped</td><td>118</td><td>5,745</td><td>318</td><td>0</td><td>5,745</td><td>2,617,000</td><td>18</td><td>250</td></tr>
 <tr><td>All products</td><td></td><td>3,187</td><td>11,485</td><td>1,289</td><td>43</td><td>11,485</td><td>5,380,426</td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="direction-marks"><a class="header" href="#direction-marks">Direction marks</a></h2>
+<p>The direction mark of every source record (<code>DIRECTION</code>: A ascending, D descending, U unknown), over whole files before the QC and region filters. A mark disagrees with the stored pressures when an A record is stored going down (its last pressure deeper than its first) or a D record going up. The marks are reported only: which pass of a full cast is kept is decided from the pressures. Products that share source files (the global NRT files feed every region they visit) count those records in each, so the rows are not summed.</p>
+<ul>
+<li>File: <code>report/convert/upcast/nrt_ar_ar.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/nrt_ar_gl.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/cora_ar.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/nrt_bo_bo.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/cora_bo.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/nrt_mo_mo.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/nrt_mo_gl.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/cora_mo.direction.tsv</code></li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Product</th><th>Records</th><th>A</th><th>D</th><th>U</th><th>None</th><th>A stored down</th><th>% of A</th><th>D stored up</th><th>% of D</th></tr>
+</thead>
+<tbody>
+<tr><td>Arctic Ocean: Near Real Time, regional product (AR)</td><td>358,351</td><td>0</td><td>0</td><td>0</td><td>358,351</td><td>0</td><td></td><td>0</td><td></td></tr>
+<tr><td>Arctic Ocean: Near Real Time, global product (GL)</td><td>753,991</td><td>16,760</td><td>597,641</td><td>138,937</td><td>653</td><td>11,135</td><td>66.4%</td><td>14</td><td>&lt;0.1%</td></tr>
+<tr><td>Arctic Ocean: CORA reanalysis</td><td>502,841</td><td>0</td><td>0</td><td>0</td><td>502,841</td><td>0</td><td></td><td>0</td><td></td></tr>
+<tr><td>Baltic Sea: Near Real Time, regional product (BO)</td><td>113,277</td><td>0</td><td>0</td><td>0</td><td>113,277</td><td>0</td><td></td><td>0</td><td></td></tr>
+<tr><td>Baltic Sea: CORA reanalysis</td><td>234,621</td><td>0</td><td>0</td><td>0</td><td>234,621</td><td>0</td><td></td><td>0</td><td></td></tr>
+<tr><td>Mediterranean Sea: Near Real Time, regional product (MO)</td><td>1,655</td><td>84</td><td>505</td><td>0</td><td>1,066</td><td>84</td><td>100.0%</td><td>0</td><td>0.0%</td></tr>
+<tr><td>Mediterranean Sea: Near Real Time, global product (GL)</td><td>433,306</td><td>26,057</td><td>342,785</td><td>64,462</td><td>2</td><td>14,148</td><td>54.3%</td><td>14</td><td>&lt;0.1%</td></tr>
+<tr><td>Mediterranean Sea: CORA reanalysis</td><td>100,158</td><td>0</td><td>0</td><td>0</td><td>100,158</td><td>0</td><td></td><td>0</td><td></td></tr>
 </tbody>
 </table>
 </div>

@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-78a54c79.js";
+            window.path_to_searchindex_js = "searchindex-3afa518a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-0cb9b218.js"></script>
@@ -185,7 +185,7 @@ a pressure value are dropped. Every count on these pages is taken from data
 in that order. See
 <a href="https://aiqc-hub.github.io/ctddump/output-schema.html#row-order-and-numbering">Row order and numbering</a>.</p>
 <p>Regions in this build: arctic baltic mediterranean.</p>
-<p>Generated on 2026-11-29 from <code>summary</code>.</p>
+<p>Generated on 2026-11-30 from <code>summary</code>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="arctic-ocean-near-real-time-regional-product-ar"><a class="header" href="#arctic-ocean-near-real-time-regional-product-ar">Arctic Ocean: Near Real Time, regional product (AR)</a></h1>
 <blockquote>
@@ -262,6 +262,25 @@ in that order. See
 <tr><td>of which non-monotonic</td><td>0</td><td>0.0%</td></tr>
 <tr><td>Platforms with such profiles</td><td>0</td><td>0.0%</td></tr>
 <tr><td>Files with such profiles</td><td>0</td><td>0.0%</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="direction-marks"><a class="header" href="#direction-marks">Direction marks</a></h2>
+<p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
+<ul>
+<li>File: <code>report/convert/upcast/nrt_ar_ar.direction.tsv</code></li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Mark</th><th>Records</th><th>Share</th></tr>
+</thead>
+<tbody>
+<tr><td>A (ascending)</td><td>0</td><td>0.0%</td></tr>
+<tr><td>D (descending)</td><td>0</td><td>0.0%</td></tr>
+<tr><td>U (unknown)</td><td>0</td><td>0.0%</td></tr>
+<tr><td>None</td><td>358,351</td><td>100.0%</td></tr>
+<tr><td>All records</td><td>358,351</td><td></td></tr>
 </tbody>
 </table>
 </div>
@@ -594,6 +613,61 @@ in that order. See
 <tr><td>CGBV</td><td>167</td><td>2.1%</td><td>0</td><td>167</td><td>1971-05-10</td><td>1990-10-10</td></tr>
 <tr><td>CGDG</td><td>70</td><td>0.4%</td><td>0</td><td>70</td><td>1974-03-31</td><td>1998-06-06</td></tr>
 <tr><td>MJPX9</td><td>41</td><td>1.2%</td><td>0</td><td>41</td><td>1997-08-12</td><td>2007-05-12</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="direction-marks-1"><a class="header" href="#direction-marks-1">Direction marks</a></h2>
+<p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
+<ul>
+<li>File: <code>report/convert/upcast/nrt_ar_gl.direction.tsv</code></li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Mark</th><th>Records</th><th>Share</th></tr>
+</thead>
+<tbody>
+<tr><td>A (ascending)</td><td>16,760</td><td>2.2%</td></tr>
+<tr><td>D (descending)</td><td>597,641</td><td>79.3%</td></tr>
+<tr><td>U (unknown)</td><td>138,937</td><td>18.4%</td></tr>
+<tr><td>None</td><td>653</td><td>0.1%</td></tr>
+<tr><td>All records</td><td>753,991</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Marks against the stored pressures</strong></p>
+<p>Each mark against the stored order. “Disagree” is the A records stored going down and the D records stored going up, as a share of the records with that mark.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Mark</th><th>Records</th><th>Stored down</th><th>Stored up</th><th>Flat</th><th>No pressure</th><th>Disagree</th><th>Share</th></tr>
+</thead>
+<tbody>
+<tr><td>A (ascending)</td><td>16,760</td><td>11,135</td><td>5,620</td><td>5</td><td>0</td><td>11,135</td><td>66.4%</td></tr>
+<tr><td>D (descending)</td><td>597,641</td><td>596,906</td><td>14</td><td>721</td><td>0</td><td>14</td><td>&lt;0.1%</td></tr>
+<tr><td>U (unknown)</td><td>138,937</td><td>126,190</td><td>0</td><td>12,747</td><td>0</td><td></td><td></td></tr>
+<tr><td>None</td><td>653</td><td>8</td><td>0</td><td>645</td><td>0</td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Platforms</strong></p>
+<p>The platforms with the most records whose mark disagrees with the stored order, at most 10; every platform is in the direction report.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Platform</th><th>A</th><th>A stored down</th><th>A stored up</th><th>D</th><th>D stored up</th></tr>
+</thead>
+<tbody>
+<tr><td>FMCY</td><td>4,625</td><td>3,451</td><td>1,174</td><td>6,328</td><td>0</td></tr>
+<tr><td>FABB</td><td>3,383</td><td>3,383</td><td>0</td><td>4,960</td><td>0</td></tr>
+<tr><td>FNCM</td><td>5,475</td><td>3,261</td><td>2,214</td><td>11,477</td><td>0</td></tr>
+<tr><td>FATU</td><td>664</td><td>664</td><td>0</td><td>1,980</td><td>0</td></tr>
+<tr><td>DBFR</td><td>113</td><td>113</td><td>0</td><td>1,294</td><td>0</td></tr>
+<tr><td>GBKY</td><td>92</td><td>92</td><td>0</td><td>13,825</td><td>0</td></tr>
+<tr><td>WYN4084</td><td>36</td><td>36</td><td>0</td><td>2,560</td><td>0</td></tr>
+<tr><td>DBKV</td><td>35</td><td>35</td><td>0</td><td>6,186</td><td>0</td></tr>
+<tr><td>62677</td><td>22</td><td>22</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>FNFP</td><td>790</td><td>19</td><td>766</td><td>15,801</td><td>1</td></tr>
 </tbody>
 </table>
 </div>
@@ -979,6 +1053,25 @@ in that order. See
 <tr><td>TFJA</td><td>4</td><td>0.2%</td><td>0</td><td>4</td><td>1996-11-01</td><td>2004-11-21</td></tr>
 <tr><td>UKUR</td><td>3</td><td>6.1%</td><td>0</td><td>3</td><td>1960-09-08</td><td>1960-12-29</td></tr>
 <tr><td>EXO10539</td><td>2</td><td>1.6%</td><td>0</td><td>2</td><td>1964-04-04</td><td>1965-09-04</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="direction-marks-2"><a class="header" href="#direction-marks-2">Direction marks</a></h2>
+<p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
+<ul>
+<li>File: <code>report/convert/upcast/cora_ar.direction.tsv</code></li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Mark</th><th>Records</th><th>Share</th></tr>
+</thead>
+<tbody>
+<tr><td>A (ascending)</td><td>0</td><td>0.0%</td></tr>
+<tr><td>D (descending)</td><td>0</td><td>0.0%</td></tr>
+<tr><td>U (unknown)</td><td>0</td><td>0.0%</td></tr>
+<tr><td>None</td><td>502,841</td><td>100.0%</td></tr>
+<tr><td>All records</td><td>502,841</td><td></td></tr>
 </tbody>
 </table>
 </div>
@@ -1371,6 +1464,25 @@ in that order. See
 </tbody>
 </table>
 </div>
+<h2 id="direction-marks-3"><a class="header" href="#direction-marks-3">Direction marks</a></h2>
+<p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
+<ul>
+<li>File: <code>report/convert/upcast/nrt_bo_bo.direction.tsv</code></li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Mark</th><th>Records</th><th>Share</th></tr>
+</thead>
+<tbody>
+<tr><td>A (ascending)</td><td>0</td><td>0.0%</td></tr>
+<tr><td>D (descending)</td><td>0</td><td>0.0%</td></tr>
+<tr><td>U (unknown)</td><td>0</td><td>0.0%</td></tr>
+<tr><td>None</td><td>113,277</td><td>100.0%</td></tr>
+<tr><td>All records</td><td>113,277</td><td></td></tr>
+</tbody>
+</table>
+</div>
 <h2 id="cleaning-3"><a class="header" href="#cleaning-3">Cleaning</a></h2>
 <p>Stages that drop whole profiles that are unusable or out of scope, and the upcast levels of full casts. They run in the order below, each on the output of the previous one, so the counts fall monotonically.</p>
 <h3 id="drop-bad-qc-3"><a class="header" href="#drop-bad-qc-3">Drop bad QC</a></h3>
@@ -1759,6 +1871,25 @@ in that order. See
 </tbody>
 </table>
 </div>
+<h2 id="direction-marks-4"><a class="header" href="#direction-marks-4">Direction marks</a></h2>
+<p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
+<ul>
+<li>File: <code>report/convert/upcast/cora_bo.direction.tsv</code></li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Mark</th><th>Records</th><th>Share</th></tr>
+</thead>
+<tbody>
+<tr><td>A (ascending)</td><td>0</td><td>0.0%</td></tr>
+<tr><td>D (descending)</td><td>0</td><td>0.0%</td></tr>
+<tr><td>U (unknown)</td><td>0</td><td>0.0%</td></tr>
+<tr><td>None</td><td>234,621</td><td>100.0%</td></tr>
+<tr><td>All records</td><td>234,621</td><td></td></tr>
+</tbody>
+</table>
+</div>
 <h2 id="cleaning-4"><a class="header" href="#cleaning-4">Cleaning</a></h2>
 <p>Stages that drop whole profiles that are unusable or out of scope, and the upcast levels of full casts. They run in the order below, each on the output of the previous one, so the counts fall monotonically.</p>
 <h3 id="drop-bad-qc-4"><a class="header" href="#drop-bad-qc-4">Drop bad QC</a></h3>
@@ -2139,6 +2270,52 @@ in that order. See
 </tbody>
 </table>
 </div>
+<h2 id="direction-marks-5"><a class="header" href="#direction-marks-5">Direction marks</a></h2>
+<p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
+<ul>
+<li>File: <code>report/convert/upcast/nrt_mo_mo.direction.tsv</code></li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Mark</th><th>Records</th><th>Share</th></tr>
+</thead>
+<tbody>
+<tr><td>A (ascending)</td><td>84</td><td>5.1%</td></tr>
+<tr><td>D (descending)</td><td>505</td><td>30.5%</td></tr>
+<tr><td>U (unknown)</td><td>0</td><td>0.0%</td></tr>
+<tr><td>None</td><td>1,066</td><td>64.4%</td></tr>
+<tr><td>All records</td><td>1,655</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Marks against the stored pressures</strong></p>
+<p>Each mark against the stored order. “Disagree” is the A records stored going down and the D records stored going up, as a share of the records with that mark.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Mark</th><th>Records</th><th>Stored down</th><th>Stored up</th><th>Flat</th><th>No pressure</th><th>Disagree</th><th>Share</th></tr>
+</thead>
+<tbody>
+<tr><td>A (ascending)</td><td>84</td><td>84</td><td>0</td><td>0</td><td>0</td><td>84</td><td>100.0%</td></tr>
+<tr><td>D (descending)</td><td>505</td><td>505</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.0%</td></tr>
+<tr><td>None</td><td>1,066</td><td>1,051</td><td>15</td><td>0</td><td>0</td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Platforms</strong></p>
+<p>The platforms with the most records whose mark disagrees with the stored order, at most 10; every platform is in the direction report.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Platform</th><th>A</th><th>A stored down</th><th>A stored up</th><th>D</th><th>D stored up</th></tr>
+</thead>
+<tbody>
+<tr><td>HERAKLION</td><td>44</td><td>44</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>E1M3A</td><td>40</td><td>40</td><td>0</td><td>36</td><td>0</td></tr>
+</tbody>
+</table>
+</div>
 <h2 id="cleaning-5"><a class="header" href="#cleaning-5">Cleaning</a></h2>
 <p>Stages that drop whole profiles that are unusable or out of scope, and the upcast levels of full casts. They run in the order below, each on the output of the previous one, so the counts fall monotonically.</p>
 <h3 id="drop-bad-qc-5"><a class="header" href="#drop-bad-qc-5">Drop bad QC</a></h3>
@@ -2487,6 +2664,61 @@ in that order. See
 <tr><td>FNOY</td><td>226</td><td>5.6%</td><td>0</td><td>226</td><td>1972-02-21</td><td>1977-12-15</td></tr>
 <tr><td>FITA</td><td>163</td><td>5.8%</td><td>0</td><td>163</td><td>1972-01-19</td><td>1993-01-14</td></tr>
 <tr><td>FZVN</td><td>119</td><td>2.0%</td><td>2</td><td>117</td><td>1981-04-07</td><td>2012-03-11</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="direction-marks-6"><a class="header" href="#direction-marks-6">Direction marks</a></h2>
+<p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
+<ul>
+<li>File: <code>report/convert/upcast/nrt_mo_gl.direction.tsv</code></li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Mark</th><th>Records</th><th>Share</th></tr>
+</thead>
+<tbody>
+<tr><td>A (ascending)</td><td>26,057</td><td>6.0%</td></tr>
+<tr><td>D (descending)</td><td>342,785</td><td>79.1%</td></tr>
+<tr><td>U (unknown)</td><td>64,462</td><td>14.9%</td></tr>
+<tr><td>None</td><td>2</td><td>&lt;0.1%</td></tr>
+<tr><td>All records</td><td>433,306</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Marks against the stored pressures</strong></p>
+<p>Each mark against the stored order. “Disagree” is the A records stored going down and the D records stored going up, as a share of the records with that mark.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Mark</th><th>Records</th><th>Stored down</th><th>Stored up</th><th>Flat</th><th>No pressure</th><th>Disagree</th><th>Share</th></tr>
+</thead>
+<tbody>
+<tr><td>A (ascending)</td><td>26,057</td><td>14,148</td><td>11,900</td><td>9</td><td>0</td><td>14,148</td><td>54.3%</td></tr>
+<tr><td>D (descending)</td><td>342,785</td><td>342,458</td><td>14</td><td>313</td><td>0</td><td>14</td><td>&lt;0.1%</td></tr>
+<tr><td>U (unknown)</td><td>64,462</td><td>52,776</td><td>0</td><td>11,686</td><td>0</td><td></td><td></td></tr>
+<tr><td>None</td><td>2</td><td>2</td><td>0</td><td>0</td><td>0</td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Platforms</strong></p>
+<p>The platforms with the most records whose mark disagrees with the stored order, at most 10; every platform is in the direction report.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Platform</th><th>A</th><th>A stored down</th><th>A stored up</th><th>D</th><th>D stored up</th></tr>
+</thead>
+<tbody>
+<tr><td>FMCY</td><td>4,625</td><td>3,451</td><td>1,174</td><td>6,328</td><td>0</td></tr>
+<tr><td>FABB</td><td>3,383</td><td>3,383</td><td>0</td><td>4,960</td><td>0</td></tr>
+<tr><td>FNCM</td><td>5,475</td><td>3,261</td><td>2,214</td><td>11,477</td><td>0</td></tr>
+<tr><td>FYCR</td><td>1,675</td><td>1,675</td><td>0</td><td>1,391</td><td>0</td></tr>
+<tr><td>61858C</td><td>902</td><td>901</td><td>0</td><td>2,184</td><td>0</td></tr>
+<tr><td>FATU</td><td>664</td><td>664</td><td>0</td><td>1,980</td><td>0</td></tr>
+<tr><td>EDSV</td><td>240</td><td>240</td><td>0</td><td>2,862</td><td>0</td></tr>
+<tr><td>DBCK</td><td>198</td><td>198</td><td>0</td><td>495</td><td>0</td></tr>
+<tr><td>FNGB</td><td>71</td><td>71</td><td>0</td><td>1,440</td><td>0</td></tr>
+<tr><td>FITA</td><td>48</td><td>48</td><td>0</td><td>2,600</td><td>0</td></tr>
 </tbody>
 </table>
 </div>
@@ -2880,6 +3112,25 @@ in that order. See
 </tbody>
 </table>
 </div>
+<h2 id="direction-marks-7"><a class="header" href="#direction-marks-7">Direction marks</a></h2>
+<p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
+<ul>
+<li>File: <code>report/convert/upcast/cora_mo.direction.tsv</code></li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Mark</th><th>Records</th><th>Share</th></tr>
+</thead>
+<tbody>
+<tr><td>A (ascending)</td><td>0</td><td>0.0%</td></tr>
+<tr><td>D (descending)</td><td>0</td><td>0.0%</td></tr>
+<tr><td>U (unknown)</td><td>0</td><td>0.0%</td></tr>
+<tr><td>None</td><td>100,158</td><td>100.0%</td></tr>
+<tr><td>All records</td><td>100,158</td><td></td></tr>
+</tbody>
+</table>
+</div>
 <h2 id="cleaning-7"><a class="header" href="#cleaning-7">Cleaning</a></h2>
 <p>Stages that drop whole profiles that are unusable or out of scope, and the upcast levels of full casts. They run in the order below, each on the output of the previous one, so the counts fall monotonically.</p>
 <h3 id="drop-bad-qc-7"><a class="header" href="#drop-bad-qc-7">Drop bad QC</a></h3>
@@ -3199,6 +3450,35 @@ in that order. See
 <tr><td>Mediterranean Sea: Near Real Time, global product (GL)</td><td>dropped</td><td>118</td><td>5,740</td><td>275</td><td>0</td><td>5,740</td><td>2,616,204</td><td>14</td><td>14</td></tr>
 <tr><td>Mediterranean Sea: CORA reanalysis</td><td>dropped</td><td>118</td><td>5,745</td><td>318</td><td>0</td><td>5,745</td><td>2,617,000</td><td>18</td><td>250</td></tr>
 <tr><td>All products</td><td></td><td>3,187</td><td>11,485</td><td>1,289</td><td>43</td><td>11,485</td><td>5,380,426</td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="direction-marks-8"><a class="header" href="#direction-marks-8">Direction marks</a></h2>
+<p>The direction mark of every source record (<code>DIRECTION</code>: A ascending, D descending, U unknown), over whole files before the QC and region filters. A mark disagrees with the stored pressures when an A record is stored going down (its last pressure deeper than its first) or a D record going up. The marks are reported only: which pass of a full cast is kept is decided from the pressures. Products that share source files (the global NRT files feed every region they visit) count those records in each, so the rows are not summed.</p>
+<ul>
+<li>File: <code>report/convert/upcast/nrt_ar_ar.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/nrt_ar_gl.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/cora_ar.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/nrt_bo_bo.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/cora_bo.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/nrt_mo_mo.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/nrt_mo_gl.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/cora_mo.direction.tsv</code></li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Product</th><th>Records</th><th>A</th><th>D</th><th>U</th><th>None</th><th>A stored down</th><th>% of A</th><th>D stored up</th><th>% of D</th></tr>
+</thead>
+<tbody>
+<tr><td>Arctic Ocean: Near Real Time, regional product (AR)</td><td>358,351</td><td>0</td><td>0</td><td>0</td><td>358,351</td><td>0</td><td></td><td>0</td><td></td></tr>
+<tr><td>Arctic Ocean: Near Real Time, global product (GL)</td><td>753,991</td><td>16,760</td><td>597,641</td><td>138,937</td><td>653</td><td>11,135</td><td>66.4%</td><td>14</td><td>&lt;0.1%</td></tr>
+<tr><td>Arctic Ocean: CORA reanalysis</td><td>502,841</td><td>0</td><td>0</td><td>0</td><td>502,841</td><td>0</td><td></td><td>0</td><td></td></tr>
+<tr><td>Baltic Sea: Near Real Time, regional product (BO)</td><td>113,277</td><td>0</td><td>0</td><td>0</td><td>113,277</td><td>0</td><td></td><td>0</td><td></td></tr>
+<tr><td>Baltic Sea: CORA reanalysis</td><td>234,621</td><td>0</td><td>0</td><td>0</td><td>234,621</td><td>0</td><td></td><td>0</td><td></td></tr>
+<tr><td>Mediterranean Sea: Near Real Time, regional product (MO)</td><td>1,655</td><td>84</td><td>505</td><td>0</td><td>1,066</td><td>84</td><td>100.0%</td><td>0</td><td>0.0%</td></tr>
+<tr><td>Mediterranean Sea: Near Real Time, global product (GL)</td><td>433,306</td><td>26,057</td><td>342,785</td><td>64,462</td><td>2</td><td>14,148</td><td>54.3%</td><td>14</td><td>&lt;0.1%</td></tr>
+<tr><td>Mediterranean Sea: CORA reanalysis</td><td>100,158</td><td>0</td><td>0</td><td>0</td><td>100,158</td><td>0</td><td></td><td>0</td><td></td></tr>
 </tbody>
 </table>
 </div>

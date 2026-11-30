@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-78a54c79.js";
+            window.path_to_searchindex_js = "searchindex-3afa518a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-0cb9b218.js"></script>
@@ -271,6 +271,25 @@
 <tr><td>TFJA</td><td>4</td><td>0.2%</td><td>0</td><td>4</td><td>1996-11-01</td><td>2004-11-21</td></tr>
 <tr><td>UKUR</td><td>3</td><td>6.1%</td><td>0</td><td>3</td><td>1960-09-08</td><td>1960-12-29</td></tr>
 <tr><td>EXO10539</td><td>2</td><td>1.6%</td><td>0</td><td>2</td><td>1964-04-04</td><td>1965-09-04</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="direction-marks"><a class="header" href="#direction-marks">Direction marks</a></h2>
+<p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
+<ul>
+<li>File: <code>report/convert/upcast/cora_ar.direction.tsv</code></li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Mark</th><th>Records</th><th>Share</th></tr>
+</thead>
+<tbody>
+<tr><td>A (ascending)</td><td>0</td><td>0.0%</td></tr>
+<tr><td>D (descending)</td><td>0</td><td>0.0%</td></tr>
+<tr><td>U (unknown)</td><td>0</td><td>0.0%</td></tr>
+<tr><td>None</td><td>502,841</td><td>100.0%</td></tr>
+<tr><td>All records</td><td>502,841</td><td></td></tr>
 </tbody>
 </table>
 </div>
