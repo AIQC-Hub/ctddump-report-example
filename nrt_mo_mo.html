@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-ee5ebb9c.js";
+            window.path_to_searchindex_js = "searchindex-3afa518a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-0cb9b218.js"></script>
@@ -263,6 +263,52 @@
 <tbody>
 <tr><td>29SO</td><td>27</td><td>2.5%</td><td>0</td><td>27</td><td>2015-11-28</td><td>2017-07-03</td></tr>
 <tr><td>EABV</td><td>2</td><td>0.8%</td><td>0</td><td>2</td><td>2014-05-27</td><td>2014-11-27</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="direction-marks"><a class="header" href="#direction-marks">Direction marks</a></h2>
+<p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
+<ul>
+<li>File: <code>report/convert/upcast/nrt_mo_mo.direction.tsv</code></li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Mark</th><th>Records</th><th>Share</th></tr>
+</thead>
+<tbody>
+<tr><td>A (ascending)</td><td>84</td><td>5.1%</td></tr>
+<tr><td>D (descending)</td><td>505</td><td>30.5%</td></tr>
+<tr><td>U (unknown)</td><td>0</td><td>0.0%</td></tr>
+<tr><td>None</td><td>1,066</td><td>64.4%</td></tr>
+<tr><td>All records</td><td>1,655</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Marks against the stored pressures</strong></p>
+<p>Each mark against the stored order. “Disagree” is the A records stored going down and the D records stored going up, as a share of the records with that mark.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Mark</th><th>Records</th><th>Stored down</th><th>Stored up</th><th>Flat</th><th>No pressure</th><th>Disagree</th><th>Share</th></tr>
+</thead>
+<tbody>
+<tr><td>A (ascending)</td><td>84</td><td>84</td><td>0</td><td>0</td><td>0</td><td>84</td><td>100.0%</td></tr>
+<tr><td>D (descending)</td><td>505</td><td>505</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.0%</td></tr>
+<tr><td>None</td><td>1,066</td><td>1,051</td><td>15</td><td>0</td><td>0</td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Platforms</strong></p>
+<p>The platforms with the most records whose mark disagrees with the stored order, at most 10; every platform is in the direction report.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Platform</th><th>A</th><th>A stored down</th><th>A stored up</th><th>D</th><th>D stored up</th></tr>
+</thead>
+<tbody>
+<tr><td>HERAKLION</td><td>44</td><td>44</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>E1M3A</td><td>40</td><td>40</td><td>0</td><td>36</td><td>0</td></tr>
 </tbody>
 </table>
 </div>
