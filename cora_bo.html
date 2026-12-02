@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-3afa518a.js";
+            window.path_to_searchindex_js = "searchindex-83a410a5.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-0cb9b218.js"></script>
@@ -201,7 +201,7 @@
 </table>
 </div>
 <h2 id="conversion"><a class="header" href="#conversion">Conversion</a></h2>
-<p>Counts after converting the source NetCDF files to Parquet and merging them into one file. The merge sorts each profile’s observations by increasing pressure and drops observations without a pressure value (a profile with no pressure at all is dropped with them). Full down-and-up casts are still whole here: their upcasts are marked before the merge and dropped during cleaning (see Drop upcasts). No other profile is dropped yet. These are the “original” numbers every later stage is compared against.</p>
+<p>Counts after converting the source NetCDF files to Parquet and merging them into one file. The merge sorts each profile’s observations by increasing pressure and drops observations without a pressure value (a profile with no pressure at all is dropped with them). The upcast of a full down-and-up cast, found in the stored order before the merge, is kept apart as a profile of its own (see Mark passes). No other profile is dropped yet. These are the “original” numbers every later stage is compared against.</p>
 <ul>
 <li>File: <code>report/convert/cora_bo.parquet.tsv</code></li>
 </ul>
@@ -212,7 +212,7 @@
 </thead>
 <tbody>
 <tr><td>Platforms</td><td>907</td></tr>
-<tr><td>Profiles</td><td>230,250</td></tr>
+<tr><td>Profiles</td><td>230,337</td></tr>
 <tr><td>Observations</td><td>19,103,053</td></tr>
 </tbody>
 </table>
@@ -307,7 +307,7 @@
 </thead>
 <tbody>
 <tr><td>Platforms</td><td>640</td><td>70.6%</td><td>29.4%</td></tr>
-<tr><td>Profiles</td><td>188,780</td><td>82.0%</td><td>18.0%</td></tr>
+<tr><td>Profiles</td><td>188,846</td><td>82.0%</td><td>18.0%</td></tr>
 <tr><td>Observations</td><td>17,100,067</td><td>89.5%</td><td>10.5%</td></tr>
 </tbody>
 </table>
@@ -324,7 +324,7 @@
 </thead>
 <tbody>
 <tr><td>Platforms</td><td>640</td><td>70.6%</td><td>29.4%</td></tr>
-<tr><td>Profiles</td><td>188,780</td><td>82.0%</td><td>18.0%</td></tr>
+<tr><td>Profiles</td><td>188,846</td><td>82.0%</td><td>18.0%</td></tr>
 <tr><td>Observations</td><td>17,100,067</td><td>89.5%</td><td>10.5%</td></tr>
 </tbody>
 </table>
@@ -344,14 +344,16 @@
 </tbody>
 </table>
 </div>
-<h3 id="drop-upcasts"><a class="header" href="#drop-upcasts">Drop upcasts</a></h3>
-<p>Full CTD casts, a downcast to depth followed by an upcast back to the surface. They are found in each file’s stored order before the merge sorts by pressure, which would interleave the two passes; this stage keeps the downcast and drops the upcast, every variable with its flags. It runs after the QC and region filters, so the counts are those of the data that is kept. A cast is found in one record (the levels after the deepest one form the upcast) or split over records of the same file, platform, time and position (the upcast records are dropped whole). Records with an upcast only are kept and sorted, since they are the only copy, and so is a whole cast whose temperature or salinity has valid values only in the upcast (dropping it would leave the profile without that variable, and <code>dropna</code> would drop it). A pass counts when it has at least the minimum number of levels and spans at least the minimum share of the record’s pressure range and the minimum number of decibars; everything else is sorted as before.</p>
+<h3 id="mark-passes"><a class="header" href="#mark-passes">Mark passes</a></h3>
+<p>Every profile is marked as a downcast, an upcast, or mixed: two or more passes of a cast in one profile, which sorting by pressure cannot make right. Mixed profiles are kept whole and only marked (the <code>cast_pass</code> and <code>mixed_by</code> columns); nothing is repaired. Three tests find them: the stored order of a source record goes down and up more than once (stored); many levels repeat a pressure with a different temperature (repeated pressures); or the sorted levels alternate between two smooth passes (interleaved passes). Full CTD casts, a downcast to depth followed by an upcast back to the surface, are found in each file’s stored order before the merge, which would interleave the two passes, and their upcast is kept apart as a profile of its own (or dropped, when the pipeline asks for it). A cast is found in one record (the levels after the deepest one form the upcast), split over records of the same file, platform, time and position, or, where the pressures cannot tell the passes apart, split by the records’ direction marks (A for the upcast). A cast stays whole, and mixed, when one of its passes would be left without the temperature or salinity the other has (dropping all-NA profiles would drop it). A pass counts when it has at least the minimum number of levels and spans at least the minimum share of the record’s pressure range and the minimum number of decibars. The stage runs after the QC and region filters, so the counts are those of the data that is kept.</p>
 <ul>
-<li>File: <code>report/clean/droppres/cora_bo.parquet.tsv</code></li>
-<li>File: <code>report/clean/droppres/cora_bo.summary.tsv</code></li>
+<li>File: <code>report/clean/markpass/cora_bo.parquet.tsv</code></li>
+<li>File: <code>report/clean/markpass/cora_bo.summary.tsv</code></li>
+<li>File: <code>report/clean/markpass/cora_bo.platforms.tsv</code></li>
+<li>File: <code>report/clean/markpass/cora_bo.casts.summary.tsv</code></li>
 <li>File: <code>report/convert/upcast/cora_bo.summary.tsv</code></li>
-<li>File: <code>report/clean/droppres/cora_bo.profiles.tsv</code></li>
-<li>File: <code>report/clean/droppres/cora_bo.platforms.tsv</code></li>
+<li>File: <code>report/clean/markpass/cora_bo.casts.profiles.tsv</code></li>
+<li>File: <code>report/clean/markpass/cora_bo.casts.platforms.tsv</code></li>
 </ul>
 <div class="table-wrapper">
 <table>
@@ -360,8 +362,47 @@
 </thead>
 <tbody>
 <tr><td>Platforms</td><td>640</td><td>70.6%</td><td>29.4%</td></tr>
-<tr><td>Profiles</td><td>188,780</td><td>82.0%</td><td>18.0%</td></tr>
-<tr><td>Observations</td><td>16,978,521</td><td>88.9%</td><td>11.1%</td></tr>
+<tr><td>Profiles</td><td>188,846</td><td>82.0%</td><td>18.0%</td></tr>
+<tr><td>Observations</td><td>17,100,067</td><td>89.5%</td><td>10.5%</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Profiles by pass</strong></p>
+<p>Profiles by mark after this stage. A mixed profile can be found by more than one test, so the test counts can add up to more than the mixed profiles.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Mark</th><th>Profiles</th><th>Share</th></tr>
+</thead>
+<tbody>
+<tr><td>Down</td><td>185,166</td><td>98.05%</td></tr>
+<tr><td>Up</td><td>171</td><td>0.09%</td></tr>
+<tr><td>Mixed</td><td>3,509</td><td>1.86%</td></tr>
+<tr><td>Mixed: stored order</td><td>2,342</td><td>1.24%</td></tr>
+<tr><td>Mixed: repeated pressures</td><td>386</td><td>0.20%</td></tr>
+<tr><td>Mixed: interleaved passes</td><td>947</td><td>0.50%</td></tr>
+<tr><td>All profiles</td><td>188,846</td><td>100.00%</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Platforms with mixed profiles</strong></p>
+<p>The platforms with the most mixed profiles, at most 10; every up and mixed profile, with the tests’ measures, is in the marks report.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Platform</th><th>Profiles</th><th>Up</th><th>Mixed</th><th>Stored order</th><th>Repeated pressures</th><th>Interleaved</th></tr>
+</thead>
+<tbody>
+<tr><td>EXO13346</td><td>11,148</td><td>0</td><td>284</td><td>0</td><td>227</td><td>57</td></tr>
+<tr><td>OXBH</td><td>536</td><td>3</td><td>235</td><td>166</td><td>2</td><td>69</td></tr>
+<tr><td>58GD</td><td>6,469</td><td>32</td><td>225</td><td>225</td><td>0</td><td>0</td></tr>
+<tr><td>OHLV</td><td>6,831</td><td>19</td><td>94</td><td>83</td><td>0</td><td>11</td></tr>
+<tr><td>DMU403</td><td>177</td><td>0</td><td>84</td><td>84</td><td>0</td><td>0</td></tr>
+<tr><td>DMU925</td><td>180</td><td>0</td><td>83</td><td>83</td><td>0</td><td>1</td></tr>
+<tr><td>DMU935</td><td>162</td><td>0</td><td>83</td><td>83</td><td>0</td><td>0</td></tr>
+<tr><td>DMU954</td><td>177</td><td>1</td><td>83</td><td>83</td><td>0</td><td>0</td></tr>
+<tr><td>DMU905</td><td>166</td><td>0</td><td>82</td><td>82</td><td>0</td><td>0</td></tr>
+<tr><td>DMU939</td><td>182</td><td>0</td><td>82</td><td>82</td><td>0</td><td>1</td></tr>
 </tbody>
 </table>
 </div>
@@ -371,27 +412,28 @@
 <tr><th>Metric</th><th>Value</th></tr>
 </thead>
 <tbody>
-<tr><td>Upcasts</td><td>dropped</td></tr>
+<tr><td>Upcasts</td><td>kept, as profiles of their own</td></tr>
 <tr><td>Minimum levels per pass</td><td>5</td></tr>
 <tr><td>Minimum rise (share of the pressure range)</td><td>0.5</td></tr>
 <tr><td>Minimum rise (dbar)</td><td>5</td></tr>
 <tr><td>Full casts in one record</td><td>1,847</td></tr>
 <tr><td>Casts split over records</td><td>0</td></tr>
 <tr><td>Groups with upcast records only (kept)</td><td>162</td></tr>
+<tr><td>Casts split by direction marks</td><td>0</td></tr>
 <tr><td>Casts kept whole (temperature or salinity only in the upcast)</td><td>17</td></tr>
-<tr><td>Upcast records dropped</td><td>0</td></tr>
-<tr><td>Upcast levels dropped</td><td>121,546</td></tr>
+<tr><td>Upcast records kept apart</td><td>0</td></tr>
+<tr><td>Upcast levels kept apart</td><td>121,546</td></tr>
 <tr><td>Platforms with such casts</td><td>172</td></tr>
 <tr><td>Files with such casts</td><td>678</td></tr>
 </tbody>
 </table>
 </div>
 <p><strong>By case</strong></p>
-<p>The casts by how they were found. “Records” counts the source records of these casts, “Kept” and “Dropped” their levels. An upcast-only group, and a cast kept whole, drop nothing.</p>
+<p>The casts by how they were found. “Records” counts the source records of these casts, “Upcast records” those that form the upcast on their own, and the levels are split between the downcast and the upcast. An upcast-only group, and a cast kept whole, have no separate upcast.</p>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Case</th><th>Casts</th><th>Records</th><th>Records dropped</th><th>Levels kept</th><th>Levels dropped</th></tr>
+<tr><th>Case</th><th>Casts</th><th>Records</th><th>Upcast records</th><th>Downcast levels</th><th>Upcast levels</th></tr>
 </thead>
 <tbody>
 <tr><td>Full cast in one record</td><td>1,847</td><td>1,847</td><td>0</td><td>154,122</td><td>121,546</td></tr>
@@ -401,11 +443,11 @@
 </table>
 </div>
 <p><strong>Largest casts</strong></p>
-<p>The casts that lost the most levels, at most 10, for checking by hand: the source file, its records (dropped ones in the next column), the time, and the pressure range that was kept.</p>
+<p>The casts with the largest upcasts, at most 10, for checking by hand: the source file, its records (the upcast records in the next column), the time, and the pressure range of the downcast.</p>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>File</th><th>Records</th><th>Dropped</th><th>Time</th><th>Case</th><th>Kept</th><th>Dropped levels</th><th>Pressure kept (dbar)</th></tr>
+<tr><th>File</th><th>Records</th><th>Upcast records</th><th>Time</th><th>Case</th><th>Downcast levels</th><th>Upcast levels</th><th>Downcast pressure (dbar)</th></tr>
 </thead>
 <tbody>
 <tr><td>CO_DMQCGL01_20200701_PR_CT</td><td>4</td><td></td><td>2020-07-01 12:04:00</td><td>one record</td><td>26</td><td>1,733</td><td>7.36 to 450.02</td></tr>
@@ -422,11 +464,11 @@
 </table>
 </div>
 <p><strong>Platforms</strong></p>
-<p>The platforms with the most levels dropped, at most 10; the full list, and every cast with its records, time and position, are in the upcast reports.</p>
+<p>The platforms with the most upcast levels, at most 10; the full list, and every cast with its records, time and position, are in the cast reports.</p>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Platform</th><th>In one record</th><th>Split</th><th>Upcast only</th><th>Kept whole</th><th>Levels dropped</th><th>First</th><th>Last</th></tr>
+<tr><th>Platform</th><th>In one record</th><th>Split</th><th>Upcast only</th><th>Kept whole</th><th>Upcast levels</th><th>First</th><th>Last</th></tr>
 </thead>
 <tbody>
 <tr><td>58GD</td><td>224</td><td>0</td><td>23</td><td>0</td><td>19,234</td><td>2020-03-07</td><td>2022-11-30</td></tr>
@@ -454,8 +496,8 @@
 </thead>
 <tbody>
 <tr><td>Platforms</td><td>639</td><td>70.5%</td><td>29.5%</td></tr>
-<tr><td>Profiles</td><td>187,257</td><td>81.3%</td><td>18.7%</td></tr>
-<tr><td>Observations</td><td>16,902,953</td><td>88.5%</td><td>11.5%</td></tr>
+<tr><td>Profiles</td><td>187,323</td><td>81.3%</td><td>18.7%</td></tr>
+<tr><td>Observations</td><td>17,024,499</td><td>89.1%</td><td>10.9%</td></tr>
 </tbody>
 </table>
 </div>
@@ -474,9 +516,9 @@
 </thead>
 <tbody>
 <tr><td>Platforms</td><td>639</td><td>70.5%</td><td>29.5%</td><td>639</td><td>100.0%</td><td>0.0%</td></tr>
-<tr><td>Profiles</td><td>187,257</td><td>81.3%</td><td>18.7%</td><td>187,257</td><td>100.0%</td><td>0.0%</td></tr>
-<tr><td>Observations</td><td>16,902,953</td><td>88.5%</td><td>11.5%</td><td>16,902,953</td><td>100.0%</td><td>0.0%</td></tr>
-<tr><td>Duplicate profiles</td><td>54,505</td><td>23.7%</td><td></td><td>187,257</td><td>29.1%</td><td></td></tr>
+<tr><td>Profiles</td><td>187,323</td><td>81.3%</td><td>18.7%</td><td>187,323</td><td>100.0%</td><td>0.0%</td></tr>
+<tr><td>Observations</td><td>17,024,499</td><td>89.1%</td><td>10.9%</td><td>17,024,499</td><td>100.0%</td><td>0.0%</td></tr>
+<tr><td>Duplicate profiles</td><td>54,491</td><td>23.7%</td><td></td><td>187,323</td><td>29.1%</td><td></td></tr>
 </tbody>
 </table>
 </div>
@@ -488,10 +530,10 @@
 <tr><th>Metric</th><th>Count</th><th>% of duplicates</th></tr>
 </thead>
 <tbody>
-<tr><td>Duplicate groups</td><td>11,095</td><td></td></tr>
-<tr><td>Duplicate profiles</td><td>23,898</td><td>43.8%</td></tr>
+<tr><td>Duplicate groups</td><td>11,094</td><td></td></tr>
+<tr><td>Duplicate profiles</td><td>23,896</td><td>43.9%</td></tr>
 <tr><td>Platforms</td><td>178</td><td></td></tr>
-<tr><td>Observations</td><td>1,940,567</td><td>49.7%</td></tr>
+<tr><td>Observations</td><td>1,942,650</td><td>49.7%</td></tr>
 </tbody>
 </table>
 </div>
@@ -503,10 +545,10 @@
 <tr><th>Metric</th><th>Count</th><th>% of duplicates</th></tr>
 </thead>
 <tbody>
-<tr><td>Duplicate groups</td><td>11,479</td><td></td></tr>
-<tr><td>Duplicate profiles</td><td>30,607</td><td>56.2%</td></tr>
+<tr><td>Duplicate groups</td><td>11,478</td><td></td></tr>
+<tr><td>Duplicate profiles</td><td>30,595</td><td>56.1%</td></tr>
 <tr><td>Platforms</td><td>277</td><td></td></tr>
-<tr><td>Observations</td><td>1,963,480</td><td>50.3%</td></tr>
+<tr><td>Observations</td><td>1,965,873</td><td>50.3%</td></tr>
 </tbody>
 </table>
 </div>
@@ -519,15 +561,15 @@
 </thead>
 <tbody>
 <tr><td>2</td><td>18,594</td><td>37,188</td><td>68.2%</td></tr>
-<tr><td>3</td><td>1,807</td><td>5,421</td><td>9.9%</td></tr>
+<tr><td>3</td><td>1,806</td><td>5,418</td><td>9.9%</td></tr>
 <tr><td>4</td><td>899</td><td>3,596</td><td>6.6%</td></tr>
 <tr><td>5</td><td>520</td><td>2,600</td><td>4.8%</td></tr>
 <tr><td>6</td><td>367</td><td>2,202</td><td>4.0%</td></tr>
 <tr><td>7</td><td>180</td><td>1,260</td><td>2.3%</td></tr>
 <tr><td>8</td><td>83</td><td>664</td><td>1.2%</td></tr>
-<tr><td>9</td><td>45</td><td>405</td><td>0.7%</td></tr>
-<tr><td>10</td><td>27</td><td>270</td><td>0.5%</td></tr>
-<tr><td>11+</td><td>52</td><td>899</td><td>1.6%</td></tr>
+<tr><td>9</td><td>44</td><td>396</td><td>0.7%</td></tr>
+<tr><td>10</td><td>28</td><td>280</td><td>0.5%</td></tr>
+<tr><td>11+</td><td>51</td><td>887</td><td>1.6%</td></tr>
 </tbody>
 </table>
 </div>
@@ -543,8 +585,8 @@
 </thead>
 <tbody>
 <tr><td>Platforms</td><td>631</td><td>69.6%</td><td>30.4%</td><td>639</td><td>98.7%</td><td>1.3%</td></tr>
-<tr><td>Profiles</td><td>155,326</td><td>67.5%</td><td>32.5%</td><td>187,257</td><td>82.9%</td><td>17.1%</td></tr>
-<tr><td>Observations</td><td>15,060,511</td><td>78.8%</td><td>21.2%</td><td>16,902,953</td><td>89.1%</td><td>10.9%</td></tr>
+<tr><td>Profiles</td><td>155,404</td><td>67.5%</td><td>32.5%</td><td>187,323</td><td>83.0%</td><td>17.0%</td></tr>
+<tr><td>Observations</td><td>15,180,192</td><td>79.5%</td><td>20.5%</td><td>17,024,499</td><td>89.2%</td><td>10.8%</td></tr>
 </tbody>
 </table>
 </div>
@@ -562,9 +604,9 @@
 </thead>
 <tbody>
 <tr><td>Platforms</td><td>631</td></tr>
-<tr><td>Profiles</td><td>155,326</td></tr>
+<tr><td>Profiles</td><td>155,404</td></tr>
 <tr><td>Profiles without a key</td><td>0</td></tr>
-<tr><td>Observations</td><td>15,060,511</td></tr>
+<tr><td>Observations</td><td>15,180,192</td></tr>
 </tbody>
 </table>
 </div>
@@ -576,7 +618,7 @@
 <tr><th>Compared with</th><th>Common platforms</th><th>Platform coverage</th><th>Matched profiles</th><th>Profile coverage</th><th>Same obs</th><th>Diff obs</th><th>Obs agreement</th></tr>
 </thead>
 <tbody>
-<tr><td>nrt_bo_bo</td><td>454</td><td>71.9%</td><td>49,642</td><td>32.0%</td><td>48,633</td><td>1,009</td><td>98.0%</td></tr>
+<tr><td>nrt_bo_bo</td><td>454</td><td>71.9%</td><td>49,665</td><td>32.0%</td><td>48,945</td><td>720</td><td>98.6%</td></tr>
 </tbody>
 </table>
 </div>
