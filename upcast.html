@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-3afa518a.js";
+            window.path_to_searchindex_js = "searchindex-83a410a5.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-0cb9b218.js"></script>
@@ -174,40 +174,40 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="full-casts-downcasts-kept-upcasts-dropped"><a class="header" href="#full-casts-downcasts-kept-upcasts-dropped">Full casts: downcasts kept, upcasts dropped</a></h1>
+                        <h1 id="full-casts-downcasts-and-upcasts"><a class="header" href="#full-casts-downcasts-and-upcasts">Full casts: downcasts and upcasts</a></h1>
 <h2 id="by-product"><a class="header" href="#by-product">By product</a></h2>
-<p>Full CTD casts in the cleaned data of every product: found in the source order of each file before the merge sorted it by pressure (<code>markpres</code>), and dropped after the QC and region filters (<code>droppres</code>), so the counts are those of the data that is kept. The downcast is kept and the upcast dropped: the levels after the deepest one for a cast in one record, the upcast records for a cast split over records of the same file, platform, time and position. Groups of upcast records only are kept and sorted, since they are the only copy, and so is a whole cast whose temperature or salinity has valid values only in the upcast. Each product’s own page breaks these down further.</p>
+<p>Full CTD casts in the cleaned data of every product: found in the source order of each file before the merge sorted it by pressure (<code>markpres</code>), and counted after the QC and region filters (<code>markpass</code>), so the counts are those of the data that is kept. The upcast is kept apart from the downcast, as a profile of its own, or dropped when the pipeline asks for it: the levels after the deepest one for a cast in one record, the upcast records for a cast split over records of the same file, platform, time and position, and the A records of a cast whose records the pressures cannot tell apart but the direction marks can. Groups of upcast records only are kept as upcasts, and a cast is kept whole (and marked mixed) when one of its passes would be left without the temperature or salinity the other has. Each product’s own page breaks these down further.</p>
 <ul>
-<li>File: <code>report/clean/droppres/nrt_ar_ar.summary.tsv</code></li>
-<li>File: <code>report/clean/droppres/nrt_ar_gl.summary.tsv</code></li>
-<li>File: <code>report/clean/droppres/cora_ar.summary.tsv</code></li>
-<li>File: <code>report/clean/droppres/nrt_bo_bo.summary.tsv</code></li>
-<li>File: <code>report/clean/droppres/cora_bo.summary.tsv</code></li>
-<li>File: <code>report/clean/droppres/nrt_mo_mo.summary.tsv</code></li>
-<li>File: <code>report/clean/droppres/nrt_mo_gl.summary.tsv</code></li>
-<li>File: <code>report/clean/droppres/cora_mo.summary.tsv</code></li>
+<li>File: <code>report/clean/markpass/nrt_ar_ar.casts.summary.tsv</code></li>
+<li>File: <code>report/clean/markpass/nrt_ar_gl.casts.summary.tsv</code></li>
+<li>File: <code>report/clean/markpass/cora_ar.casts.summary.tsv</code></li>
+<li>File: <code>report/clean/markpass/nrt_bo_bo.casts.summary.tsv</code></li>
+<li>File: <code>report/clean/markpass/cora_bo.casts.summary.tsv</code></li>
+<li>File: <code>report/clean/markpass/nrt_mo_mo.casts.summary.tsv</code></li>
+<li>File: <code>report/clean/markpass/nrt_mo_gl.casts.summary.tsv</code></li>
+<li>File: <code>report/clean/markpass/cora_mo.casts.summary.tsv</code></li>
 </ul>
 <p>Settings: at least 5 levels per pass, rising at least 0.5 of the record’s pressure range and at least 5 dbar.</p>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Product</th><th>Upcasts</th><th>In one record</th><th>Split</th><th>Upcast only</th><th>Kept whole</th><th>Records dropped</th><th>Levels dropped</th><th>Platforms</th><th>Files</th></tr>
+<tr><th>Product</th><th>Upcasts</th><th>In one record</th><th>Split</th><th>Upcast only</th><th>Kept whole</th><th>Upcast records</th><th>Upcast levels</th><th>Platforms</th><th>Files</th></tr>
 </thead>
 <tbody>
-<tr><td>Arctic Ocean: Near Real Time, regional product (AR)</td><td>dropped</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-<tr><td>Arctic Ocean: Near Real Time, global product (GL)</td><td>dropped</td><td>25</td><td>0</td><td>0</td><td>0</td><td>0</td><td>5,917</td><td>7</td><td>7</td></tr>
-<tr><td>Arctic Ocean: CORA reanalysis</td><td>dropped</td><td>79</td><td>0</td><td>453</td><td>0</td><td>0</td><td>6,325</td><td>13</td><td>531</td></tr>
-<tr><td>Baltic Sea: Near Real Time, regional product (BO)</td><td>dropped</td><td>1,000</td><td>0</td><td>68</td><td>26</td><td>0</td><td>13,434</td><td>68</td><td>68</td></tr>
-<tr><td>Baltic Sea: CORA reanalysis</td><td>dropped</td><td>1,847</td><td>0</td><td>162</td><td>17</td><td>0</td><td>121,546</td><td>172</td><td>678</td></tr>
-<tr><td>Mediterranean Sea: Near Real Time, regional product (MO)</td><td>dropped</td><td>0</td><td>0</td><td>13</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
-<tr><td>Mediterranean Sea: Near Real Time, global product (GL)</td><td>dropped</td><td>118</td><td>5,740</td><td>275</td><td>0</td><td>5,740</td><td>2,616,204</td><td>14</td><td>14</td></tr>
-<tr><td>Mediterranean Sea: CORA reanalysis</td><td>dropped</td><td>118</td><td>5,745</td><td>318</td><td>0</td><td>5,745</td><td>2,617,000</td><td>18</td><td>250</td></tr>
-<tr><td>All products</td><td></td><td>3,187</td><td>11,485</td><td>1,289</td><td>43</td><td>11,485</td><td>5,380,426</td><td></td><td></td></tr>
+<tr><td>Arctic Ocean: Near Real Time, regional product (AR)</td><td>kept apart</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Arctic Ocean: Near Real Time, global product (GL)</td><td>kept apart</td><td>25</td><td>0</td><td>0</td><td>0</td><td>0</td><td>5,917</td><td>7</td><td>7</td></tr>
+<tr><td>Arctic Ocean: CORA reanalysis</td><td>kept apart</td><td>79</td><td>0</td><td>453</td><td>0</td><td>0</td><td>6,325</td><td>13</td><td>531</td></tr>
+<tr><td>Baltic Sea: Near Real Time, regional product (BO)</td><td>kept apart</td><td>1,000</td><td>0</td><td>68</td><td>26</td><td>0</td><td>13,434</td><td>68</td><td>68</td></tr>
+<tr><td>Baltic Sea: CORA reanalysis</td><td>kept apart</td><td>1,847</td><td>0</td><td>162</td><td>17</td><td>0</td><td>121,546</td><td>172</td><td>678</td></tr>
+<tr><td>Mediterranean Sea: Near Real Time, regional product (MO)</td><td>kept apart</td><td>0</td><td>0</td><td>13</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>Mediterranean Sea: Near Real Time, global product (GL)</td><td>kept apart</td><td>118</td><td>5,740</td><td>275</td><td>0</td><td>5,747</td><td>2,627,444</td><td>15</td><td>15</td></tr>
+<tr><td>Mediterranean Sea: CORA reanalysis</td><td>kept apart</td><td>118</td><td>5,745</td><td>318</td><td>0</td><td>5,745</td><td>2,617,000</td><td>18</td><td>250</td></tr>
+<tr><td>All products</td><td></td><td>3,187</td><td>11,485</td><td>1,289</td><td>43</td><td>11,492</td><td>5,391,666</td><td></td><td></td></tr>
 </tbody>
 </table>
 </div>
 <h2 id="direction-marks"><a class="header" href="#direction-marks">Direction marks</a></h2>
-<p>The direction mark of every source record (<code>DIRECTION</code>: A ascending, D descending, U unknown), over whole files before the QC and region filters. A mark disagrees with the stored pressures when an A record is stored going down (its last pressure deeper than its first) or a D record going up. The marks are reported only: which pass of a full cast is kept is decided from the pressures. Products that share source files (the global NRT files feed every region they visit) count those records in each, so the rows are not summed.</p>
+<p>The direction mark of every source record (<code>DIRECTION</code>: A ascending, D descending, U unknown), over whole files before the QC and region filters. A mark disagrees with the stored pressures when an A record is stored going down (its last pressure deeper than its first) or a D record going up. The pressures decide which records form a cast’s upcast; the marks decide only where the pressures cannot, splitting a group of D and A records stored the same way. Products that share source files (the global NRT files feed every region they visit) count those records in each, so the rows are not summed.</p>
 <ul>
 <li>File: <code>report/convert/upcast/nrt_ar_ar.direction.tsv</code></li>
 <li>File: <code>report/convert/upcast/nrt_ar_gl.direction.tsv</code></li>
@@ -244,7 +244,7 @@
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Changed</th><th>Levels</th><th>Rise</th><th>Floor (dbar)</th><th>In one record</th><th>Split</th><th>Upcast only</th><th>Kept whole</th><th>Records dropped</th><th>Levels dropped</th></tr>
+<tr><th>Changed</th><th>Levels</th><th>Rise</th><th>Floor (dbar)</th><th>In one record</th><th>Split</th><th>Upcast only</th><th>Kept whole</th><th>Upcast records</th><th>Upcast levels</th></tr>
 </thead>
 <tbody>
 <tr><td>default</td><td>5</td><td>0.5</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
@@ -262,7 +262,7 @@
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Changed</th><th>Levels</th><th>Rise</th><th>Floor (dbar)</th><th>In one record</th><th>Split</th><th>Upcast only</th><th>Kept whole</th><th>Records dropped</th><th>Levels dropped</th></tr>
+<tr><th>Changed</th><th>Levels</th><th>Rise</th><th>Floor (dbar)</th><th>In one record</th><th>Split</th><th>Upcast only</th><th>Kept whole</th><th>Upcast records</th><th>Upcast levels</th></tr>
 </thead>
 <tbody>
 <tr><td>default</td><td>5</td><td>0.5</td><td>5</td><td>176</td><td>4,539</td><td>1,075</td><td>1</td><td>4,539</td><td>2,317,832</td></tr>
@@ -279,7 +279,7 @@
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Changed</th><th>Levels</th><th>Rise</th><th>Floor (dbar)</th><th>In one record</th><th>Split</th><th>Upcast only</th><th>Kept whole</th><th>Records dropped</th><th>Levels dropped</th></tr>
+<tr><th>Changed</th><th>Levels</th><th>Rise</th><th>Floor (dbar)</th><th>In one record</th><th>Split</th><th>Upcast only</th><th>Kept whole</th><th>Upcast records</th><th>Upcast levels</th></tr>
 </thead>
 <tbody>
 <tr><td>default</td><td>5</td><td>0.5</td><td>5</td><td>79</td><td>0</td><td>453</td><td>0</td><td>0</td><td>6,325</td></tr>
@@ -296,7 +296,7 @@
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Changed</th><th>Levels</th><th>Rise</th><th>Floor (dbar)</th><th>In one record</th><th>Split</th><th>Upcast only</th><th>Kept whole</th><th>Records dropped</th><th>Levels dropped</th></tr>
+<tr><th>Changed</th><th>Levels</th><th>Rise</th><th>Floor (dbar)</th><th>In one record</th><th>Split</th><th>Upcast only</th><th>Kept whole</th><th>Upcast records</th><th>Upcast levels</th></tr>
 </thead>
 <tbody>
 <tr><td>default</td><td>5</td><td>0.5</td><td>5</td><td>1,000</td><td>0</td><td>69</td><td>26</td><td>0</td><td>13,434</td></tr>
@@ -313,7 +313,7 @@
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Changed</th><th>Levels</th><th>Rise</th><th>Floor (dbar)</th><th>In one record</th><th>Split</th><th>Upcast only</th><th>Kept whole</th><th>Records dropped</th><th>Levels dropped</th></tr>
+<tr><th>Changed</th><th>Levels</th><th>Rise</th><th>Floor (dbar)</th><th>In one record</th><th>Split</th><th>Upcast only</th><th>Kept whole</th><th>Upcast records</th><th>Upcast levels</th></tr>
 </thead>
 <tbody>
 <tr><td>default</td><td>5</td><td>0.5</td><td>5</td><td>2,174</td><td>0</td><td>197</td><td>18</td><td>0</td><td>140,499</td></tr>
@@ -330,7 +330,7 @@
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Changed</th><th>Levels</th><th>Rise</th><th>Floor (dbar)</th><th>In one record</th><th>Split</th><th>Upcast only</th><th>Kept whole</th><th>Records dropped</th><th>Levels dropped</th></tr>
+<tr><th>Changed</th><th>Levels</th><th>Rise</th><th>Floor (dbar)</th><th>In one record</th><th>Split</th><th>Upcast only</th><th>Kept whole</th><th>Upcast records</th><th>Upcast levels</th></tr>
 </thead>
 <tbody>
 <tr><td>default</td><td>5</td><td>0.5</td><td>5</td><td>0</td><td>0</td><td>13</td><td>0</td><td>0</td><td>0</td></tr>
@@ -348,7 +348,7 @@
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Changed</th><th>Levels</th><th>Rise</th><th>Floor (dbar)</th><th>In one record</th><th>Split</th><th>Upcast only</th><th>Kept whole</th><th>Records dropped</th><th>Levels dropped</th></tr>
+<tr><th>Changed</th><th>Levels</th><th>Rise</th><th>Floor (dbar)</th><th>In one record</th><th>Split</th><th>Upcast only</th><th>Kept whole</th><th>Upcast records</th><th>Upcast levels</th></tr>
 </thead>
 <tbody>
 <tr><td>default</td><td>5</td><td>0.5</td><td>5</td><td>177</td><td>10,707</td><td>1,185</td><td>0</td><td>10,707</td><td>3,570,460</td></tr>
@@ -366,7 +366,7 @@
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Changed</th><th>Levels</th><th>Rise</th><th>Floor (dbar)</th><th>In one record</th><th>Split</th><th>Upcast only</th><th>Kept whole</th><th>Records dropped</th><th>Levels dropped</th></tr>
+<tr><th>Changed</th><th>Levels</th><th>Rise</th><th>Floor (dbar)</th><th>In one record</th><th>Split</th><th>Upcast only</th><th>Kept whole</th><th>Upcast records</th><th>Upcast levels</th></tr>
 </thead>
 <tbody>
 <tr><td>default</td><td>5</td><td>0.5</td><td>5</td><td>118</td><td>5,762</td><td>323</td><td>0</td><td>5,762</td><td>2,629,135</td></tr>
