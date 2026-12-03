@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-ba78b18e.js";
+            window.path_to_searchindex_js = "searchindex-7c29a95d.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-0cb9b218.js"></script>
@@ -176,26 +176,21 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="ctddump-ctd-data-summary-reports"><a class="header" href="#ctddump-ctd-data-summary-reports">ctddump: CTD data summary reports</a></h1>
-<p>Summary reports produced by the <code>ctddump</code> pipeline, one page per
-(region, product) unit. Pick a report from the sidebar.</p>
-<p><strong>Observation order:</strong> when the converted files are merged
-(<code>ctddump concat convert</code>), each profile’s observations are sorted by
-increasing pressure and renumbered in that order, and observations without
-a pressure value are dropped. Every count on these pages is taken from data
-in that order. See
+<p>Summary reports from the <code>ctddump</code> pipeline, one page per region and
+product. Pick a report from the sidebar.</p>
+<p>All counts are on the merged files, where each profile is sorted by
+pressure and levels without a pressure are dropped. See
 <a href="https://aiqc-hub.github.io/ctddump/output-schema.html#row-order-and-numbering">Row order and numbering</a>.</p>
 <p>Regions in this build: arctic baltic mediterranean.</p>
 <p>Generated on 2026-12-03 from <code>summary</code>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="arctic-ocean-near-real-time-regional-product-ar"><a class="header" href="#arctic-ocean-near-real-time-regional-product-ar">Arctic Ocean: Near Real Time, regional product (AR)</a></h1>
 <blockquote>
-<p>Regional Near Real Time product. Each source file holds a single platform.</p>
+<p>The regional Near Real Time product. Each source file holds one platform.</p>
 </blockquote>
 <h2 id="file-summary"><a class="header" href="#file-summary">File summary</a></h2>
-<p>Coverage of the core measurement variables and the two profile-level QC flags across the source NetCDF files. A file counts as having one if the variable is present, regardless of how many of its values are valid. “Extra parameters” lists the non-core variables seen in any file.</p>
-<ul>
-<li>File: <code>report/header/nrt_ar_ar.yaml.tsv</code></li>
-</ul>
+<p>Which source files have the main variables and the profile QC flags. A file counts if it has the variable, even when all its values are missing. “Extra parameters” lists the other variables found.</p>
+<p>Files: <code>header/nrt_ar_ar.yaml.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -214,10 +209,8 @@ in that order. See
 </table>
 </div>
 <h2 id="conversion"><a class="header" href="#conversion">Conversion</a></h2>
-<p>Counts after converting the source NetCDF files to Parquet and merging them into one file. The merge sorts each profile’s observations by increasing pressure and drops observations without a pressure value (a profile with no pressure at all is dropped with them). The upcast of a full down-and-up cast, found in the stored order before the merge, is kept apart as a profile of its own (see Mark passes). No other profile is dropped yet. These are the “original” numbers every later stage is compared against.</p>
-<ul>
-<li>File: <code>report/convert/nrt_ar_ar.parquet.tsv</code></li>
-</ul>
+<p>Counts after converting the source files and merging them into one file. The merge sorts each profile by pressure and drops levels with no pressure. The upcast of a full down-and-up cast becomes a profile of its own (see Mark passes). Later stages are compared with these numbers.</p>
+<p>Files: <code>convert/nrt_ar_ar.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -231,7 +224,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Data mode</strong></p>
-<p>Observations per data mode for each parameter: real-time (R), adjusted in real time (A), or delayed mode (D), as recorded in the source files. Percentages are shares of all observations. Unknown counts observations with no data mode: a fill value in the source file, a file without data-mode information, or a parameter the file does not have.</p>
+<p>Observations by data mode for each parameter: real-time (R), adjusted (A) or delayed mode (D). Unknown means the file gives no data mode.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -245,10 +238,8 @@ in that order. See
 </table>
 </div>
 <h2 id="pressure-order"><a class="header" href="#pressure-order">Pressure order</a></h2>
-<p>Checks, before the merge, that pressure increases along each profile in the order the source file stores it. A profile is counted when its pressure steps down between two observations; missing pressures are skipped and a repeated pressure is fine. “Reversed” profiles are stored from the bottom up, which the merge’s sort by pressure puts right; “non-monotonic” ones go both up and down, which can mean loops, spikes or misplaced levels, and the sort hides them. Shares are of the profiles, platforms and files checked; profiles without any pressure are not checked (the merge drops them). Nothing is removed here.</p>
-<ul>
-<li>File: <code>report/convert/checkpres/nrt_ar_ar.summary.tsv</code></li>
-</ul>
+<p>Checks that pressure increases along each profile, in the order the file stores it. “Reversed” profiles are stored from the bottom up; sorting by pressure fixes them. “Non-monotonic” profiles go up and down, which can mean loops or spikes; sorting hides this. Nothing is removed here.</p>
+<p>Files: <code>convert/checkpres/nrt_ar_ar.summary.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -266,11 +257,8 @@ in that order. See
 </table>
 </div>
 <h2 id="direction-marks"><a class="header" href="#direction-marks">Direction marks</a></h2>
-<p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
-<ul>
-<li>File: <code>report/convert/upcast/nrt_ar_ar.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_ar_ar.direction_files.tsv</code></li>
-</ul>
+<p>The direction mark of each source record (A: going up, D: going down, U: unknown), compared with the order of its stored pressures. A mark disagrees when an A record is stored going down, or a D record going up. ctddump uses the marks only to split a full cast whose pressures cannot tell the passes apart. Counts cover whole source files, before any filter.</p>
+<p>Files: <code>convert/upcast/nrt_ar_ar.direction.tsv</code>, <code>convert/upcast/nrt_ar_ar.direction_files.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -287,7 +275,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Files</strong></p>
-<p>Source files with and without a direction variable. A record of a file with the variable can still hold the fill value in its cell.</p>
+<p>Source files with and without a direction variable. A file with the variable can still have records with a fill value.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -302,12 +290,10 @@ in that order. See
 </table>
 </div>
 <h2 id="cleaning"><a class="header" href="#cleaning">Cleaning</a></h2>
-<p>Stages that drop whole profiles that are unusable or out of scope, and the upcast levels of full casts. They run in the order below, each on the output of the previous one, so the counts fall monotonically.</p>
+<p>These stages drop profiles that are unusable or outside the region. Each runs on the output of the one before, so the counts never go up.</p>
 <h3 id="drop-bad-qc"><a class="header" href="#drop-bad-qc">Drop bad QC</a></h3>
-<p>Drops whole profiles whose profile-level quality flags are bad. A profile is kept only if both its time and position QC are good (flag 1) or absent. Many files ship no profile-level QC, and those profiles are kept.</p>
-<ul>
-<li>File: <code>report/clean/dropqc/nrt_ar_ar.parquet.tsv</code></li>
-</ul>
+<p>Drops profiles whose time or position QC flag is bad. Profiles with good flags (1) or no flags are kept.</p>
+<p>Files: <code>clean/dropqc/nrt_ar_ar.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -321,10 +307,8 @@ in that order. See
 </table>
 </div>
 <h3 id="filter-by-region"><a class="header" href="#filter-by-region">Filter by region</a></h3>
-<p>Keeps only the profiles whose position falls inside the region’s bounding box. A profile with a missing position counts as outside and is dropped.</p>
-<ul>
-<li>File: <code>report/clean/filter/nrt_ar_ar.parquet.tsv</code></li>
-</ul>
+<p>Keeps the profiles inside the region’s bounding box. Profiles with no position are dropped.</p>
+<p>Files: <code>clean/filter/nrt_ar_ar.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -338,7 +322,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Bounding box</strong></p>
-<p>Geographic extent of the profiles that survived the filter, in decimal degrees. The “Original” column, when present, is the extent of the converted data before any cleaning stage ran, so the two columns show how much the bounding box tightened. Profiles with a missing position are ignored.</p>
+<p>The area the kept profiles cover, in degrees. “Original” is the area before cleaning.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -353,14 +337,8 @@ in that order. See
 </table>
 </div>
 <h3 id="mark-passes"><a class="header" href="#mark-passes">Mark passes</a></h3>
-<p>Every profile is marked as a downcast, an upcast, or mixed: two or more passes of a cast in one profile, which sorting by pressure cannot make right. Mixed profiles are kept whole and only marked (the <code>cast_pass</code> and <code>mixed_by</code> columns); nothing is repaired. Three tests find them: the stored order of a source record goes down and up more than once (stored); many levels repeat a pressure with a different temperature (repeated pressures); or the sorted levels alternate between two smooth passes (interleaved passes). Full CTD casts, a downcast to depth followed by an upcast back to the surface, are found in each file’s stored order before the merge, which would interleave the two passes, and their upcast is kept apart as a profile of its own (or dropped, when the pipeline asks for it). A cast is found in one record (the levels after the deepest one form the upcast), split over records of the same file, platform, time and position, or, where the pressures cannot tell the passes apart, split by the records’ direction marks (A for the upcast). A cast stays whole, and mixed, when one of its passes would be left without the temperature or salinity the other has (dropping all-NA profiles would drop it). A pass counts when it has at least the minimum number of levels and spans at least the minimum share of the record’s pressure range and the minimum number of decibars. The stage runs after the QC and region filters, so the counts are those of the data that is kept.</p>
-<ul>
-<li>File: <code>report/clean/markpass/nrt_ar_ar.parquet.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_ar_ar.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_ar_ar.platforms.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_ar_ar.casts.summary.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_ar_ar.summary.tsv</code></li>
-</ul>
+<p>Marks each profile as down, up or mixed (two or more passes in one profile). Mixed profiles are kept, not fixed. The upcast of a full cast becomes a profile of its own.</p>
+<p>Files: <code>clean/markpass/nrt_ar_ar.parquet.tsv</code>, <code>clean/markpass/nrt_ar_ar.summary.tsv</code>, <code>clean/markpass/nrt_ar_ar.platforms.tsv</code>, <code>clean/markpass/nrt_ar_ar.casts.summary.tsv</code>, <code>convert/upcast/nrt_ar_ar.summary.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -374,7 +352,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Profiles by pass</strong></p>
-<p>Profiles by mark after this stage. A mixed profile can be found by more than one test, so the test counts can add up to more than the mixed profiles.</p>
+<p>Stored order: stored going down and up. Repeated pressures: same pressure, different values. Interleaved: zigzags between two passes. Two branches: two smooth lines. Dense: too many levels for the platform. A profile can fail several tests.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -394,7 +372,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Passes the direction marks do not describe</strong></p>
-<p>Profiles whose passes a user cannot tell apart from the file (<code>pass_severity</code>, <code>pass_reason</code>). Every mixed profile is an error: one direction mark per record cannot describe two passes, and the reason says how the file marks it (no direction variable, fill value, U, one A or D for several passes, several marks). A down or up profile is a warning when its rows carry several marks, when a down profile is marked A or an up profile D, or when an up profile has no A or D. A profile can have several reasons.</p>
+<p>Every mixed profile is an error. A down or up profile is a warning when its direction marks are wrong or missing.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -415,7 +393,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms with mixed profiles</strong></p>
-<p>The platforms with the most mixed profiles, at most 10; every up and mixed profile, with the tests’ measures, is in the marks report.</p>
+<p>The 10 platforms with the most mixed profiles.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -458,10 +436,8 @@ in that order. See
 </table>
 </div>
 <h3 id="drop-all-na-profiles"><a class="header" href="#drop-all-na-profiles">Drop all-NA profiles</a></h3>
-<p>Drops whole profiles that carry no valid measurement at all in any one of temperature, salinity, or pressure. A profile is kept only if each of the three has at least one valid observation.</p>
-<ul>
-<li>File: <code>report/clean/dropna/nrt_ar_ar.parquet.tsv</code></li>
-</ul>
+<p>Drops profiles with no valid temperature, no valid salinity, or no valid pressure.</p>
+<p>Files: <code>clean/dropna/nrt_ar_ar.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -475,13 +451,10 @@ in that order. See
 </table>
 </div>
 <h2 id="deduplication"><a class="header" href="#deduplication">Deduplication</a></h2>
-<p>Stages that find and remove profiles measuring the same time and place. Profiles match on date and rounded longitude/latitude. The platform is not part of the key, so duplicates are found across platforms as well as within one.</p>
+<p>These stages find profiles taken at the same time and place, and keep one of each. Profiles match on date and rounded position, across all platforms.</p>
 <h3 id="mark-duplicates"><a class="header" href="#mark-duplicates">Mark duplicates</a></h3>
-<p>Flags every profile that shares its (date, position) key with at least one other. Nothing is removed here, so the counts match the previous stage; “Duplicate profiles” is the pool the next stage picks a survivor from.</p>
-<ul>
-<li>File: <code>report/dedup/markdup/nrt_ar_ar.parquet.tsv</code></li>
-<li>File: <code>output/dedup/markdup/nrt_ar_ar.dups.tsv</code></li>
-</ul>
+<p>Marks every profile that shares its date and position with another. Nothing is removed here.</p>
+<p>Files: <code>dedup/markdup/nrt_ar_ar.parquet.tsv</code>, <code>dedup/markdup/nrt_ar_ar.dups.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -496,7 +469,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicates within a platform</strong></p>
-<p>Duplicate groups whose profiles all carry the same platform code: one platform reporting the same cast more than once. Percentages are shares of all duplicate profiles.</p>
+<p>Duplicates under one platform code: a platform reporting the same cast more than once.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -511,7 +484,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicates across platforms</strong></p>
-<p>Duplicate groups whose profiles carry two or more different platform codes: the same cast reaching the archive under more than one platform, typically via overlapping products. Percentages are shares of all duplicate profiles.</p>
+<p>Duplicates under different platform codes: the same cast stored under more than one code.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -526,7 +499,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicate group sizes</strong></p>
-<p>How many profiles each duplicate group holds. A group of 2 is a cast recorded twice; larger groups are the same cast repeated more often. Sizes above 10 are pooled into the final row.</p>
+<p>How many profiles each duplicate group holds. Groups larger than 10 are counted in the last row.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -547,10 +520,8 @@ in that order. See
 </table>
 </div>
 <h3 id="remove-duplicates"><a class="header" href="#remove-duplicates">Remove duplicates</a></h3>
-<p>Keeps one profile per duplicate key and drops the rest. The survivor is the profile with the most observations, with ties broken by first appearance. Profiles with no key (missing time or position) are never treated as duplicates and always survive.</p>
-<ul>
-<li>File: <code>report/dedup/dedup/nrt_ar_ar.parquet.tsv</code></li>
-</ul>
+<p>Keeps one profile of each duplicate group: the one with the most observations (the first one on a tie). Profiles with no time or position are always kept.</p>
+<p>Files: <code>dedup/dedup/nrt_ar_ar.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -564,13 +535,10 @@ in that order. See
 </table>
 </div>
 <h2 id="comparison"><a class="header" href="#comparison">Comparison</a></h2>
-<p>How this product compares with the other products covering the same region. Each other product is measured with this one as the reference: how many of this product’s platforms and profiles it also holds, with profiles matched on date and rounded longitude/latitude. Coverage is one-directional, so a product that contains this one covers it fully while this one covers only part of it.</p>
-<ul>
-<li>File: <code>report/compare/ar_nrt_vs_cora.tsv</code></li>
-<li>File: <code>report/compare/ar_nrt_vs_gl.tsv</code></li>
-</ul>
+<p>How much of this product the other products in the region also hold. Profiles match on date and rounded position. Coverage goes one way: a larger product can hold all of this one, while this one holds only part of it.</p>
+<p>Files: <code>compare/ar_nrt_vs_cora.tsv</code>, <code>compare/ar_nrt_vs_gl.tsv</code></p>
 <p><strong>This product</strong></p>
-<p>This product’s own totals, the denominators the coverage below is measured against. “Profiles without a key” have a missing time or position, so they can never be matched and are counted against coverage.</p>
+<p>The totals the shares below are based on. Profiles without a key have no time or position, so they never match.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -585,7 +553,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Coverage of other products</strong></p>
-<p>One row per other product. “Platform coverage” is the share of this product’s platforms the other also has; “Profile coverage” the share of its profiles. Among the profiles found in both, “Same obs” carry the same number of observations in each product and “Diff obs” differ, which separates the same profiles cleaned differently from genuinely different ones; “Obs agreement” is the share of matched profiles that are the same.</p>
+<p>One row per other product: the share of this product’s platforms and profiles it also has. Of the profiles in both, “Same obs” have the same number of observations in each product and “Diff obs” do not. “Obs agreement” is the share that are the same.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -600,13 +568,11 @@ in that order. See
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="arctic-ocean-near-real-time-global-product-gl"><a class="header" href="#arctic-ocean-near-real-time-global-product-gl">Arctic Ocean: Near Real Time, global product (GL)</a></h1>
 <blockquote>
-<p>Global (GL) Near Real Time product restricted to this region’s bounding box. It overlaps the regional product, so a profile can appear in both and duplicates are expected.</p>
+<p>The global Near Real Time product, cut to this region. It overlaps the regional product, so expect duplicates.</p>
 </blockquote>
 <h2 id="file-summary-1"><a class="header" href="#file-summary-1">File summary</a></h2>
-<p>Coverage of the core measurement variables and the two profile-level QC flags across the source NetCDF files. A file counts as having one if the variable is present, regardless of how many of its values are valid. “Extra parameters” lists the non-core variables seen in any file.</p>
-<ul>
-<li>File: <code>report/header/nrt_ar_gl.yaml.tsv</code></li>
-</ul>
+<p>Which source files have the main variables and the profile QC flags. A file counts if it has the variable, even when all its values are missing. “Extra parameters” lists the other variables found.</p>
+<p>Files: <code>header/nrt_ar_gl.yaml.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -625,10 +591,8 @@ in that order. See
 </table>
 </div>
 <h2 id="conversion-1"><a class="header" href="#conversion-1">Conversion</a></h2>
-<p>Counts after converting the source NetCDF files to Parquet and merging them into one file. The merge sorts each profile’s observations by increasing pressure and drops observations without a pressure value (a profile with no pressure at all is dropped with them). The upcast of a full down-and-up cast, found in the stored order before the merge, is kept apart as a profile of its own (see Mark passes). No other profile is dropped yet. These are the “original” numbers every later stage is compared against.</p>
-<ul>
-<li>File: <code>report/convert/nrt_ar_gl.parquet.tsv</code></li>
-</ul>
+<p>Counts after converting the source files and merging them into one file. The merge sorts each profile by pressure and drops levels with no pressure. The upcast of a full down-and-up cast becomes a profile of its own (see Mark passes). Later stages are compared with these numbers.</p>
+<p>Files: <code>convert/nrt_ar_gl.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -642,7 +606,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Data mode</strong></p>
-<p>Observations per data mode for each parameter: real-time (R), adjusted in real time (A), or delayed mode (D), as recorded in the source files. Percentages are shares of all observations. Unknown counts observations with no data mode: a fill value in the source file, a file without data-mode information, or a parameter the file does not have.</p>
+<p>Observations by data mode for each parameter: real-time (R), adjusted (A) or delayed mode (D). Unknown means the file gives no data mode.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -656,11 +620,8 @@ in that order. See
 </table>
 </div>
 <h2 id="pressure-order-1"><a class="header" href="#pressure-order-1">Pressure order</a></h2>
-<p>Checks, before the merge, that pressure increases along each profile in the order the source file stores it. A profile is counted when its pressure steps down between two observations; missing pressures are skipped and a repeated pressure is fine. “Reversed” profiles are stored from the bottom up, which the merge’s sort by pressure puts right; “non-monotonic” ones go both up and down, which can mean loops, spikes or misplaced levels, and the sort hides them. Shares are of the profiles, platforms and files checked; profiles without any pressure are not checked (the merge drops them). Nothing is removed here.</p>
-<ul>
-<li>File: <code>report/convert/checkpres/nrt_ar_gl.summary.tsv</code></li>
-<li>File: <code>report/convert/checkpres/nrt_ar_gl.platforms.tsv</code></li>
-</ul>
+<p>Checks that pressure increases along each profile, in the order the file stores it. “Reversed” profiles are stored from the bottom up; sorting by pressure fixes them. “Non-monotonic” profiles go up and down, which can mean loops or spikes; sorting hides this. Nothing is removed here.</p>
+<p>Files: <code>convert/checkpres/nrt_ar_gl.summary.tsv</code>, <code>convert/checkpres/nrt_ar_gl.platforms.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -678,7 +639,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms</strong></p>
-<p>The platforms with the most such profiles, at most 10; the full list, and every profile with its time and position, are in the pressure-order reports.</p>
+<p>The 10 platforms with the most such profiles. The pressure-order reports list them all.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -699,11 +660,8 @@ in that order. See
 </table>
 </div>
 <h2 id="direction-marks-1"><a class="header" href="#direction-marks-1">Direction marks</a></h2>
-<p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
-<ul>
-<li>File: <code>report/convert/upcast/nrt_ar_gl.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_ar_gl.direction_files.tsv</code></li>
-</ul>
+<p>The direction mark of each source record (A: going up, D: going down, U: unknown), compared with the order of its stored pressures. A mark disagrees when an A record is stored going down, or a D record going up. ctddump uses the marks only to split a full cast whose pressures cannot tell the passes apart. Counts cover whole source files, before any filter.</p>
+<p>Files: <code>convert/upcast/nrt_ar_gl.direction.tsv</code>, <code>convert/upcast/nrt_ar_gl.direction_files.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -720,7 +678,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Files</strong></p>
-<p>Source files with and without a direction variable. A record of a file with the variable can still hold the fill value in its cell.</p>
+<p>Source files with and without a direction variable. A file with the variable can still have records with a fill value.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -735,7 +693,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Marks against the stored pressures</strong></p>
-<p>Each mark against the stored order. “Disagree” is the A records stored going down and the D records stored going up, as a share of the records with that mark.</p>
+<p>Each mark against the stored order. “Disagree” is the share of A records stored going down, and of D records stored going up.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -751,7 +709,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms</strong></p>
-<p>The platforms with the most records whose mark disagrees with the stored order, at most 10; every platform is in the direction report.</p>
+<p>The 10 platforms with the most disagreeing records. The direction report lists them all.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -772,12 +730,10 @@ in that order. See
 </table>
 </div>
 <h2 id="cleaning-1"><a class="header" href="#cleaning-1">Cleaning</a></h2>
-<p>Stages that drop whole profiles that are unusable or out of scope, and the upcast levels of full casts. They run in the order below, each on the output of the previous one, so the counts fall monotonically.</p>
+<p>These stages drop profiles that are unusable or outside the region. Each runs on the output of the one before, so the counts never go up.</p>
 <h3 id="drop-bad-qc-1"><a class="header" href="#drop-bad-qc-1">Drop bad QC</a></h3>
-<p>Drops whole profiles whose profile-level quality flags are bad. A profile is kept only if both its time and position QC are good (flag 1) or absent. Many files ship no profile-level QC, and those profiles are kept.</p>
-<ul>
-<li>File: <code>report/clean/dropqc/nrt_ar_gl.parquet.tsv</code></li>
-</ul>
+<p>Drops profiles whose time or position QC flag is bad. Profiles with good flags (1) or no flags are kept.</p>
+<p>Files: <code>clean/dropqc/nrt_ar_gl.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -791,10 +747,8 @@ in that order. See
 </table>
 </div>
 <h3 id="filter-by-region-1"><a class="header" href="#filter-by-region-1">Filter by region</a></h3>
-<p>Keeps only the profiles whose position falls inside the region’s bounding box. A profile with a missing position counts as outside and is dropped.</p>
-<ul>
-<li>File: <code>report/clean/filter/nrt_ar_gl.parquet.tsv</code></li>
-</ul>
+<p>Keeps the profiles inside the region’s bounding box. Profiles with no position are dropped.</p>
+<p>Files: <code>clean/filter/nrt_ar_gl.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -808,7 +762,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Bounding box</strong></p>
-<p>Geographic extent of the profiles that survived the filter, in decimal degrees. The “Original” column, when present, is the extent of the converted data before any cleaning stage ran, so the two columns show how much the bounding box tightened. Profiles with a missing position are ignored.</p>
+<p>The area the kept profiles cover, in degrees. “Original” is the area before cleaning.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -823,16 +777,8 @@ in that order. See
 </table>
 </div>
 <h3 id="mark-passes-1"><a class="header" href="#mark-passes-1">Mark passes</a></h3>
-<p>Every profile is marked as a downcast, an upcast, or mixed: two or more passes of a cast in one profile, which sorting by pressure cannot make right. Mixed profiles are kept whole and only marked (the <code>cast_pass</code> and <code>mixed_by</code> columns); nothing is repaired. Three tests find them: the stored order of a source record goes down and up more than once (stored); many levels repeat a pressure with a different temperature (repeated pressures); or the sorted levels alternate between two smooth passes (interleaved passes). Full CTD casts, a downcast to depth followed by an upcast back to the surface, are found in each file’s stored order before the merge, which would interleave the two passes, and their upcast is kept apart as a profile of its own (or dropped, when the pipeline asks for it). A cast is found in one record (the levels after the deepest one form the upcast), split over records of the same file, platform, time and position, or, where the pressures cannot tell the passes apart, split by the records’ direction marks (A for the upcast). A cast stays whole, and mixed, when one of its passes would be left without the temperature or salinity the other has (dropping all-NA profiles would drop it). A pass counts when it has at least the minimum number of levels and spans at least the minimum share of the record’s pressure range and the minimum number of decibars. The stage runs after the QC and region filters, so the counts are those of the data that is kept.</p>
-<ul>
-<li>File: <code>report/clean/markpass/nrt_ar_gl.parquet.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_ar_gl.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_ar_gl.platforms.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_ar_gl.casts.summary.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_ar_gl.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_ar_gl.casts.profiles.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_ar_gl.casts.platforms.tsv</code></li>
-</ul>
+<p>Marks each profile as down, up or mixed (two or more passes in one profile). Mixed profiles are kept, not fixed. The upcast of a full cast becomes a profile of its own.</p>
+<p>Files: <code>clean/markpass/nrt_ar_gl.parquet.tsv</code>, <code>clean/markpass/nrt_ar_gl.summary.tsv</code>, <code>clean/markpass/nrt_ar_gl.platforms.tsv</code>, <code>clean/markpass/nrt_ar_gl.casts.summary.tsv</code>, <code>convert/upcast/nrt_ar_gl.summary.tsv</code>, <code>clean/markpass/nrt_ar_gl.casts.profiles.tsv</code>, <code>clean/markpass/nrt_ar_gl.casts.platforms.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -846,7 +792,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Profiles by pass</strong></p>
-<p>Profiles by mark after this stage. A mixed profile can be found by more than one test, so the test counts can add up to more than the mixed profiles.</p>
+<p>Stored order: stored going down and up. Repeated pressures: same pressure, different values. Interleaved: zigzags between two passes. Two branches: two smooth lines. Dense: too many levels for the platform. A profile can fail several tests.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -866,7 +812,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Passes the direction marks do not describe</strong></p>
-<p>Profiles whose passes a user cannot tell apart from the file (<code>pass_severity</code>, <code>pass_reason</code>). Every mixed profile is an error: one direction mark per record cannot describe two passes, and the reason says how the file marks it (no direction variable, fill value, U, one A or D for several passes, several marks). A down or up profile is a warning when its rows carry several marks, when a down profile is marked A or an up profile D, or when an up profile has no A or D. A profile can have several reasons.</p>
+<p>Every mixed profile is an error. A down or up profile is a warning when its direction marks are wrong or missing.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -887,7 +833,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms with mixed profiles</strong></p>
-<p>The platforms with the most mixed profiles, at most 10; every up and mixed profile, with the tests’ measures, is in the marks report.</p>
+<p>The 10 platforms with the most mixed profiles.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -930,7 +876,7 @@ in that order. See
 </table>
 </div>
 <p><strong>By case</strong></p>
-<p>The casts by how they were found. “Records” counts the source records of these casts, “Upcast records” those that form the upcast on their own, and the levels are split between the downcast and the upcast. An upcast-only group, and a cast kept whole, have no separate upcast.</p>
+<p>How the full casts were found.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -942,7 +888,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Largest casts</strong></p>
-<p>The casts with the largest upcasts, at most 10, for checking by hand: the source file, its records (the upcast records in the next column), the time, and the pressure range of the downcast.</p>
+<p>The 10 largest upcasts, to check by hand.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -963,7 +909,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms</strong></p>
-<p>The platforms with the most upcast levels, at most 10; the full list, and every cast with its records, time and position, are in the cast reports.</p>
+<p>The 10 platforms with the most upcast levels.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -981,10 +927,8 @@ in that order. See
 </table>
 </div>
 <h3 id="drop-all-na-profiles-1"><a class="header" href="#drop-all-na-profiles-1">Drop all-NA profiles</a></h3>
-<p>Drops whole profiles that carry no valid measurement at all in any one of temperature, salinity, or pressure. A profile is kept only if each of the three has at least one valid observation.</p>
-<ul>
-<li>File: <code>report/clean/dropna/nrt_ar_gl.parquet.tsv</code></li>
-</ul>
+<p>Drops profiles with no valid temperature, no valid salinity, or no valid pressure.</p>
+<p>Files: <code>clean/dropna/nrt_ar_gl.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -998,13 +942,10 @@ in that order. See
 </table>
 </div>
 <h2 id="deduplication-1"><a class="header" href="#deduplication-1">Deduplication</a></h2>
-<p>Stages that find and remove profiles measuring the same time and place. Profiles match on date and rounded longitude/latitude. The platform is not part of the key, so duplicates are found across platforms as well as within one.</p>
+<p>These stages find profiles taken at the same time and place, and keep one of each. Profiles match on date and rounded position, across all platforms.</p>
 <h3 id="mark-duplicates-1"><a class="header" href="#mark-duplicates-1">Mark duplicates</a></h3>
-<p>Flags every profile that shares its (date, position) key with at least one other. Nothing is removed here, so the counts match the previous stage; “Duplicate profiles” is the pool the next stage picks a survivor from.</p>
-<ul>
-<li>File: <code>report/dedup/markdup/nrt_ar_gl.parquet.tsv</code></li>
-<li>File: <code>output/dedup/markdup/nrt_ar_gl.dups.tsv</code></li>
-</ul>
+<p>Marks every profile that shares its date and position with another. Nothing is removed here.</p>
+<p>Files: <code>dedup/markdup/nrt_ar_gl.parquet.tsv</code>, <code>dedup/markdup/nrt_ar_gl.dups.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1019,7 +960,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicates within a platform</strong></p>
-<p>Duplicate groups whose profiles all carry the same platform code: one platform reporting the same cast more than once. Percentages are shares of all duplicate profiles.</p>
+<p>Duplicates under one platform code: a platform reporting the same cast more than once.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1034,7 +975,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicates across platforms</strong></p>
-<p>Duplicate groups whose profiles carry two or more different platform codes: the same cast reaching the archive under more than one platform, typically via overlapping products. Percentages are shares of all duplicate profiles.</p>
+<p>Duplicates under different platform codes: the same cast stored under more than one code.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1049,7 +990,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicate group sizes</strong></p>
-<p>How many profiles each duplicate group holds. A group of 2 is a cast recorded twice; larger groups are the same cast repeated more often. Sizes above 10 are pooled into the final row.</p>
+<p>How many profiles each duplicate group holds. Groups larger than 10 are counted in the last row.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1070,10 +1011,8 @@ in that order. See
 </table>
 </div>
 <h3 id="remove-duplicates-1"><a class="header" href="#remove-duplicates-1">Remove duplicates</a></h3>
-<p>Keeps one profile per duplicate key and drops the rest. The survivor is the profile with the most observations, with ties broken by first appearance. Profiles with no key (missing time or position) are never treated as duplicates and always survive.</p>
-<ul>
-<li>File: <code>report/dedup/dedup/nrt_ar_gl.parquet.tsv</code></li>
-</ul>
+<p>Keeps one profile of each duplicate group: the one with the most observations (the first one on a tie). Profiles with no time or position are always kept.</p>
+<p>Files: <code>dedup/dedup/nrt_ar_gl.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1087,13 +1026,10 @@ in that order. See
 </table>
 </div>
 <h2 id="comparison-1"><a class="header" href="#comparison-1">Comparison</a></h2>
-<p>How this product compares with the other products covering the same region. Each other product is measured with this one as the reference: how many of this product’s platforms and profiles it also holds, with profiles matched on date and rounded longitude/latitude. Coverage is one-directional, so a product that contains this one covers it fully while this one covers only part of it.</p>
-<ul>
-<li>File: <code>report/compare/ar_gl_vs_cora.tsv</code></li>
-<li>File: <code>report/compare/ar_nrt_vs_gl.tsv</code></li>
-</ul>
+<p>How much of this product the other products in the region also hold. Profiles match on date and rounded position. Coverage goes one way: a larger product can hold all of this one, while this one holds only part of it.</p>
+<p>Files: <code>compare/ar_gl_vs_cora.tsv</code>, <code>compare/ar_nrt_vs_gl.tsv</code></p>
 <p><strong>This product</strong></p>
-<p>This product’s own totals, the denominators the coverage below is measured against. “Profiles without a key” have a missing time or position, so they can never be matched and are counted against coverage.</p>
+<p>The totals the shares below are based on. Profiles without a key have no time or position, so they never match.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1108,7 +1044,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Coverage of other products</strong></p>
-<p>One row per other product. “Platform coverage” is the share of this product’s platforms the other also has; “Profile coverage” the share of its profiles. Among the profiles found in both, “Same obs” carry the same number of observations in each product and “Diff obs” differ, which separates the same profiles cleaned differently from genuinely different ones; “Obs agreement” is the share of matched profiles that are the same.</p>
+<p>One row per other product: the share of this product’s platforms and profiles it also has. Of the profiles in both, “Same obs” have the same number of observations in each product and “Diff obs” do not. “Obs agreement” is the share that are the same.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1123,13 +1059,11 @@ in that order. See
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="arctic-ocean-cora-reanalysis"><a class="header" href="#arctic-ocean-cora-reanalysis">Arctic Ocean: CORA reanalysis</a></h1>
 <blockquote>
-<p>CORA delayed-mode reanalysis. Source files hold many platforms each, and the profiles are re-processed rather than near real time.</p>
+<p>The CORA reanalysis: re-processed, delayed-mode data. Each source file holds many platforms.</p>
 </blockquote>
 <h2 id="file-summary-2"><a class="header" href="#file-summary-2">File summary</a></h2>
-<p>Coverage of the core measurement variables and the two profile-level QC flags across the source NetCDF files. A file counts as having one if the variable is present, regardless of how many of its values are valid. “Extra parameters” lists the non-core variables seen in any file.</p>
-<ul>
-<li>File: <code>report/header/cora_ar.yaml.tsv</code></li>
-</ul>
+<p>Which source files have the main variables and the profile QC flags. A file counts if it has the variable, even when all its values are missing. “Extra parameters” lists the other variables found.</p>
+<p>Files: <code>header/cora_ar.yaml.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1148,10 +1082,8 @@ in that order. See
 </table>
 </div>
 <h2 id="conversion-2"><a class="header" href="#conversion-2">Conversion</a></h2>
-<p>Counts after converting the source NetCDF files to Parquet and merging them into one file. The merge sorts each profile’s observations by increasing pressure and drops observations without a pressure value (a profile with no pressure at all is dropped with them). The upcast of a full down-and-up cast, found in the stored order before the merge, is kept apart as a profile of its own (see Mark passes). No other profile is dropped yet. These are the “original” numbers every later stage is compared against.</p>
-<ul>
-<li>File: <code>report/convert/cora_ar.parquet.tsv</code></li>
-</ul>
+<p>Counts after converting the source files and merging them into one file. The merge sorts each profile by pressure and drops levels with no pressure. The upcast of a full down-and-up cast becomes a profile of its own (see Mark passes). Later stages are compared with these numbers.</p>
+<p>Files: <code>convert/cora_ar.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1165,7 +1097,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Data mode</strong></p>
-<p>Observations per data mode for each parameter: real-time (R), adjusted in real time (A), or delayed mode (D), as recorded in the source files. Percentages are shares of all observations. Unknown counts observations with no data mode: a fill value in the source file, a file without data-mode information, or a parameter the file does not have.</p>
+<p>Observations by data mode for each parameter: real-time (R), adjusted (A) or delayed mode (D). Unknown means the file gives no data mode.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1179,11 +1111,8 @@ in that order. See
 </table>
 </div>
 <h2 id="pressure-order-2"><a class="header" href="#pressure-order-2">Pressure order</a></h2>
-<p>Checks, before the merge, that pressure increases along each profile in the order the source file stores it. A profile is counted when its pressure steps down between two observations; missing pressures are skipped and a repeated pressure is fine. “Reversed” profiles are stored from the bottom up, which the merge’s sort by pressure puts right; “non-monotonic” ones go both up and down, which can mean loops, spikes or misplaced levels, and the sort hides them. Shares are of the profiles, platforms and files checked; profiles without any pressure are not checked (the merge drops them). Nothing is removed here.</p>
-<ul>
-<li>File: <code>report/convert/checkpres/cora_ar.summary.tsv</code></li>
-<li>File: <code>report/convert/checkpres/cora_ar.platforms.tsv</code></li>
-</ul>
+<p>Checks that pressure increases along each profile, in the order the file stores it. “Reversed” profiles are stored from the bottom up; sorting by pressure fixes them. “Non-monotonic” profiles go up and down, which can mean loops or spikes; sorting hides this. Nothing is removed here.</p>
+<p>Files: <code>convert/checkpres/cora_ar.summary.tsv</code>, <code>convert/checkpres/cora_ar.platforms.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1201,7 +1130,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms</strong></p>
-<p>The platforms with the most such profiles, at most 10; the full list, and every profile with its time and position, are in the pressure-order reports.</p>
+<p>The 10 platforms with the most such profiles. The pressure-order reports list them all.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1222,11 +1151,8 @@ in that order. See
 </table>
 </div>
 <h2 id="direction-marks-2"><a class="header" href="#direction-marks-2">Direction marks</a></h2>
-<p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
-<ul>
-<li>File: <code>report/convert/upcast/cora_ar.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/cora_ar.direction_files.tsv</code></li>
-</ul>
+<p>The direction mark of each source record (A: going up, D: going down, U: unknown), compared with the order of its stored pressures. A mark disagrees when an A record is stored going down, or a D record going up. ctddump uses the marks only to split a full cast whose pressures cannot tell the passes apart. Counts cover whole source files, before any filter.</p>
+<p>Files: <code>convert/upcast/cora_ar.direction.tsv</code>, <code>convert/upcast/cora_ar.direction_files.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1243,7 +1169,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Files</strong></p>
-<p>Source files with and without a direction variable. A record of a file with the variable can still hold the fill value in its cell.</p>
+<p>Source files with and without a direction variable. A file with the variable can still have records with a fill value.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1258,12 +1184,10 @@ in that order. See
 </table>
 </div>
 <h2 id="cleaning-2"><a class="header" href="#cleaning-2">Cleaning</a></h2>
-<p>Stages that drop whole profiles that are unusable or out of scope, and the upcast levels of full casts. They run in the order below, each on the output of the previous one, so the counts fall monotonically.</p>
+<p>These stages drop profiles that are unusable or outside the region. Each runs on the output of the one before, so the counts never go up.</p>
 <h3 id="drop-bad-qc-2"><a class="header" href="#drop-bad-qc-2">Drop bad QC</a></h3>
-<p>Drops whole profiles whose profile-level quality flags are bad. A profile is kept only if both its time and position QC are good (flag 1) or absent. Many files ship no profile-level QC, and those profiles are kept.</p>
-<ul>
-<li>File: <code>report/clean/dropqc/cora_ar.parquet.tsv</code></li>
-</ul>
+<p>Drops profiles whose time or position QC flag is bad. Profiles with good flags (1) or no flags are kept.</p>
+<p>Files: <code>clean/dropqc/cora_ar.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1277,10 +1201,8 @@ in that order. See
 </table>
 </div>
 <h3 id="filter-by-region-2"><a class="header" href="#filter-by-region-2">Filter by region</a></h3>
-<p>Keeps only the profiles whose position falls inside the region’s bounding box. A profile with a missing position counts as outside and is dropped.</p>
-<ul>
-<li>File: <code>report/clean/filter/cora_ar.parquet.tsv</code></li>
-</ul>
+<p>Keeps the profiles inside the region’s bounding box. Profiles with no position are dropped.</p>
+<p>Files: <code>clean/filter/cora_ar.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1294,7 +1216,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Bounding box</strong></p>
-<p>Geographic extent of the profiles that survived the filter, in decimal degrees. The “Original” column, when present, is the extent of the converted data before any cleaning stage ran, so the two columns show how much the bounding box tightened. Profiles with a missing position are ignored.</p>
+<p>The area the kept profiles cover, in degrees. “Original” is the area before cleaning.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1309,16 +1231,8 @@ in that order. See
 </table>
 </div>
 <h3 id="mark-passes-2"><a class="header" href="#mark-passes-2">Mark passes</a></h3>
-<p>Every profile is marked as a downcast, an upcast, or mixed: two or more passes of a cast in one profile, which sorting by pressure cannot make right. Mixed profiles are kept whole and only marked (the <code>cast_pass</code> and <code>mixed_by</code> columns); nothing is repaired. Three tests find them: the stored order of a source record goes down and up more than once (stored); many levels repeat a pressure with a different temperature (repeated pressures); or the sorted levels alternate between two smooth passes (interleaved passes). Full CTD casts, a downcast to depth followed by an upcast back to the surface, are found in each file’s stored order before the merge, which would interleave the two passes, and their upcast is kept apart as a profile of its own (or dropped, when the pipeline asks for it). A cast is found in one record (the levels after the deepest one form the upcast), split over records of the same file, platform, time and position, or, where the pressures cannot tell the passes apart, split by the records’ direction marks (A for the upcast). A cast stays whole, and mixed, when one of its passes would be left without the temperature or salinity the other has (dropping all-NA profiles would drop it). A pass counts when it has at least the minimum number of levels and spans at least the minimum share of the record’s pressure range and the minimum number of decibars. The stage runs after the QC and region filters, so the counts are those of the data that is kept.</p>
-<ul>
-<li>File: <code>report/clean/markpass/cora_ar.parquet.tsv</code></li>
-<li>File: <code>report/clean/markpass/cora_ar.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/cora_ar.platforms.tsv</code></li>
-<li>File: <code>report/clean/markpass/cora_ar.casts.summary.tsv</code></li>
-<li>File: <code>report/convert/upcast/cora_ar.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/cora_ar.casts.profiles.tsv</code></li>
-<li>File: <code>report/clean/markpass/cora_ar.casts.platforms.tsv</code></li>
-</ul>
+<p>Marks each profile as down, up or mixed (two or more passes in one profile). Mixed profiles are kept, not fixed. The upcast of a full cast becomes a profile of its own.</p>
+<p>Files: <code>clean/markpass/cora_ar.parquet.tsv</code>, <code>clean/markpass/cora_ar.summary.tsv</code>, <code>clean/markpass/cora_ar.platforms.tsv</code>, <code>clean/markpass/cora_ar.casts.summary.tsv</code>, <code>convert/upcast/cora_ar.summary.tsv</code>, <code>clean/markpass/cora_ar.casts.profiles.tsv</code>, <code>clean/markpass/cora_ar.casts.platforms.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1332,7 +1246,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Profiles by pass</strong></p>
-<p>Profiles by mark after this stage. A mixed profile can be found by more than one test, so the test counts can add up to more than the mixed profiles.</p>
+<p>Stored order: stored going down and up. Repeated pressures: same pressure, different values. Interleaved: zigzags between two passes. Two branches: two smooth lines. Dense: too many levels for the platform. A profile can fail several tests.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1352,7 +1266,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Passes the direction marks do not describe</strong></p>
-<p>Profiles whose passes a user cannot tell apart from the file (<code>pass_severity</code>, <code>pass_reason</code>). Every mixed profile is an error: one direction mark per record cannot describe two passes, and the reason says how the file marks it (no direction variable, fill value, U, one A or D for several passes, several marks). A down or up profile is a warning when its rows carry several marks, when a down profile is marked A or an up profile D, or when an up profile has no A or D. A profile can have several reasons.</p>
+<p>Every mixed profile is an error. A down or up profile is a warning when its direction marks are wrong or missing.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1373,7 +1287,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms with mixed profiles</strong></p>
-<p>The platforms with the most mixed profiles, at most 10; every up and mixed profile, with the tests’ measures, is in the marks report.</p>
+<p>The 10 platforms with the most mixed profiles.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1416,7 +1330,7 @@ in that order. See
 </table>
 </div>
 <p><strong>By case</strong></p>
-<p>The casts by how they were found. “Records” counts the source records of these casts, “Upcast records” those that form the upcast on their own, and the levels are split between the downcast and the upcast. An upcast-only group, and a cast kept whole, have no separate upcast.</p>
+<p>How the full casts were found.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1429,7 +1343,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Largest casts</strong></p>
-<p>The casts with the largest upcasts, at most 10, for checking by hand: the source file, its records (the upcast records in the next column), the time, and the pressure range of the downcast.</p>
+<p>The 10 largest upcasts, to check by hand.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1450,7 +1364,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms</strong></p>
-<p>The platforms with the most upcast levels, at most 10; the full list, and every cast with its records, time and position, are in the cast reports.</p>
+<p>The 10 platforms with the most upcast levels.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1471,10 +1385,8 @@ in that order. See
 </table>
 </div>
 <h3 id="drop-all-na-profiles-2"><a class="header" href="#drop-all-na-profiles-2">Drop all-NA profiles</a></h3>
-<p>Drops whole profiles that carry no valid measurement at all in any one of temperature, salinity, or pressure. A profile is kept only if each of the three has at least one valid observation.</p>
-<ul>
-<li>File: <code>report/clean/dropna/cora_ar.parquet.tsv</code></li>
-</ul>
+<p>Drops profiles with no valid temperature, no valid salinity, or no valid pressure.</p>
+<p>Files: <code>clean/dropna/cora_ar.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1488,13 +1400,10 @@ in that order. See
 </table>
 </div>
 <h2 id="deduplication-2"><a class="header" href="#deduplication-2">Deduplication</a></h2>
-<p>Stages that find and remove profiles measuring the same time and place. Profiles match on date and rounded longitude/latitude. The platform is not part of the key, so duplicates are found across platforms as well as within one.</p>
+<p>These stages find profiles taken at the same time and place, and keep one of each. Profiles match on date and rounded position, across all platforms.</p>
 <h3 id="mark-duplicates-2"><a class="header" href="#mark-duplicates-2">Mark duplicates</a></h3>
-<p>Flags every profile that shares its (date, position) key with at least one other. Nothing is removed here, so the counts match the previous stage; “Duplicate profiles” is the pool the next stage picks a survivor from.</p>
-<ul>
-<li>File: <code>report/dedup/markdup/cora_ar.parquet.tsv</code></li>
-<li>File: <code>output/dedup/markdup/cora_ar.dups.tsv</code></li>
-</ul>
+<p>Marks every profile that shares its date and position with another. Nothing is removed here.</p>
+<p>Files: <code>dedup/markdup/cora_ar.parquet.tsv</code>, <code>dedup/markdup/cora_ar.dups.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1509,7 +1418,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicates within a platform</strong></p>
-<p>Duplicate groups whose profiles all carry the same platform code: one platform reporting the same cast more than once. Percentages are shares of all duplicate profiles.</p>
+<p>Duplicates under one platform code: a platform reporting the same cast more than once.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1524,7 +1433,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicates across platforms</strong></p>
-<p>Duplicate groups whose profiles carry two or more different platform codes: the same cast reaching the archive under more than one platform, typically via overlapping products. Percentages are shares of all duplicate profiles.</p>
+<p>Duplicates under different platform codes: the same cast stored under more than one code.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1539,7 +1448,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicate group sizes</strong></p>
-<p>How many profiles each duplicate group holds. A group of 2 is a cast recorded twice; larger groups are the same cast repeated more often. Sizes above 10 are pooled into the final row.</p>
+<p>How many profiles each duplicate group holds. Groups larger than 10 are counted in the last row.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1560,10 +1469,8 @@ in that order. See
 </table>
 </div>
 <h3 id="remove-duplicates-2"><a class="header" href="#remove-duplicates-2">Remove duplicates</a></h3>
-<p>Keeps one profile per duplicate key and drops the rest. The survivor is the profile with the most observations, with ties broken by first appearance. Profiles with no key (missing time or position) are never treated as duplicates and always survive.</p>
-<ul>
-<li>File: <code>report/dedup/dedup/cora_ar.parquet.tsv</code></li>
-</ul>
+<p>Keeps one profile of each duplicate group: the one with the most observations (the first one on a tie). Profiles with no time or position are always kept.</p>
+<p>Files: <code>dedup/dedup/cora_ar.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1577,13 +1484,10 @@ in that order. See
 </table>
 </div>
 <h2 id="comparison-2"><a class="header" href="#comparison-2">Comparison</a></h2>
-<p>How this product compares with the other products covering the same region. Each other product is measured with this one as the reference: how many of this product’s platforms and profiles it also holds, with profiles matched on date and rounded longitude/latitude. Coverage is one-directional, so a product that contains this one covers it fully while this one covers only part of it.</p>
-<ul>
-<li>File: <code>report/compare/ar_gl_vs_cora.tsv</code></li>
-<li>File: <code>report/compare/ar_nrt_vs_cora.tsv</code></li>
-</ul>
+<p>How much of this product the other products in the region also hold. Profiles match on date and rounded position. Coverage goes one way: a larger product can hold all of this one, while this one holds only part of it.</p>
+<p>Files: <code>compare/ar_gl_vs_cora.tsv</code>, <code>compare/ar_nrt_vs_cora.tsv</code></p>
 <p><strong>This product</strong></p>
-<p>This product’s own totals, the denominators the coverage below is measured against. “Profiles without a key” have a missing time or position, so they can never be matched and are counted against coverage.</p>
+<p>The totals the shares below are based on. Profiles without a key have no time or position, so they never match.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1598,7 +1502,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Coverage of other products</strong></p>
-<p>One row per other product. “Platform coverage” is the share of this product’s platforms the other also has; “Profile coverage” the share of its profiles. Among the profiles found in both, “Same obs” carry the same number of observations in each product and “Diff obs” differ, which separates the same profiles cleaned differently from genuinely different ones; “Obs agreement” is the share of matched profiles that are the same.</p>
+<p>One row per other product: the share of this product’s platforms and profiles it also has. Of the profiles in both, “Same obs” have the same number of observations in each product and “Diff obs” do not. “Obs agreement” is the share that are the same.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1613,13 +1517,11 @@ in that order. See
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="baltic-sea-near-real-time-regional-product-bo"><a class="header" href="#baltic-sea-near-real-time-regional-product-bo">Baltic Sea: Near Real Time, regional product (BO)</a></h1>
 <blockquote>
-<p>Regional Near Real Time product. Each source file holds a single platform.</p>
+<p>The regional Near Real Time product. Each source file holds one platform.</p>
 </blockquote>
 <h2 id="file-summary-3"><a class="header" href="#file-summary-3">File summary</a></h2>
-<p>Coverage of the core measurement variables and the two profile-level QC flags across the source NetCDF files. A file counts as having one if the variable is present, regardless of how many of its values are valid. “Extra parameters” lists the non-core variables seen in any file.</p>
-<ul>
-<li>File: <code>report/header/nrt_bo_bo.yaml.tsv</code></li>
-</ul>
+<p>Which source files have the main variables and the profile QC flags. A file counts if it has the variable, even when all its values are missing. “Extra parameters” lists the other variables found.</p>
+<p>Files: <code>header/nrt_bo_bo.yaml.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1638,10 +1540,8 @@ in that order. See
 </table>
 </div>
 <h2 id="conversion-3"><a class="header" href="#conversion-3">Conversion</a></h2>
-<p>Counts after converting the source NetCDF files to Parquet and merging them into one file. The merge sorts each profile’s observations by increasing pressure and drops observations without a pressure value (a profile with no pressure at all is dropped with them). The upcast of a full down-and-up cast, found in the stored order before the merge, is kept apart as a profile of its own (see Mark passes). No other profile is dropped yet. These are the “original” numbers every later stage is compared against.</p>
-<ul>
-<li>File: <code>report/convert/nrt_bo_bo.parquet.tsv</code></li>
-</ul>
+<p>Counts after converting the source files and merging them into one file. The merge sorts each profile by pressure and drops levels with no pressure. The upcast of a full down-and-up cast becomes a profile of its own (see Mark passes). Later stages are compared with these numbers.</p>
+<p>Files: <code>convert/nrt_bo_bo.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1655,7 +1555,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Data mode</strong></p>
-<p>Observations per data mode for each parameter: real-time (R), adjusted in real time (A), or delayed mode (D), as recorded in the source files. Percentages are shares of all observations. Unknown counts observations with no data mode: a fill value in the source file, a file without data-mode information, or a parameter the file does not have.</p>
+<p>Observations by data mode for each parameter: real-time (R), adjusted (A) or delayed mode (D). Unknown means the file gives no data mode.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1669,11 +1569,8 @@ in that order. See
 </table>
 </div>
 <h2 id="pressure-order-3"><a class="header" href="#pressure-order-3">Pressure order</a></h2>
-<p>Checks, before the merge, that pressure increases along each profile in the order the source file stores it. A profile is counted when its pressure steps down between two observations; missing pressures are skipped and a repeated pressure is fine. “Reversed” profiles are stored from the bottom up, which the merge’s sort by pressure puts right; “non-monotonic” ones go both up and down, which can mean loops, spikes or misplaced levels, and the sort hides them. Shares are of the profiles, platforms and files checked; profiles without any pressure are not checked (the merge drops them). Nothing is removed here.</p>
-<ul>
-<li>File: <code>report/convert/checkpres/nrt_bo_bo.summary.tsv</code></li>
-<li>File: <code>report/convert/checkpres/nrt_bo_bo.platforms.tsv</code></li>
-</ul>
+<p>Checks that pressure increases along each profile, in the order the file stores it. “Reversed” profiles are stored from the bottom up; sorting by pressure fixes them. “Non-monotonic” profiles go up and down, which can mean loops or spikes; sorting hides this. Nothing is removed here.</p>
+<p>Files: <code>convert/checkpres/nrt_bo_bo.summary.tsv</code>, <code>convert/checkpres/nrt_bo_bo.platforms.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1691,7 +1588,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms</strong></p>
-<p>The platforms with the most such profiles, at most 10; the full list, and every profile with its time and position, are in the pressure-order reports.</p>
+<p>The 10 platforms with the most such profiles. The pressure-order reports list them all.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1712,11 +1609,8 @@ in that order. See
 </table>
 </div>
 <h2 id="direction-marks-3"><a class="header" href="#direction-marks-3">Direction marks</a></h2>
-<p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
-<ul>
-<li>File: <code>report/convert/upcast/nrt_bo_bo.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_bo_bo.direction_files.tsv</code></li>
-</ul>
+<p>The direction mark of each source record (A: going up, D: going down, U: unknown), compared with the order of its stored pressures. A mark disagrees when an A record is stored going down, or a D record going up. ctddump uses the marks only to split a full cast whose pressures cannot tell the passes apart. Counts cover whole source files, before any filter.</p>
+<p>Files: <code>convert/upcast/nrt_bo_bo.direction.tsv</code>, <code>convert/upcast/nrt_bo_bo.direction_files.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1733,7 +1627,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Files</strong></p>
-<p>Source files with and without a direction variable. A record of a file with the variable can still hold the fill value in its cell.</p>
+<p>Source files with and without a direction variable. A file with the variable can still have records with a fill value.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1748,12 +1642,10 @@ in that order. See
 </table>
 </div>
 <h2 id="cleaning-3"><a class="header" href="#cleaning-3">Cleaning</a></h2>
-<p>Stages that drop whole profiles that are unusable or out of scope, and the upcast levels of full casts. They run in the order below, each on the output of the previous one, so the counts fall monotonically.</p>
+<p>These stages drop profiles that are unusable or outside the region. Each runs on the output of the one before, so the counts never go up.</p>
 <h3 id="drop-bad-qc-3"><a class="header" href="#drop-bad-qc-3">Drop bad QC</a></h3>
-<p>Drops whole profiles whose profile-level quality flags are bad. A profile is kept only if both its time and position QC are good (flag 1) or absent. Many files ship no profile-level QC, and those profiles are kept.</p>
-<ul>
-<li>File: <code>report/clean/dropqc/nrt_bo_bo.parquet.tsv</code></li>
-</ul>
+<p>Drops profiles whose time or position QC flag is bad. Profiles with good flags (1) or no flags are kept.</p>
+<p>Files: <code>clean/dropqc/nrt_bo_bo.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1767,10 +1659,8 @@ in that order. See
 </table>
 </div>
 <h3 id="filter-by-region-3"><a class="header" href="#filter-by-region-3">Filter by region</a></h3>
-<p>Keeps only the profiles whose position falls inside the region’s bounding box. A profile with a missing position counts as outside and is dropped.</p>
-<ul>
-<li>File: <code>report/clean/filter/nrt_bo_bo.parquet.tsv</code></li>
-</ul>
+<p>Keeps the profiles inside the region’s bounding box. Profiles with no position are dropped.</p>
+<p>Files: <code>clean/filter/nrt_bo_bo.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1784,7 +1674,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Bounding box</strong></p>
-<p>Geographic extent of the profiles that survived the filter, in decimal degrees. The “Original” column, when present, is the extent of the converted data before any cleaning stage ran, so the two columns show how much the bounding box tightened. Profiles with a missing position are ignored.</p>
+<p>The area the kept profiles cover, in degrees. “Original” is the area before cleaning.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1799,16 +1689,8 @@ in that order. See
 </table>
 </div>
 <h3 id="mark-passes-3"><a class="header" href="#mark-passes-3">Mark passes</a></h3>
-<p>Every profile is marked as a downcast, an upcast, or mixed: two or more passes of a cast in one profile, which sorting by pressure cannot make right. Mixed profiles are kept whole and only marked (the <code>cast_pass</code> and <code>mixed_by</code> columns); nothing is repaired. Three tests find them: the stored order of a source record goes down and up more than once (stored); many levels repeat a pressure with a different temperature (repeated pressures); or the sorted levels alternate between two smooth passes (interleaved passes). Full CTD casts, a downcast to depth followed by an upcast back to the surface, are found in each file’s stored order before the merge, which would interleave the two passes, and their upcast is kept apart as a profile of its own (or dropped, when the pipeline asks for it). A cast is found in one record (the levels after the deepest one form the upcast), split over records of the same file, platform, time and position, or, where the pressures cannot tell the passes apart, split by the records’ direction marks (A for the upcast). A cast stays whole, and mixed, when one of its passes would be left without the temperature or salinity the other has (dropping all-NA profiles would drop it). A pass counts when it has at least the minimum number of levels and spans at least the minimum share of the record’s pressure range and the minimum number of decibars. The stage runs after the QC and region filters, so the counts are those of the data that is kept.</p>
-<ul>
-<li>File: <code>report/clean/markpass/nrt_bo_bo.parquet.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_bo_bo.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_bo_bo.platforms.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_bo_bo.casts.summary.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_bo_bo.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_bo_bo.casts.profiles.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_bo_bo.casts.platforms.tsv</code></li>
-</ul>
+<p>Marks each profile as down, up or mixed (two or more passes in one profile). Mixed profiles are kept, not fixed. The upcast of a full cast becomes a profile of its own.</p>
+<p>Files: <code>clean/markpass/nrt_bo_bo.parquet.tsv</code>, <code>clean/markpass/nrt_bo_bo.summary.tsv</code>, <code>clean/markpass/nrt_bo_bo.platforms.tsv</code>, <code>clean/markpass/nrt_bo_bo.casts.summary.tsv</code>, <code>convert/upcast/nrt_bo_bo.summary.tsv</code>, <code>clean/markpass/nrt_bo_bo.casts.profiles.tsv</code>, <code>clean/markpass/nrt_bo_bo.casts.platforms.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1822,7 +1704,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Profiles by pass</strong></p>
-<p>Profiles by mark after this stage. A mixed profile can be found by more than one test, so the test counts can add up to more than the mixed profiles.</p>
+<p>Stored order: stored going down and up. Repeated pressures: same pressure, different values. Interleaved: zigzags between two passes. Two branches: two smooth lines. Dense: too many levels for the platform. A profile can fail several tests.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1842,7 +1724,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Passes the direction marks do not describe</strong></p>
-<p>Profiles whose passes a user cannot tell apart from the file (<code>pass_severity</code>, <code>pass_reason</code>). Every mixed profile is an error: one direction mark per record cannot describe two passes, and the reason says how the file marks it (no direction variable, fill value, U, one A or D for several passes, several marks). A down or up profile is a warning when its rows carry several marks, when a down profile is marked A or an up profile D, or when an up profile has no A or D. A profile can have several reasons.</p>
+<p>Every mixed profile is an error. A down or up profile is a warning when its direction marks are wrong or missing.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1863,7 +1745,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms with mixed profiles</strong></p>
-<p>The platforms with the most mixed profiles, at most 10; every up and mixed profile, with the tests’ measures, is in the marks report.</p>
+<p>The 10 platforms with the most mixed profiles.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1906,7 +1788,7 @@ in that order. See
 </table>
 </div>
 <p><strong>By case</strong></p>
-<p>The casts by how they were found. “Records” counts the source records of these casts, “Upcast records” those that form the upcast on their own, and the levels are split between the downcast and the upcast. An upcast-only group, and a cast kept whole, have no separate upcast.</p>
+<p>How the full casts were found.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1920,7 +1802,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Largest casts</strong></p>
-<p>The casts with the largest upcasts, at most 10, for checking by hand: the source file, its records (the upcast records in the next column), the time, and the pressure range of the downcast.</p>
+<p>The 10 largest upcasts, to check by hand.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1941,7 +1823,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms</strong></p>
-<p>The platforms with the most upcast levels, at most 10; the full list, and every cast with its records, time and position, are in the cast reports.</p>
+<p>The 10 platforms with the most upcast levels.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1962,10 +1844,8 @@ in that order. See
 </table>
 </div>
 <h3 id="drop-all-na-profiles-3"><a class="header" href="#drop-all-na-profiles-3">Drop all-NA profiles</a></h3>
-<p>Drops whole profiles that carry no valid measurement at all in any one of temperature, salinity, or pressure. A profile is kept only if each of the three has at least one valid observation.</p>
-<ul>
-<li>File: <code>report/clean/dropna/nrt_bo_bo.parquet.tsv</code></li>
-</ul>
+<p>Drops profiles with no valid temperature, no valid salinity, or no valid pressure.</p>
+<p>Files: <code>clean/dropna/nrt_bo_bo.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1979,13 +1859,10 @@ in that order. See
 </table>
 </div>
 <h2 id="deduplication-3"><a class="header" href="#deduplication-3">Deduplication</a></h2>
-<p>Stages that find and remove profiles measuring the same time and place. Profiles match on date and rounded longitude/latitude. The platform is not part of the key, so duplicates are found across platforms as well as within one.</p>
+<p>These stages find profiles taken at the same time and place, and keep one of each. Profiles match on date and rounded position, across all platforms.</p>
 <h3 id="mark-duplicates-3"><a class="header" href="#mark-duplicates-3">Mark duplicates</a></h3>
-<p>Flags every profile that shares its (date, position) key with at least one other. Nothing is removed here, so the counts match the previous stage; “Duplicate profiles” is the pool the next stage picks a survivor from.</p>
-<ul>
-<li>File: <code>report/dedup/markdup/nrt_bo_bo.parquet.tsv</code></li>
-<li>File: <code>output/dedup/markdup/nrt_bo_bo.dups.tsv</code></li>
-</ul>
+<p>Marks every profile that shares its date and position with another. Nothing is removed here.</p>
+<p>Files: <code>dedup/markdup/nrt_bo_bo.parquet.tsv</code>, <code>dedup/markdup/nrt_bo_bo.dups.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2000,7 +1877,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicates within a platform</strong></p>
-<p>Duplicate groups whose profiles all carry the same platform code: one platform reporting the same cast more than once. Percentages are shares of all duplicate profiles.</p>
+<p>Duplicates under one platform code: a platform reporting the same cast more than once.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2015,7 +1892,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicates across platforms</strong></p>
-<p>Duplicate groups whose profiles carry two or more different platform codes: the same cast reaching the archive under more than one platform, typically via overlapping products. Percentages are shares of all duplicate profiles.</p>
+<p>Duplicates under different platform codes: the same cast stored under more than one code.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2030,7 +1907,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicate group sizes</strong></p>
-<p>How many profiles each duplicate group holds. A group of 2 is a cast recorded twice; larger groups are the same cast repeated more often. Sizes above 10 are pooled into the final row.</p>
+<p>How many profiles each duplicate group holds. Groups larger than 10 are counted in the last row.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2051,10 +1928,8 @@ in that order. See
 </table>
 </div>
 <h3 id="remove-duplicates-3"><a class="header" href="#remove-duplicates-3">Remove duplicates</a></h3>
-<p>Keeps one profile per duplicate key and drops the rest. The survivor is the profile with the most observations, with ties broken by first appearance. Profiles with no key (missing time or position) are never treated as duplicates and always survive.</p>
-<ul>
-<li>File: <code>report/dedup/dedup/nrt_bo_bo.parquet.tsv</code></li>
-</ul>
+<p>Keeps one profile of each duplicate group: the one with the most observations (the first one on a tie). Profiles with no time or position are always kept.</p>
+<p>Files: <code>dedup/dedup/nrt_bo_bo.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2068,12 +1943,10 @@ in that order. See
 </table>
 </div>
 <h2 id="comparison-3"><a class="header" href="#comparison-3">Comparison</a></h2>
-<p>How this product compares with the other products covering the same region. Each other product is measured with this one as the reference: how many of this product’s platforms and profiles it also holds, with profiles matched on date and rounded longitude/latitude. Coverage is one-directional, so a product that contains this one covers it fully while this one covers only part of it.</p>
-<ul>
-<li>File: <code>report/compare/bo_nrt_vs_cora.tsv</code></li>
-</ul>
+<p>How much of this product the other products in the region also hold. Profiles match on date and rounded position. Coverage goes one way: a larger product can hold all of this one, while this one holds only part of it.</p>
+<p>Files: <code>compare/bo_nrt_vs_cora.tsv</code></p>
 <p><strong>This product</strong></p>
-<p>This product’s own totals, the denominators the coverage below is measured against. “Profiles without a key” have a missing time or position, so they can never be matched and are counted against coverage.</p>
+<p>The totals the shares below are based on. Profiles without a key have no time or position, so they never match.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2088,7 +1961,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Coverage of other products</strong></p>
-<p>One row per other product. “Platform coverage” is the share of this product’s platforms the other also has; “Profile coverage” the share of its profiles. Among the profiles found in both, “Same obs” carry the same number of observations in each product and “Diff obs” differ, which separates the same profiles cleaned differently from genuinely different ones; “Obs agreement” is the share of matched profiles that are the same.</p>
+<p>One row per other product: the share of this product’s platforms and profiles it also has. Of the profiles in both, “Same obs” have the same number of observations in each product and “Diff obs” do not. “Obs agreement” is the share that are the same.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2102,13 +1975,11 @@ in that order. See
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="baltic-sea-cora-reanalysis"><a class="header" href="#baltic-sea-cora-reanalysis">Baltic Sea: CORA reanalysis</a></h1>
 <blockquote>
-<p>CORA delayed-mode reanalysis. Source files hold many platforms each, and the profiles are re-processed rather than near real time.</p>
+<p>The CORA reanalysis: re-processed, delayed-mode data. Each source file holds many platforms.</p>
 </blockquote>
 <h2 id="file-summary-4"><a class="header" href="#file-summary-4">File summary</a></h2>
-<p>Coverage of the core measurement variables and the two profile-level QC flags across the source NetCDF files. A file counts as having one if the variable is present, regardless of how many of its values are valid. “Extra parameters” lists the non-core variables seen in any file.</p>
-<ul>
-<li>File: <code>report/header/cora_bo.yaml.tsv</code></li>
-</ul>
+<p>Which source files have the main variables and the profile QC flags. A file counts if it has the variable, even when all its values are missing. “Extra parameters” lists the other variables found.</p>
+<p>Files: <code>header/cora_bo.yaml.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2127,10 +1998,8 @@ in that order. See
 </table>
 </div>
 <h2 id="conversion-4"><a class="header" href="#conversion-4">Conversion</a></h2>
-<p>Counts after converting the source NetCDF files to Parquet and merging them into one file. The merge sorts each profile’s observations by increasing pressure and drops observations without a pressure value (a profile with no pressure at all is dropped with them). The upcast of a full down-and-up cast, found in the stored order before the merge, is kept apart as a profile of its own (see Mark passes). No other profile is dropped yet. These are the “original” numbers every later stage is compared against.</p>
-<ul>
-<li>File: <code>report/convert/cora_bo.parquet.tsv</code></li>
-</ul>
+<p>Counts after converting the source files and merging them into one file. The merge sorts each profile by pressure and drops levels with no pressure. The upcast of a full down-and-up cast becomes a profile of its own (see Mark passes). Later stages are compared with these numbers.</p>
+<p>Files: <code>convert/cora_bo.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2144,7 +2013,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Data mode</strong></p>
-<p>Observations per data mode for each parameter: real-time (R), adjusted in real time (A), or delayed mode (D), as recorded in the source files. Percentages are shares of all observations. Unknown counts observations with no data mode: a fill value in the source file, a file without data-mode information, or a parameter the file does not have.</p>
+<p>Observations by data mode for each parameter: real-time (R), adjusted (A) or delayed mode (D). Unknown means the file gives no data mode.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2158,11 +2027,8 @@ in that order. See
 </table>
 </div>
 <h2 id="pressure-order-4"><a class="header" href="#pressure-order-4">Pressure order</a></h2>
-<p>Checks, before the merge, that pressure increases along each profile in the order the source file stores it. A profile is counted when its pressure steps down between two observations; missing pressures are skipped and a repeated pressure is fine. “Reversed” profiles are stored from the bottom up, which the merge’s sort by pressure puts right; “non-monotonic” ones go both up and down, which can mean loops, spikes or misplaced levels, and the sort hides them. Shares are of the profiles, platforms and files checked; profiles without any pressure are not checked (the merge drops them). Nothing is removed here.</p>
-<ul>
-<li>File: <code>report/convert/checkpres/cora_bo.summary.tsv</code></li>
-<li>File: <code>report/convert/checkpres/cora_bo.platforms.tsv</code></li>
-</ul>
+<p>Checks that pressure increases along each profile, in the order the file stores it. “Reversed” profiles are stored from the bottom up; sorting by pressure fixes them. “Non-monotonic” profiles go up and down, which can mean loops or spikes; sorting hides this. Nothing is removed here.</p>
+<p>Files: <code>convert/checkpres/cora_bo.summary.tsv</code>, <code>convert/checkpres/cora_bo.platforms.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2180,7 +2046,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms</strong></p>
-<p>The platforms with the most such profiles, at most 10; the full list, and every profile with its time and position, are in the pressure-order reports.</p>
+<p>The 10 platforms with the most such profiles. The pressure-order reports list them all.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2201,11 +2067,8 @@ in that order. See
 </table>
 </div>
 <h2 id="direction-marks-4"><a class="header" href="#direction-marks-4">Direction marks</a></h2>
-<p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
-<ul>
-<li>File: <code>report/convert/upcast/cora_bo.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/cora_bo.direction_files.tsv</code></li>
-</ul>
+<p>The direction mark of each source record (A: going up, D: going down, U: unknown), compared with the order of its stored pressures. A mark disagrees when an A record is stored going down, or a D record going up. ctddump uses the marks only to split a full cast whose pressures cannot tell the passes apart. Counts cover whole source files, before any filter.</p>
+<p>Files: <code>convert/upcast/cora_bo.direction.tsv</code>, <code>convert/upcast/cora_bo.direction_files.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2222,7 +2085,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Files</strong></p>
-<p>Source files with and without a direction variable. A record of a file with the variable can still hold the fill value in its cell.</p>
+<p>Source files with and without a direction variable. A file with the variable can still have records with a fill value.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2237,12 +2100,10 @@ in that order. See
 </table>
 </div>
 <h2 id="cleaning-4"><a class="header" href="#cleaning-4">Cleaning</a></h2>
-<p>Stages that drop whole profiles that are unusable or out of scope, and the upcast levels of full casts. They run in the order below, each on the output of the previous one, so the counts fall monotonically.</p>
+<p>These stages drop profiles that are unusable or outside the region. Each runs on the output of the one before, so the counts never go up.</p>
 <h3 id="drop-bad-qc-4"><a class="header" href="#drop-bad-qc-4">Drop bad QC</a></h3>
-<p>Drops whole profiles whose profile-level quality flags are bad. A profile is kept only if both its time and position QC are good (flag 1) or absent. Many files ship no profile-level QC, and those profiles are kept.</p>
-<ul>
-<li>File: <code>report/clean/dropqc/cora_bo.parquet.tsv</code></li>
-</ul>
+<p>Drops profiles whose time or position QC flag is bad. Profiles with good flags (1) or no flags are kept.</p>
+<p>Files: <code>clean/dropqc/cora_bo.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2256,10 +2117,8 @@ in that order. See
 </table>
 </div>
 <h3 id="filter-by-region-4"><a class="header" href="#filter-by-region-4">Filter by region</a></h3>
-<p>Keeps only the profiles whose position falls inside the region’s bounding box. A profile with a missing position counts as outside and is dropped.</p>
-<ul>
-<li>File: <code>report/clean/filter/cora_bo.parquet.tsv</code></li>
-</ul>
+<p>Keeps the profiles inside the region’s bounding box. Profiles with no position are dropped.</p>
+<p>Files: <code>clean/filter/cora_bo.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2273,7 +2132,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Bounding box</strong></p>
-<p>Geographic extent of the profiles that survived the filter, in decimal degrees. The “Original” column, when present, is the extent of the converted data before any cleaning stage ran, so the two columns show how much the bounding box tightened. Profiles with a missing position are ignored.</p>
+<p>The area the kept profiles cover, in degrees. “Original” is the area before cleaning.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2288,16 +2147,8 @@ in that order. See
 </table>
 </div>
 <h3 id="mark-passes-4"><a class="header" href="#mark-passes-4">Mark passes</a></h3>
-<p>Every profile is marked as a downcast, an upcast, or mixed: two or more passes of a cast in one profile, which sorting by pressure cannot make right. Mixed profiles are kept whole and only marked (the <code>cast_pass</code> and <code>mixed_by</code> columns); nothing is repaired. Three tests find them: the stored order of a source record goes down and up more than once (stored); many levels repeat a pressure with a different temperature (repeated pressures); or the sorted levels alternate between two smooth passes (interleaved passes). Full CTD casts, a downcast to depth followed by an upcast back to the surface, are found in each file’s stored order before the merge, which would interleave the two passes, and their upcast is kept apart as a profile of its own (or dropped, when the pipeline asks for it). A cast is found in one record (the levels after the deepest one form the upcast), split over records of the same file, platform, time and position, or, where the pressures cannot tell the passes apart, split by the records’ direction marks (A for the upcast). A cast stays whole, and mixed, when one of its passes would be left without the temperature or salinity the other has (dropping all-NA profiles would drop it). A pass counts when it has at least the minimum number of levels and spans at least the minimum share of the record’s pressure range and the minimum number of decibars. The stage runs after the QC and region filters, so the counts are those of the data that is kept.</p>
-<ul>
-<li>File: <code>report/clean/markpass/cora_bo.parquet.tsv</code></li>
-<li>File: <code>report/clean/markpass/cora_bo.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/cora_bo.platforms.tsv</code></li>
-<li>File: <code>report/clean/markpass/cora_bo.casts.summary.tsv</code></li>
-<li>File: <code>report/convert/upcast/cora_bo.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/cora_bo.casts.profiles.tsv</code></li>
-<li>File: <code>report/clean/markpass/cora_bo.casts.platforms.tsv</code></li>
-</ul>
+<p>Marks each profile as down, up or mixed (two or more passes in one profile). Mixed profiles are kept, not fixed. The upcast of a full cast becomes a profile of its own.</p>
+<p>Files: <code>clean/markpass/cora_bo.parquet.tsv</code>, <code>clean/markpass/cora_bo.summary.tsv</code>, <code>clean/markpass/cora_bo.platforms.tsv</code>, <code>clean/markpass/cora_bo.casts.summary.tsv</code>, <code>convert/upcast/cora_bo.summary.tsv</code>, <code>clean/markpass/cora_bo.casts.profiles.tsv</code>, <code>clean/markpass/cora_bo.casts.platforms.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2311,7 +2162,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Profiles by pass</strong></p>
-<p>Profiles by mark after this stage. A mixed profile can be found by more than one test, so the test counts can add up to more than the mixed profiles.</p>
+<p>Stored order: stored going down and up. Repeated pressures: same pressure, different values. Interleaved: zigzags between two passes. Two branches: two smooth lines. Dense: too many levels for the platform. A profile can fail several tests.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2331,7 +2182,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Passes the direction marks do not describe</strong></p>
-<p>Profiles whose passes a user cannot tell apart from the file (<code>pass_severity</code>, <code>pass_reason</code>). Every mixed profile is an error: one direction mark per record cannot describe two passes, and the reason says how the file marks it (no direction variable, fill value, U, one A or D for several passes, several marks). A down or up profile is a warning when its rows carry several marks, when a down profile is marked A or an up profile D, or when an up profile has no A or D. A profile can have several reasons.</p>
+<p>Every mixed profile is an error. A down or up profile is a warning when its direction marks are wrong or missing.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2352,7 +2203,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms with mixed profiles</strong></p>
-<p>The platforms with the most mixed profiles, at most 10; every up and mixed profile, with the tests’ measures, is in the marks report.</p>
+<p>The 10 platforms with the most mixed profiles.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2395,7 +2246,7 @@ in that order. See
 </table>
 </div>
 <p><strong>By case</strong></p>
-<p>The casts by how they were found. “Records” counts the source records of these casts, “Upcast records” those that form the upcast on their own, and the levels are split between the downcast and the upcast. An upcast-only group, and a cast kept whole, have no separate upcast.</p>
+<p>How the full casts were found.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2409,7 +2260,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Largest casts</strong></p>
-<p>The casts with the largest upcasts, at most 10, for checking by hand: the source file, its records (the upcast records in the next column), the time, and the pressure range of the downcast.</p>
+<p>The 10 largest upcasts, to check by hand.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2430,7 +2281,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms</strong></p>
-<p>The platforms with the most upcast levels, at most 10; the full list, and every cast with its records, time and position, are in the cast reports.</p>
+<p>The 10 platforms with the most upcast levels.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2451,10 +2302,8 @@ in that order. See
 </table>
 </div>
 <h3 id="drop-all-na-profiles-4"><a class="header" href="#drop-all-na-profiles-4">Drop all-NA profiles</a></h3>
-<p>Drops whole profiles that carry no valid measurement at all in any one of temperature, salinity, or pressure. A profile is kept only if each of the three has at least one valid observation.</p>
-<ul>
-<li>File: <code>report/clean/dropna/cora_bo.parquet.tsv</code></li>
-</ul>
+<p>Drops profiles with no valid temperature, no valid salinity, or no valid pressure.</p>
+<p>Files: <code>clean/dropna/cora_bo.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2468,13 +2317,10 @@ in that order. See
 </table>
 </div>
 <h2 id="deduplication-4"><a class="header" href="#deduplication-4">Deduplication</a></h2>
-<p>Stages that find and remove profiles measuring the same time and place. Profiles match on date and rounded longitude/latitude. The platform is not part of the key, so duplicates are found across platforms as well as within one.</p>
+<p>These stages find profiles taken at the same time and place, and keep one of each. Profiles match on date and rounded position, across all platforms.</p>
 <h3 id="mark-duplicates-4"><a class="header" href="#mark-duplicates-4">Mark duplicates</a></h3>
-<p>Flags every profile that shares its (date, position) key with at least one other. Nothing is removed here, so the counts match the previous stage; “Duplicate profiles” is the pool the next stage picks a survivor from.</p>
-<ul>
-<li>File: <code>report/dedup/markdup/cora_bo.parquet.tsv</code></li>
-<li>File: <code>output/dedup/markdup/cora_bo.dups.tsv</code></li>
-</ul>
+<p>Marks every profile that shares its date and position with another. Nothing is removed here.</p>
+<p>Files: <code>dedup/markdup/cora_bo.parquet.tsv</code>, <code>dedup/markdup/cora_bo.dups.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2489,7 +2335,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicates within a platform</strong></p>
-<p>Duplicate groups whose profiles all carry the same platform code: one platform reporting the same cast more than once. Percentages are shares of all duplicate profiles.</p>
+<p>Duplicates under one platform code: a platform reporting the same cast more than once.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2504,7 +2350,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicates across platforms</strong></p>
-<p>Duplicate groups whose profiles carry two or more different platform codes: the same cast reaching the archive under more than one platform, typically via overlapping products. Percentages are shares of all duplicate profiles.</p>
+<p>Duplicates under different platform codes: the same cast stored under more than one code.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2519,7 +2365,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicate group sizes</strong></p>
-<p>How many profiles each duplicate group holds. A group of 2 is a cast recorded twice; larger groups are the same cast repeated more often. Sizes above 10 are pooled into the final row.</p>
+<p>How many profiles each duplicate group holds. Groups larger than 10 are counted in the last row.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2540,10 +2386,8 @@ in that order. See
 </table>
 </div>
 <h3 id="remove-duplicates-4"><a class="header" href="#remove-duplicates-4">Remove duplicates</a></h3>
-<p>Keeps one profile per duplicate key and drops the rest. The survivor is the profile with the most observations, with ties broken by first appearance. Profiles with no key (missing time or position) are never treated as duplicates and always survive.</p>
-<ul>
-<li>File: <code>report/dedup/dedup/cora_bo.parquet.tsv</code></li>
-</ul>
+<p>Keeps one profile of each duplicate group: the one with the most observations (the first one on a tie). Profiles with no time or position are always kept.</p>
+<p>Files: <code>dedup/dedup/cora_bo.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2557,12 +2401,10 @@ in that order. See
 </table>
 </div>
 <h2 id="comparison-4"><a class="header" href="#comparison-4">Comparison</a></h2>
-<p>How this product compares with the other products covering the same region. Each other product is measured with this one as the reference: how many of this product’s platforms and profiles it also holds, with profiles matched on date and rounded longitude/latitude. Coverage is one-directional, so a product that contains this one covers it fully while this one covers only part of it.</p>
-<ul>
-<li>File: <code>report/compare/bo_nrt_vs_cora.tsv</code></li>
-</ul>
+<p>How much of this product the other products in the region also hold. Profiles match on date and rounded position. Coverage goes one way: a larger product can hold all of this one, while this one holds only part of it.</p>
+<p>Files: <code>compare/bo_nrt_vs_cora.tsv</code></p>
 <p><strong>This product</strong></p>
-<p>This product’s own totals, the denominators the coverage below is measured against. “Profiles without a key” have a missing time or position, so they can never be matched and are counted against coverage.</p>
+<p>The totals the shares below are based on. Profiles without a key have no time or position, so they never match.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2577,7 +2419,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Coverage of other products</strong></p>
-<p>One row per other product. “Platform coverage” is the share of this product’s platforms the other also has; “Profile coverage” the share of its profiles. Among the profiles found in both, “Same obs” carry the same number of observations in each product and “Diff obs” differ, which separates the same profiles cleaned differently from genuinely different ones; “Obs agreement” is the share of matched profiles that are the same.</p>
+<p>One row per other product: the share of this product’s platforms and profiles it also has. Of the profiles in both, “Same obs” have the same number of observations in each product and “Diff obs” do not. “Obs agreement” is the share that are the same.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2591,13 +2433,11 @@ in that order. See
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="mediterranean-sea-near-real-time-regional-product-mo"><a class="header" href="#mediterranean-sea-near-real-time-regional-product-mo">Mediterranean Sea: Near Real Time, regional product (MO)</a></h1>
 <blockquote>
-<p>Regional Near Real Time product. Each source file holds a single platform.</p>
+<p>The regional Near Real Time product. Each source file holds one platform.</p>
 </blockquote>
 <h2 id="file-summary-5"><a class="header" href="#file-summary-5">File summary</a></h2>
-<p>Coverage of the core measurement variables and the two profile-level QC flags across the source NetCDF files. A file counts as having one if the variable is present, regardless of how many of its values are valid. “Extra parameters” lists the non-core variables seen in any file.</p>
-<ul>
-<li>File: <code>report/header/nrt_mo_mo.yaml.tsv</code></li>
-</ul>
+<p>Which source files have the main variables and the profile QC flags. A file counts if it has the variable, even when all its values are missing. “Extra parameters” lists the other variables found.</p>
+<p>Files: <code>header/nrt_mo_mo.yaml.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2616,10 +2456,8 @@ in that order. See
 </table>
 </div>
 <h2 id="conversion-5"><a class="header" href="#conversion-5">Conversion</a></h2>
-<p>Counts after converting the source NetCDF files to Parquet and merging them into one file. The merge sorts each profile’s observations by increasing pressure and drops observations without a pressure value (a profile with no pressure at all is dropped with them). The upcast of a full down-and-up cast, found in the stored order before the merge, is kept apart as a profile of its own (see Mark passes). No other profile is dropped yet. These are the “original” numbers every later stage is compared against.</p>
-<ul>
-<li>File: <code>report/convert/nrt_mo_mo.parquet.tsv</code></li>
-</ul>
+<p>Counts after converting the source files and merging them into one file. The merge sorts each profile by pressure and drops levels with no pressure. The upcast of a full down-and-up cast becomes a profile of its own (see Mark passes). Later stages are compared with these numbers.</p>
+<p>Files: <code>convert/nrt_mo_mo.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2633,7 +2471,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Data mode</strong></p>
-<p>Observations per data mode for each parameter: real-time (R), adjusted in real time (A), or delayed mode (D), as recorded in the source files. Percentages are shares of all observations. Unknown counts observations with no data mode: a fill value in the source file, a file without data-mode information, or a parameter the file does not have.</p>
+<p>Observations by data mode for each parameter: real-time (R), adjusted (A) or delayed mode (D). Unknown means the file gives no data mode.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2647,11 +2485,8 @@ in that order. See
 </table>
 </div>
 <h2 id="pressure-order-5"><a class="header" href="#pressure-order-5">Pressure order</a></h2>
-<p>Checks, before the merge, that pressure increases along each profile in the order the source file stores it. A profile is counted when its pressure steps down between two observations; missing pressures are skipped and a repeated pressure is fine. “Reversed” profiles are stored from the bottom up, which the merge’s sort by pressure puts right; “non-monotonic” ones go both up and down, which can mean loops, spikes or misplaced levels, and the sort hides them. Shares are of the profiles, platforms and files checked; profiles without any pressure are not checked (the merge drops them). Nothing is removed here.</p>
-<ul>
-<li>File: <code>report/convert/checkpres/nrt_mo_mo.summary.tsv</code></li>
-<li>File: <code>report/convert/checkpres/nrt_mo_mo.platforms.tsv</code></li>
-</ul>
+<p>Checks that pressure increases along each profile, in the order the file stores it. “Reversed” profiles are stored from the bottom up; sorting by pressure fixes them. “Non-monotonic” profiles go up and down, which can mean loops or spikes; sorting hides this. Nothing is removed here.</p>
+<p>Files: <code>convert/checkpres/nrt_mo_mo.summary.tsv</code>, <code>convert/checkpres/nrt_mo_mo.platforms.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2669,7 +2504,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms</strong></p>
-<p>The platforms with the most such profiles, at most 10; the full list, and every profile with its time and position, are in the pressure-order reports.</p>
+<p>The 10 platforms with the most such profiles. The pressure-order reports list them all.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2682,11 +2517,8 @@ in that order. See
 </table>
 </div>
 <h2 id="direction-marks-5"><a class="header" href="#direction-marks-5">Direction marks</a></h2>
-<p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
-<ul>
-<li>File: <code>report/convert/upcast/nrt_mo_mo.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_mo_mo.direction_files.tsv</code></li>
-</ul>
+<p>The direction mark of each source record (A: going up, D: going down, U: unknown), compared with the order of its stored pressures. A mark disagrees when an A record is stored going down, or a D record going up. ctddump uses the marks only to split a full cast whose pressures cannot tell the passes apart. Counts cover whole source files, before any filter.</p>
+<p>Files: <code>convert/upcast/nrt_mo_mo.direction.tsv</code>, <code>convert/upcast/nrt_mo_mo.direction_files.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2703,7 +2535,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Files</strong></p>
-<p>Source files with and without a direction variable. A record of a file with the variable can still hold the fill value in its cell.</p>
+<p>Source files with and without a direction variable. A file with the variable can still have records with a fill value.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2718,7 +2550,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Marks against the stored pressures</strong></p>
-<p>Each mark against the stored order. “Disagree” is the A records stored going down and the D records stored going up, as a share of the records with that mark.</p>
+<p>Each mark against the stored order. “Disagree” is the share of A records stored going down, and of D records stored going up.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2732,7 +2564,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms</strong></p>
-<p>The platforms with the most records whose mark disagrees with the stored order, at most 10; every platform is in the direction report.</p>
+<p>The 10 platforms with the most disagreeing records. The direction report lists them all.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2745,12 +2577,10 @@ in that order. See
 </table>
 </div>
 <h2 id="cleaning-5"><a class="header" href="#cleaning-5">Cleaning</a></h2>
-<p>Stages that drop whole profiles that are unusable or out of scope, and the upcast levels of full casts. They run in the order below, each on the output of the previous one, so the counts fall monotonically.</p>
+<p>These stages drop profiles that are unusable or outside the region. Each runs on the output of the one before, so the counts never go up.</p>
 <h3 id="drop-bad-qc-5"><a class="header" href="#drop-bad-qc-5">Drop bad QC</a></h3>
-<p>Drops whole profiles whose profile-level quality flags are bad. A profile is kept only if both its time and position QC are good (flag 1) or absent. Many files ship no profile-level QC, and those profiles are kept.</p>
-<ul>
-<li>File: <code>report/clean/dropqc/nrt_mo_mo.parquet.tsv</code></li>
-</ul>
+<p>Drops profiles whose time or position QC flag is bad. Profiles with good flags (1) or no flags are kept.</p>
+<p>Files: <code>clean/dropqc/nrt_mo_mo.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2764,10 +2594,8 @@ in that order. See
 </table>
 </div>
 <h3 id="filter-by-region-5"><a class="header" href="#filter-by-region-5">Filter by region</a></h3>
-<p>Keeps only the profiles whose position falls inside the region’s bounding box. A profile with a missing position counts as outside and is dropped.</p>
-<ul>
-<li>File: <code>report/clean/filter/nrt_mo_mo.parquet.tsv</code></li>
-</ul>
+<p>Keeps the profiles inside the region’s bounding box. Profiles with no position are dropped.</p>
+<p>Files: <code>clean/filter/nrt_mo_mo.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2781,7 +2609,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Bounding box</strong></p>
-<p>Geographic extent of the profiles that survived the filter, in decimal degrees. The “Original” column, when present, is the extent of the converted data before any cleaning stage ran, so the two columns show how much the bounding box tightened. Profiles with a missing position are ignored.</p>
+<p>The area the kept profiles cover, in degrees. “Original” is the area before cleaning.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2796,16 +2624,8 @@ in that order. See
 </table>
 </div>
 <h3 id="mark-passes-5"><a class="header" href="#mark-passes-5">Mark passes</a></h3>
-<p>Every profile is marked as a downcast, an upcast, or mixed: two or more passes of a cast in one profile, which sorting by pressure cannot make right. Mixed profiles are kept whole and only marked (the <code>cast_pass</code> and <code>mixed_by</code> columns); nothing is repaired. Three tests find them: the stored order of a source record goes down and up more than once (stored); many levels repeat a pressure with a different temperature (repeated pressures); or the sorted levels alternate between two smooth passes (interleaved passes). Full CTD casts, a downcast to depth followed by an upcast back to the surface, are found in each file’s stored order before the merge, which would interleave the two passes, and their upcast is kept apart as a profile of its own (or dropped, when the pipeline asks for it). A cast is found in one record (the levels after the deepest one form the upcast), split over records of the same file, platform, time and position, or, where the pressures cannot tell the passes apart, split by the records’ direction marks (A for the upcast). A cast stays whole, and mixed, when one of its passes would be left without the temperature or salinity the other has (dropping all-NA profiles would drop it). A pass counts when it has at least the minimum number of levels and spans at least the minimum share of the record’s pressure range and the minimum number of decibars. The stage runs after the QC and region filters, so the counts are those of the data that is kept.</p>
-<ul>
-<li>File: <code>report/clean/markpass/nrt_mo_mo.parquet.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_mo_mo.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_mo_mo.platforms.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_mo_mo.casts.summary.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_mo_mo.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_mo_mo.casts.profiles.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_mo_mo.casts.platforms.tsv</code></li>
-</ul>
+<p>Marks each profile as down, up or mixed (two or more passes in one profile). Mixed profiles are kept, not fixed. The upcast of a full cast becomes a profile of its own.</p>
+<p>Files: <code>clean/markpass/nrt_mo_mo.parquet.tsv</code>, <code>clean/markpass/nrt_mo_mo.summary.tsv</code>, <code>clean/markpass/nrt_mo_mo.platforms.tsv</code>, <code>clean/markpass/nrt_mo_mo.casts.summary.tsv</code>, <code>convert/upcast/nrt_mo_mo.summary.tsv</code>, <code>clean/markpass/nrt_mo_mo.casts.profiles.tsv</code>, <code>clean/markpass/nrt_mo_mo.casts.platforms.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2819,7 +2639,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Profiles by pass</strong></p>
-<p>Profiles by mark after this stage. A mixed profile can be found by more than one test, so the test counts can add up to more than the mixed profiles.</p>
+<p>Stored order: stored going down and up. Repeated pressures: same pressure, different values. Interleaved: zigzags between two passes. Two branches: two smooth lines. Dense: too many levels for the platform. A profile can fail several tests.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2839,7 +2659,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Passes the direction marks do not describe</strong></p>
-<p>Profiles whose passes a user cannot tell apart from the file (<code>pass_severity</code>, <code>pass_reason</code>). Every mixed profile is an error: one direction mark per record cannot describe two passes, and the reason says how the file marks it (no direction variable, fill value, U, one A or D for several passes, several marks). A down or up profile is a warning when its rows carry several marks, when a down profile is marked A or an up profile D, or when an up profile has no A or D. A profile can have several reasons.</p>
+<p>Every mixed profile is an error. A down or up profile is a warning when its direction marks are wrong or missing.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2860,7 +2680,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms with mixed profiles</strong></p>
-<p>The platforms with the most mixed profiles, at most 10; every up and mixed profile, with the tests’ measures, is in the marks report.</p>
+<p>The 10 platforms with the most mixed profiles.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2895,7 +2715,7 @@ in that order. See
 </table>
 </div>
 <p><strong>By case</strong></p>
-<p>The casts by how they were found. “Records” counts the source records of these casts, “Upcast records” those that form the upcast on their own, and the levels are split between the downcast and the upcast. An upcast-only group, and a cast kept whole, have no separate upcast.</p>
+<p>How the full casts were found.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2907,7 +2727,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms</strong></p>
-<p>The platforms with the most upcast levels, at most 10; the full list, and every cast with its records, time and position, are in the cast reports.</p>
+<p>The 10 platforms with the most upcast levels.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2919,10 +2739,8 @@ in that order. See
 </table>
 </div>
 <h3 id="drop-all-na-profiles-5"><a class="header" href="#drop-all-na-profiles-5">Drop all-NA profiles</a></h3>
-<p>Drops whole profiles that carry no valid measurement at all in any one of temperature, salinity, or pressure. A profile is kept only if each of the three has at least one valid observation.</p>
-<ul>
-<li>File: <code>report/clean/dropna/nrt_mo_mo.parquet.tsv</code></li>
-</ul>
+<p>Drops profiles with no valid temperature, no valid salinity, or no valid pressure.</p>
+<p>Files: <code>clean/dropna/nrt_mo_mo.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2936,13 +2754,10 @@ in that order. See
 </table>
 </div>
 <h2 id="deduplication-5"><a class="header" href="#deduplication-5">Deduplication</a></h2>
-<p>Stages that find and remove profiles measuring the same time and place. Profiles match on date and rounded longitude/latitude. The platform is not part of the key, so duplicates are found across platforms as well as within one.</p>
+<p>These stages find profiles taken at the same time and place, and keep one of each. Profiles match on date and rounded position, across all platforms.</p>
 <h3 id="mark-duplicates-5"><a class="header" href="#mark-duplicates-5">Mark duplicates</a></h3>
-<p>Flags every profile that shares its (date, position) key with at least one other. Nothing is removed here, so the counts match the previous stage; “Duplicate profiles” is the pool the next stage picks a survivor from.</p>
-<ul>
-<li>File: <code>report/dedup/markdup/nrt_mo_mo.parquet.tsv</code></li>
-<li>File: <code>output/dedup/markdup/nrt_mo_mo.dups.tsv</code></li>
-</ul>
+<p>Marks every profile that shares its date and position with another. Nothing is removed here.</p>
+<p>Files: <code>dedup/markdup/nrt_mo_mo.parquet.tsv</code>, <code>dedup/markdup/nrt_mo_mo.dups.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2957,7 +2772,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicates within a platform</strong></p>
-<p>Duplicate groups whose profiles all carry the same platform code: one platform reporting the same cast more than once. Percentages are shares of all duplicate profiles.</p>
+<p>Duplicates under one platform code: a platform reporting the same cast more than once.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2972,7 +2787,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicates across platforms</strong></p>
-<p>Duplicate groups whose profiles carry two or more different platform codes: the same cast reaching the archive under more than one platform, typically via overlapping products. Percentages are shares of all duplicate profiles.</p>
+<p>Duplicates under different platform codes: the same cast stored under more than one code.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -2987,7 +2802,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicate group sizes</strong></p>
-<p>How many profiles each duplicate group holds. A group of 2 is a cast recorded twice; larger groups are the same cast repeated more often. Sizes above 10 are pooled into the final row.</p>
+<p>How many profiles each duplicate group holds. Groups larger than 10 are counted in the last row.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3001,10 +2816,8 @@ in that order. See
 </table>
 </div>
 <h3 id="remove-duplicates-5"><a class="header" href="#remove-duplicates-5">Remove duplicates</a></h3>
-<p>Keeps one profile per duplicate key and drops the rest. The survivor is the profile with the most observations, with ties broken by first appearance. Profiles with no key (missing time or position) are never treated as duplicates and always survive.</p>
-<ul>
-<li>File: <code>report/dedup/dedup/nrt_mo_mo.parquet.tsv</code></li>
-</ul>
+<p>Keeps one profile of each duplicate group: the one with the most observations (the first one on a tie). Profiles with no time or position are always kept.</p>
+<p>Files: <code>dedup/dedup/nrt_mo_mo.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3018,13 +2831,10 @@ in that order. See
 </table>
 </div>
 <h2 id="comparison-5"><a class="header" href="#comparison-5">Comparison</a></h2>
-<p>How this product compares with the other products covering the same region. Each other product is measured with this one as the reference: how many of this product’s platforms and profiles it also holds, with profiles matched on date and rounded longitude/latitude. Coverage is one-directional, so a product that contains this one covers it fully while this one covers only part of it.</p>
-<ul>
-<li>File: <code>report/compare/mo_nrt_vs_cora.tsv</code></li>
-<li>File: <code>report/compare/mo_nrt_vs_gl.tsv</code></li>
-</ul>
+<p>How much of this product the other products in the region also hold. Profiles match on date and rounded position. Coverage goes one way: a larger product can hold all of this one, while this one holds only part of it.</p>
+<p>Files: <code>compare/mo_nrt_vs_cora.tsv</code>, <code>compare/mo_nrt_vs_gl.tsv</code></p>
 <p><strong>This product</strong></p>
-<p>This product’s own totals, the denominators the coverage below is measured against. “Profiles without a key” have a missing time or position, so they can never be matched and are counted against coverage.</p>
+<p>The totals the shares below are based on. Profiles without a key have no time or position, so they never match.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3039,7 +2849,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Coverage of other products</strong></p>
-<p>One row per other product. “Platform coverage” is the share of this product’s platforms the other also has; “Profile coverage” the share of its profiles. Among the profiles found in both, “Same obs” carry the same number of observations in each product and “Diff obs” differ, which separates the same profiles cleaned differently from genuinely different ones; “Obs agreement” is the share of matched profiles that are the same.</p>
+<p>One row per other product: the share of this product’s platforms and profiles it also has. Of the profiles in both, “Same obs” have the same number of observations in each product and “Diff obs” do not. “Obs agreement” is the share that are the same.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3054,13 +2864,11 @@ in that order. See
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="mediterranean-sea-near-real-time-global-product-gl"><a class="header" href="#mediterranean-sea-near-real-time-global-product-gl">Mediterranean Sea: Near Real Time, global product (GL)</a></h1>
 <blockquote>
-<p>Global (GL) Near Real Time product restricted to this region’s bounding box. It overlaps the regional product, so a profile can appear in both and duplicates are expected.</p>
+<p>The global Near Real Time product, cut to this region. It overlaps the regional product, so expect duplicates.</p>
 </blockquote>
 <h2 id="file-summary-6"><a class="header" href="#file-summary-6">File summary</a></h2>
-<p>Coverage of the core measurement variables and the two profile-level QC flags across the source NetCDF files. A file counts as having one if the variable is present, regardless of how many of its values are valid. “Extra parameters” lists the non-core variables seen in any file.</p>
-<ul>
-<li>File: <code>report/header/nrt_mo_gl.yaml.tsv</code></li>
-</ul>
+<p>Which source files have the main variables and the profile QC flags. A file counts if it has the variable, even when all its values are missing. “Extra parameters” lists the other variables found.</p>
+<p>Files: <code>header/nrt_mo_gl.yaml.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3079,10 +2887,8 @@ in that order. See
 </table>
 </div>
 <h2 id="conversion-6"><a class="header" href="#conversion-6">Conversion</a></h2>
-<p>Counts after converting the source NetCDF files to Parquet and merging them into one file. The merge sorts each profile’s observations by increasing pressure and drops observations without a pressure value (a profile with no pressure at all is dropped with them). The upcast of a full down-and-up cast, found in the stored order before the merge, is kept apart as a profile of its own (see Mark passes). No other profile is dropped yet. These are the “original” numbers every later stage is compared against.</p>
-<ul>
-<li>File: <code>report/convert/nrt_mo_gl.parquet.tsv</code></li>
-</ul>
+<p>Counts after converting the source files and merging them into one file. The merge sorts each profile by pressure and drops levels with no pressure. The upcast of a full down-and-up cast becomes a profile of its own (see Mark passes). Later stages are compared with these numbers.</p>
+<p>Files: <code>convert/nrt_mo_gl.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3096,7 +2902,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Data mode</strong></p>
-<p>Observations per data mode for each parameter: real-time (R), adjusted in real time (A), or delayed mode (D), as recorded in the source files. Percentages are shares of all observations. Unknown counts observations with no data mode: a fill value in the source file, a file without data-mode information, or a parameter the file does not have.</p>
+<p>Observations by data mode for each parameter: real-time (R), adjusted (A) or delayed mode (D). Unknown means the file gives no data mode.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3110,11 +2916,8 @@ in that order. See
 </table>
 </div>
 <h2 id="pressure-order-6"><a class="header" href="#pressure-order-6">Pressure order</a></h2>
-<p>Checks, before the merge, that pressure increases along each profile in the order the source file stores it. A profile is counted when its pressure steps down between two observations; missing pressures are skipped and a repeated pressure is fine. “Reversed” profiles are stored from the bottom up, which the merge’s sort by pressure puts right; “non-monotonic” ones go both up and down, which can mean loops, spikes or misplaced levels, and the sort hides them. Shares are of the profiles, platforms and files checked; profiles without any pressure are not checked (the merge drops them). Nothing is removed here.</p>
-<ul>
-<li>File: <code>report/convert/checkpres/nrt_mo_gl.summary.tsv</code></li>
-<li>File: <code>report/convert/checkpres/nrt_mo_gl.platforms.tsv</code></li>
-</ul>
+<p>Checks that pressure increases along each profile, in the order the file stores it. “Reversed” profiles are stored from the bottom up; sorting by pressure fixes them. “Non-monotonic” profiles go up and down, which can mean loops or spikes; sorting hides this. Nothing is removed here.</p>
+<p>Files: <code>convert/checkpres/nrt_mo_gl.summary.tsv</code>, <code>convert/checkpres/nrt_mo_gl.platforms.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3132,7 +2935,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms</strong></p>
-<p>The platforms with the most such profiles, at most 10; the full list, and every profile with its time and position, are in the pressure-order reports.</p>
+<p>The 10 platforms with the most such profiles. The pressure-order reports list them all.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3153,11 +2956,8 @@ in that order. See
 </table>
 </div>
 <h2 id="direction-marks-6"><a class="header" href="#direction-marks-6">Direction marks</a></h2>
-<p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
-<ul>
-<li>File: <code>report/convert/upcast/nrt_mo_gl.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_mo_gl.direction_files.tsv</code></li>
-</ul>
+<p>The direction mark of each source record (A: going up, D: going down, U: unknown), compared with the order of its stored pressures. A mark disagrees when an A record is stored going down, or a D record going up. ctddump uses the marks only to split a full cast whose pressures cannot tell the passes apart. Counts cover whole source files, before any filter.</p>
+<p>Files: <code>convert/upcast/nrt_mo_gl.direction.tsv</code>, <code>convert/upcast/nrt_mo_gl.direction_files.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3174,7 +2974,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Files</strong></p>
-<p>Source files with and without a direction variable. A record of a file with the variable can still hold the fill value in its cell.</p>
+<p>Source files with and without a direction variable. A file with the variable can still have records with a fill value.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3189,7 +2989,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Marks against the stored pressures</strong></p>
-<p>Each mark against the stored order. “Disagree” is the A records stored going down and the D records stored going up, as a share of the records with that mark.</p>
+<p>Each mark against the stored order. “Disagree” is the share of A records stored going down, and of D records stored going up.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3204,7 +3004,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms</strong></p>
-<p>The platforms with the most records whose mark disagrees with the stored order, at most 10; every platform is in the direction report.</p>
+<p>The 10 platforms with the most disagreeing records. The direction report lists them all.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3225,12 +3025,10 @@ in that order. See
 </table>
 </div>
 <h2 id="cleaning-6"><a class="header" href="#cleaning-6">Cleaning</a></h2>
-<p>Stages that drop whole profiles that are unusable or out of scope, and the upcast levels of full casts. They run in the order below, each on the output of the previous one, so the counts fall monotonically.</p>
+<p>These stages drop profiles that are unusable or outside the region. Each runs on the output of the one before, so the counts never go up.</p>
 <h3 id="drop-bad-qc-6"><a class="header" href="#drop-bad-qc-6">Drop bad QC</a></h3>
-<p>Drops whole profiles whose profile-level quality flags are bad. A profile is kept only if both its time and position QC are good (flag 1) or absent. Many files ship no profile-level QC, and those profiles are kept.</p>
-<ul>
-<li>File: <code>report/clean/dropqc/nrt_mo_gl.parquet.tsv</code></li>
-</ul>
+<p>Drops profiles whose time or position QC flag is bad. Profiles with good flags (1) or no flags are kept.</p>
+<p>Files: <code>clean/dropqc/nrt_mo_gl.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3244,10 +3042,8 @@ in that order. See
 </table>
 </div>
 <h3 id="filter-by-region-6"><a class="header" href="#filter-by-region-6">Filter by region</a></h3>
-<p>Keeps only the profiles whose position falls inside the region’s bounding box. A profile with a missing position counts as outside and is dropped.</p>
-<ul>
-<li>File: <code>report/clean/filter/nrt_mo_gl.parquet.tsv</code></li>
-</ul>
+<p>Keeps the profiles inside the region’s bounding box. Profiles with no position are dropped.</p>
+<p>Files: <code>clean/filter/nrt_mo_gl.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3261,7 +3057,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Bounding box</strong></p>
-<p>Geographic extent of the profiles that survived the filter, in decimal degrees. The “Original” column, when present, is the extent of the converted data before any cleaning stage ran, so the two columns show how much the bounding box tightened. Profiles with a missing position are ignored.</p>
+<p>The area the kept profiles cover, in degrees. “Original” is the area before cleaning.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3276,16 +3072,8 @@ in that order. See
 </table>
 </div>
 <h3 id="mark-passes-6"><a class="header" href="#mark-passes-6">Mark passes</a></h3>
-<p>Every profile is marked as a downcast, an upcast, or mixed: two or more passes of a cast in one profile, which sorting by pressure cannot make right. Mixed profiles are kept whole and only marked (the <code>cast_pass</code> and <code>mixed_by</code> columns); nothing is repaired. Three tests find them: the stored order of a source record goes down and up more than once (stored); many levels repeat a pressure with a different temperature (repeated pressures); or the sorted levels alternate between two smooth passes (interleaved passes). Full CTD casts, a downcast to depth followed by an upcast back to the surface, are found in each file’s stored order before the merge, which would interleave the two passes, and their upcast is kept apart as a profile of its own (or dropped, when the pipeline asks for it). A cast is found in one record (the levels after the deepest one form the upcast), split over records of the same file, platform, time and position, or, where the pressures cannot tell the passes apart, split by the records’ direction marks (A for the upcast). A cast stays whole, and mixed, when one of its passes would be left without the temperature or salinity the other has (dropping all-NA profiles would drop it). A pass counts when it has at least the minimum number of levels and spans at least the minimum share of the record’s pressure range and the minimum number of decibars. The stage runs after the QC and region filters, so the counts are those of the data that is kept.</p>
-<ul>
-<li>File: <code>report/clean/markpass/nrt_mo_gl.parquet.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_mo_gl.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_mo_gl.platforms.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_mo_gl.casts.summary.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_mo_gl.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_mo_gl.casts.profiles.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_mo_gl.casts.platforms.tsv</code></li>
-</ul>
+<p>Marks each profile as down, up or mixed (two or more passes in one profile). Mixed profiles are kept, not fixed. The upcast of a full cast becomes a profile of its own.</p>
+<p>Files: <code>clean/markpass/nrt_mo_gl.parquet.tsv</code>, <code>clean/markpass/nrt_mo_gl.summary.tsv</code>, <code>clean/markpass/nrt_mo_gl.platforms.tsv</code>, <code>clean/markpass/nrt_mo_gl.casts.summary.tsv</code>, <code>convert/upcast/nrt_mo_gl.summary.tsv</code>, <code>clean/markpass/nrt_mo_gl.casts.profiles.tsv</code>, <code>clean/markpass/nrt_mo_gl.casts.platforms.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3299,7 +3087,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Profiles by pass</strong></p>
-<p>Profiles by mark after this stage. A mixed profile can be found by more than one test, so the test counts can add up to more than the mixed profiles.</p>
+<p>Stored order: stored going down and up. Repeated pressures: same pressure, different values. Interleaved: zigzags between two passes. Two branches: two smooth lines. Dense: too many levels for the platform. A profile can fail several tests.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3319,7 +3107,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Passes the direction marks do not describe</strong></p>
-<p>Profiles whose passes a user cannot tell apart from the file (<code>pass_severity</code>, <code>pass_reason</code>). Every mixed profile is an error: one direction mark per record cannot describe two passes, and the reason says how the file marks it (no direction variable, fill value, U, one A or D for several passes, several marks). A down or up profile is a warning when its rows carry several marks, when a down profile is marked A or an up profile D, or when an up profile has no A or D. A profile can have several reasons.</p>
+<p>Every mixed profile is an error. A down or up profile is a warning when its direction marks are wrong or missing.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3340,7 +3128,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms with mixed profiles</strong></p>
-<p>The platforms with the most mixed profiles, at most 10; every up and mixed profile, with the tests’ measures, is in the marks report.</p>
+<p>The 10 platforms with the most mixed profiles.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3383,7 +3171,7 @@ in that order. See
 </table>
 </div>
 <p><strong>By case</strong></p>
-<p>The casts by how they were found. “Records” counts the source records of these casts, “Upcast records” those that form the upcast on their own, and the levels are split between the downcast and the upcast. An upcast-only group, and a cast kept whole, have no separate upcast.</p>
+<p>How the full casts were found.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3398,7 +3186,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Largest casts</strong></p>
-<p>The casts with the largest upcasts, at most 10, for checking by hand: the source file, its records (the upcast records in the next column), the time, and the pressure range of the downcast.</p>
+<p>The 10 largest upcasts, to check by hand.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3419,7 +3207,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms</strong></p>
-<p>The platforms with the most upcast levels, at most 10; the full list, and every cast with its records, time and position, are in the cast reports.</p>
+<p>The 10 platforms with the most upcast levels.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3440,10 +3228,8 @@ in that order. See
 </table>
 </div>
 <h3 id="drop-all-na-profiles-6"><a class="header" href="#drop-all-na-profiles-6">Drop all-NA profiles</a></h3>
-<p>Drops whole profiles that carry no valid measurement at all in any one of temperature, salinity, or pressure. A profile is kept only if each of the three has at least one valid observation.</p>
-<ul>
-<li>File: <code>report/clean/dropna/nrt_mo_gl.parquet.tsv</code></li>
-</ul>
+<p>Drops profiles with no valid temperature, no valid salinity, or no valid pressure.</p>
+<p>Files: <code>clean/dropna/nrt_mo_gl.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3457,13 +3243,10 @@ in that order. See
 </table>
 </div>
 <h2 id="deduplication-6"><a class="header" href="#deduplication-6">Deduplication</a></h2>
-<p>Stages that find and remove profiles measuring the same time and place. Profiles match on date and rounded longitude/latitude. The platform is not part of the key, so duplicates are found across platforms as well as within one.</p>
+<p>These stages find profiles taken at the same time and place, and keep one of each. Profiles match on date and rounded position, across all platforms.</p>
 <h3 id="mark-duplicates-6"><a class="header" href="#mark-duplicates-6">Mark duplicates</a></h3>
-<p>Flags every profile that shares its (date, position) key with at least one other. Nothing is removed here, so the counts match the previous stage; “Duplicate profiles” is the pool the next stage picks a survivor from.</p>
-<ul>
-<li>File: <code>report/dedup/markdup/nrt_mo_gl.parquet.tsv</code></li>
-<li>File: <code>output/dedup/markdup/nrt_mo_gl.dups.tsv</code></li>
-</ul>
+<p>Marks every profile that shares its date and position with another. Nothing is removed here.</p>
+<p>Files: <code>dedup/markdup/nrt_mo_gl.parquet.tsv</code>, <code>dedup/markdup/nrt_mo_gl.dups.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3478,7 +3261,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicates within a platform</strong></p>
-<p>Duplicate groups whose profiles all carry the same platform code: one platform reporting the same cast more than once. Percentages are shares of all duplicate profiles.</p>
+<p>Duplicates under one platform code: a platform reporting the same cast more than once.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3493,7 +3276,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicates across platforms</strong></p>
-<p>Duplicate groups whose profiles carry two or more different platform codes: the same cast reaching the archive under more than one platform, typically via overlapping products. Percentages are shares of all duplicate profiles.</p>
+<p>Duplicates under different platform codes: the same cast stored under more than one code.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3508,7 +3291,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicate group sizes</strong></p>
-<p>How many profiles each duplicate group holds. A group of 2 is a cast recorded twice; larger groups are the same cast repeated more often. Sizes above 10 are pooled into the final row.</p>
+<p>How many profiles each duplicate group holds. Groups larger than 10 are counted in the last row.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3529,10 +3312,8 @@ in that order. See
 </table>
 </div>
 <h3 id="remove-duplicates-6"><a class="header" href="#remove-duplicates-6">Remove duplicates</a></h3>
-<p>Keeps one profile per duplicate key and drops the rest. The survivor is the profile with the most observations, with ties broken by first appearance. Profiles with no key (missing time or position) are never treated as duplicates and always survive.</p>
-<ul>
-<li>File: <code>report/dedup/dedup/nrt_mo_gl.parquet.tsv</code></li>
-</ul>
+<p>Keeps one profile of each duplicate group: the one with the most observations (the first one on a tie). Profiles with no time or position are always kept.</p>
+<p>Files: <code>dedup/dedup/nrt_mo_gl.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3546,13 +3327,10 @@ in that order. See
 </table>
 </div>
 <h2 id="comparison-6"><a class="header" href="#comparison-6">Comparison</a></h2>
-<p>How this product compares with the other products covering the same region. Each other product is measured with this one as the reference: how many of this product’s platforms and profiles it also holds, with profiles matched on date and rounded longitude/latitude. Coverage is one-directional, so a product that contains this one covers it fully while this one covers only part of it.</p>
-<ul>
-<li>File: <code>report/compare/mo_gl_vs_cora.tsv</code></li>
-<li>File: <code>report/compare/mo_nrt_vs_gl.tsv</code></li>
-</ul>
+<p>How much of this product the other products in the region also hold. Profiles match on date and rounded position. Coverage goes one way: a larger product can hold all of this one, while this one holds only part of it.</p>
+<p>Files: <code>compare/mo_gl_vs_cora.tsv</code>, <code>compare/mo_nrt_vs_gl.tsv</code></p>
 <p><strong>This product</strong></p>
-<p>This product’s own totals, the denominators the coverage below is measured against. “Profiles without a key” have a missing time or position, so they can never be matched and are counted against coverage.</p>
+<p>The totals the shares below are based on. Profiles without a key have no time or position, so they never match.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3567,7 +3345,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Coverage of other products</strong></p>
-<p>One row per other product. “Platform coverage” is the share of this product’s platforms the other also has; “Profile coverage” the share of its profiles. Among the profiles found in both, “Same obs” carry the same number of observations in each product and “Diff obs” differ, which separates the same profiles cleaned differently from genuinely different ones; “Obs agreement” is the share of matched profiles that are the same.</p>
+<p>One row per other product: the share of this product’s platforms and profiles it also has. Of the profiles in both, “Same obs” have the same number of observations in each product and “Diff obs” do not. “Obs agreement” is the share that are the same.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3582,13 +3360,11 @@ in that order. See
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="mediterranean-sea-cora-reanalysis"><a class="header" href="#mediterranean-sea-cora-reanalysis">Mediterranean Sea: CORA reanalysis</a></h1>
 <blockquote>
-<p>CORA delayed-mode reanalysis. Source files hold many platforms each, and the profiles are re-processed rather than near real time.</p>
+<p>The CORA reanalysis: re-processed, delayed-mode data. Each source file holds many platforms.</p>
 </blockquote>
 <h2 id="file-summary-7"><a class="header" href="#file-summary-7">File summary</a></h2>
-<p>Coverage of the core measurement variables and the two profile-level QC flags across the source NetCDF files. A file counts as having one if the variable is present, regardless of how many of its values are valid. “Extra parameters” lists the non-core variables seen in any file.</p>
-<ul>
-<li>File: <code>report/header/cora_mo.yaml.tsv</code></li>
-</ul>
+<p>Which source files have the main variables and the profile QC flags. A file counts if it has the variable, even when all its values are missing. “Extra parameters” lists the other variables found.</p>
+<p>Files: <code>header/cora_mo.yaml.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3607,10 +3383,8 @@ in that order. See
 </table>
 </div>
 <h2 id="conversion-7"><a class="header" href="#conversion-7">Conversion</a></h2>
-<p>Counts after converting the source NetCDF files to Parquet and merging them into one file. The merge sorts each profile’s observations by increasing pressure and drops observations without a pressure value (a profile with no pressure at all is dropped with them). The upcast of a full down-and-up cast, found in the stored order before the merge, is kept apart as a profile of its own (see Mark passes). No other profile is dropped yet. These are the “original” numbers every later stage is compared against.</p>
-<ul>
-<li>File: <code>report/convert/cora_mo.parquet.tsv</code></li>
-</ul>
+<p>Counts after converting the source files and merging them into one file. The merge sorts each profile by pressure and drops levels with no pressure. The upcast of a full down-and-up cast becomes a profile of its own (see Mark passes). Later stages are compared with these numbers.</p>
+<p>Files: <code>convert/cora_mo.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3624,7 +3398,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Data mode</strong></p>
-<p>Observations per data mode for each parameter: real-time (R), adjusted in real time (A), or delayed mode (D), as recorded in the source files. Percentages are shares of all observations. Unknown counts observations with no data mode: a fill value in the source file, a file without data-mode information, or a parameter the file does not have.</p>
+<p>Observations by data mode for each parameter: real-time (R), adjusted (A) or delayed mode (D). Unknown means the file gives no data mode.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3638,11 +3412,8 @@ in that order. See
 </table>
 </div>
 <h2 id="pressure-order-7"><a class="header" href="#pressure-order-7">Pressure order</a></h2>
-<p>Checks, before the merge, that pressure increases along each profile in the order the source file stores it. A profile is counted when its pressure steps down between two observations; missing pressures are skipped and a repeated pressure is fine. “Reversed” profiles are stored from the bottom up, which the merge’s sort by pressure puts right; “non-monotonic” ones go both up and down, which can mean loops, spikes or misplaced levels, and the sort hides them. Shares are of the profiles, platforms and files checked; profiles without any pressure are not checked (the merge drops them). Nothing is removed here.</p>
-<ul>
-<li>File: <code>report/convert/checkpres/cora_mo.summary.tsv</code></li>
-<li>File: <code>report/convert/checkpres/cora_mo.platforms.tsv</code></li>
-</ul>
+<p>Checks that pressure increases along each profile, in the order the file stores it. “Reversed” profiles are stored from the bottom up; sorting by pressure fixes them. “Non-monotonic” profiles go up and down, which can mean loops or spikes; sorting hides this. Nothing is removed here.</p>
+<p>Files: <code>convert/checkpres/cora_mo.summary.tsv</code>, <code>convert/checkpres/cora_mo.platforms.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3660,7 +3431,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms</strong></p>
-<p>The platforms with the most such profiles, at most 10; the full list, and every profile with its time and position, are in the pressure-order reports.</p>
+<p>The 10 platforms with the most such profiles. The pressure-order reports list them all.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3681,11 +3452,8 @@ in that order. See
 </table>
 </div>
 <h2 id="direction-marks-7"><a class="header" href="#direction-marks-7">Direction marks</a></h2>
-<p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
-<ul>
-<li>File: <code>report/convert/upcast/cora_mo.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/cora_mo.direction_files.tsv</code></li>
-</ul>
+<p>The direction mark of each source record (A: going up, D: going down, U: unknown), compared with the order of its stored pressures. A mark disagrees when an A record is stored going down, or a D record going up. ctddump uses the marks only to split a full cast whose pressures cannot tell the passes apart. Counts cover whole source files, before any filter.</p>
+<p>Files: <code>convert/upcast/cora_mo.direction.tsv</code>, <code>convert/upcast/cora_mo.direction_files.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3702,7 +3470,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Files</strong></p>
-<p>Source files with and without a direction variable. A record of a file with the variable can still hold the fill value in its cell.</p>
+<p>Source files with and without a direction variable. A file with the variable can still have records with a fill value.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3717,12 +3485,10 @@ in that order. See
 </table>
 </div>
 <h2 id="cleaning-7"><a class="header" href="#cleaning-7">Cleaning</a></h2>
-<p>Stages that drop whole profiles that are unusable or out of scope, and the upcast levels of full casts. They run in the order below, each on the output of the previous one, so the counts fall monotonically.</p>
+<p>These stages drop profiles that are unusable or outside the region. Each runs on the output of the one before, so the counts never go up.</p>
 <h3 id="drop-bad-qc-7"><a class="header" href="#drop-bad-qc-7">Drop bad QC</a></h3>
-<p>Drops whole profiles whose profile-level quality flags are bad. A profile is kept only if both its time and position QC are good (flag 1) or absent. Many files ship no profile-level QC, and those profiles are kept.</p>
-<ul>
-<li>File: <code>report/clean/dropqc/cora_mo.parquet.tsv</code></li>
-</ul>
+<p>Drops profiles whose time or position QC flag is bad. Profiles with good flags (1) or no flags are kept.</p>
+<p>Files: <code>clean/dropqc/cora_mo.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3736,10 +3502,8 @@ in that order. See
 </table>
 </div>
 <h3 id="filter-by-region-7"><a class="header" href="#filter-by-region-7">Filter by region</a></h3>
-<p>Keeps only the profiles whose position falls inside the region’s bounding box. A profile with a missing position counts as outside and is dropped.</p>
-<ul>
-<li>File: <code>report/clean/filter/cora_mo.parquet.tsv</code></li>
-</ul>
+<p>Keeps the profiles inside the region’s bounding box. Profiles with no position are dropped.</p>
+<p>Files: <code>clean/filter/cora_mo.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3753,7 +3517,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Bounding box</strong></p>
-<p>Geographic extent of the profiles that survived the filter, in decimal degrees. The “Original” column, when present, is the extent of the converted data before any cleaning stage ran, so the two columns show how much the bounding box tightened. Profiles with a missing position are ignored.</p>
+<p>The area the kept profiles cover, in degrees. “Original” is the area before cleaning.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3768,16 +3532,8 @@ in that order. See
 </table>
 </div>
 <h3 id="mark-passes-7"><a class="header" href="#mark-passes-7">Mark passes</a></h3>
-<p>Every profile is marked as a downcast, an upcast, or mixed: two or more passes of a cast in one profile, which sorting by pressure cannot make right. Mixed profiles are kept whole and only marked (the <code>cast_pass</code> and <code>mixed_by</code> columns); nothing is repaired. Three tests find them: the stored order of a source record goes down and up more than once (stored); many levels repeat a pressure with a different temperature (repeated pressures); or the sorted levels alternate between two smooth passes (interleaved passes). Full CTD casts, a downcast to depth followed by an upcast back to the surface, are found in each file’s stored order before the merge, which would interleave the two passes, and their upcast is kept apart as a profile of its own (or dropped, when the pipeline asks for it). A cast is found in one record (the levels after the deepest one form the upcast), split over records of the same file, platform, time and position, or, where the pressures cannot tell the passes apart, split by the records’ direction marks (A for the upcast). A cast stays whole, and mixed, when one of its passes would be left without the temperature or salinity the other has (dropping all-NA profiles would drop it). A pass counts when it has at least the minimum number of levels and spans at least the minimum share of the record’s pressure range and the minimum number of decibars. The stage runs after the QC and region filters, so the counts are those of the data that is kept.</p>
-<ul>
-<li>File: <code>report/clean/markpass/cora_mo.parquet.tsv</code></li>
-<li>File: <code>report/clean/markpass/cora_mo.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/cora_mo.platforms.tsv</code></li>
-<li>File: <code>report/clean/markpass/cora_mo.casts.summary.tsv</code></li>
-<li>File: <code>report/convert/upcast/cora_mo.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/cora_mo.casts.profiles.tsv</code></li>
-<li>File: <code>report/clean/markpass/cora_mo.casts.platforms.tsv</code></li>
-</ul>
+<p>Marks each profile as down, up or mixed (two or more passes in one profile). Mixed profiles are kept, not fixed. The upcast of a full cast becomes a profile of its own.</p>
+<p>Files: <code>clean/markpass/cora_mo.parquet.tsv</code>, <code>clean/markpass/cora_mo.summary.tsv</code>, <code>clean/markpass/cora_mo.platforms.tsv</code>, <code>clean/markpass/cora_mo.casts.summary.tsv</code>, <code>convert/upcast/cora_mo.summary.tsv</code>, <code>clean/markpass/cora_mo.casts.profiles.tsv</code>, <code>clean/markpass/cora_mo.casts.platforms.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3791,7 +3547,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Profiles by pass</strong></p>
-<p>Profiles by mark after this stage. A mixed profile can be found by more than one test, so the test counts can add up to more than the mixed profiles.</p>
+<p>Stored order: stored going down and up. Repeated pressures: same pressure, different values. Interleaved: zigzags between two passes. Two branches: two smooth lines. Dense: too many levels for the platform. A profile can fail several tests.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3811,7 +3567,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Passes the direction marks do not describe</strong></p>
-<p>Profiles whose passes a user cannot tell apart from the file (<code>pass_severity</code>, <code>pass_reason</code>). Every mixed profile is an error: one direction mark per record cannot describe two passes, and the reason says how the file marks it (no direction variable, fill value, U, one A or D for several passes, several marks). A down or up profile is a warning when its rows carry several marks, when a down profile is marked A or an up profile D, or when an up profile has no A or D. A profile can have several reasons.</p>
+<p>Every mixed profile is an error. A down or up profile is a warning when its direction marks are wrong or missing.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3832,7 +3588,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms with mixed profiles</strong></p>
-<p>The platforms with the most mixed profiles, at most 10; every up and mixed profile, with the tests’ measures, is in the marks report.</p>
+<p>The 10 platforms with the most mixed profiles.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3875,7 +3631,7 @@ in that order. See
 </table>
 </div>
 <p><strong>By case</strong></p>
-<p>The casts by how they were found. “Records” counts the source records of these casts, “Upcast records” those that form the upcast on their own, and the levels are split between the downcast and the upcast. An upcast-only group, and a cast kept whole, have no separate upcast.</p>
+<p>How the full casts were found.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3889,7 +3645,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Largest casts</strong></p>
-<p>The casts with the largest upcasts, at most 10, for checking by hand: the source file, its records (the upcast records in the next column), the time, and the pressure range of the downcast.</p>
+<p>The 10 largest upcasts, to check by hand.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3910,7 +3666,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Platforms</strong></p>
-<p>The platforms with the most upcast levels, at most 10; the full list, and every cast with its records, time and position, are in the cast reports.</p>
+<p>The 10 platforms with the most upcast levels.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3931,10 +3687,8 @@ in that order. See
 </table>
 </div>
 <h3 id="drop-all-na-profiles-7"><a class="header" href="#drop-all-na-profiles-7">Drop all-NA profiles</a></h3>
-<p>Drops whole profiles that carry no valid measurement at all in any one of temperature, salinity, or pressure. A profile is kept only if each of the three has at least one valid observation.</p>
-<ul>
-<li>File: <code>report/clean/dropna/cora_mo.parquet.tsv</code></li>
-</ul>
+<p>Drops profiles with no valid temperature, no valid salinity, or no valid pressure.</p>
+<p>Files: <code>clean/dropna/cora_mo.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3948,13 +3702,10 @@ in that order. See
 </table>
 </div>
 <h2 id="deduplication-7"><a class="header" href="#deduplication-7">Deduplication</a></h2>
-<p>Stages that find and remove profiles measuring the same time and place. Profiles match on date and rounded longitude/latitude. The platform is not part of the key, so duplicates are found across platforms as well as within one.</p>
+<p>These stages find profiles taken at the same time and place, and keep one of each. Profiles match on date and rounded position, across all platforms.</p>
 <h3 id="mark-duplicates-7"><a class="header" href="#mark-duplicates-7">Mark duplicates</a></h3>
-<p>Flags every profile that shares its (date, position) key with at least one other. Nothing is removed here, so the counts match the previous stage; “Duplicate profiles” is the pool the next stage picks a survivor from.</p>
-<ul>
-<li>File: <code>report/dedup/markdup/cora_mo.parquet.tsv</code></li>
-<li>File: <code>output/dedup/markdup/cora_mo.dups.tsv</code></li>
-</ul>
+<p>Marks every profile that shares its date and position with another. Nothing is removed here.</p>
+<p>Files: <code>dedup/markdup/cora_mo.parquet.tsv</code>, <code>dedup/markdup/cora_mo.dups.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3969,7 +3720,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicates within a platform</strong></p>
-<p>Duplicate groups whose profiles all carry the same platform code: one platform reporting the same cast more than once. Percentages are shares of all duplicate profiles.</p>
+<p>Duplicates under one platform code: a platform reporting the same cast more than once.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3984,7 +3735,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicates across platforms</strong></p>
-<p>Duplicate groups whose profiles carry two or more different platform codes: the same cast reaching the archive under more than one platform, typically via overlapping products. Percentages are shares of all duplicate profiles.</p>
+<p>Duplicates under different platform codes: the same cast stored under more than one code.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -3999,7 +3750,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Duplicate group sizes</strong></p>
-<p>How many profiles each duplicate group holds. A group of 2 is a cast recorded twice; larger groups are the same cast repeated more often. Sizes above 10 are pooled into the final row.</p>
+<p>How many profiles each duplicate group holds. Groups larger than 10 are counted in the last row.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -4020,10 +3771,8 @@ in that order. See
 </table>
 </div>
 <h3 id="remove-duplicates-7"><a class="header" href="#remove-duplicates-7">Remove duplicates</a></h3>
-<p>Keeps one profile per duplicate key and drops the rest. The survivor is the profile with the most observations, with ties broken by first appearance. Profiles with no key (missing time or position) are never treated as duplicates and always survive.</p>
-<ul>
-<li>File: <code>report/dedup/dedup/cora_mo.parquet.tsv</code></li>
-</ul>
+<p>Keeps one profile of each duplicate group: the one with the most observations (the first one on a tie). Profiles with no time or position are always kept.</p>
+<p>Files: <code>dedup/dedup/cora_mo.parquet.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -4037,13 +3786,10 @@ in that order. See
 </table>
 </div>
 <h2 id="comparison-7"><a class="header" href="#comparison-7">Comparison</a></h2>
-<p>How this product compares with the other products covering the same region. Each other product is measured with this one as the reference: how many of this product’s platforms and profiles it also holds, with profiles matched on date and rounded longitude/latitude. Coverage is one-directional, so a product that contains this one covers it fully while this one covers only part of it.</p>
-<ul>
-<li>File: <code>report/compare/mo_gl_vs_cora.tsv</code></li>
-<li>File: <code>report/compare/mo_nrt_vs_cora.tsv</code></li>
-</ul>
+<p>How much of this product the other products in the region also hold. Profiles match on date and rounded position. Coverage goes one way: a larger product can hold all of this one, while this one holds only part of it.</p>
+<p>Files: <code>compare/mo_gl_vs_cora.tsv</code>, <code>compare/mo_nrt_vs_cora.tsv</code></p>
 <p><strong>This product</strong></p>
-<p>This product’s own totals, the denominators the coverage below is measured against. “Profiles without a key” have a missing time or position, so they can never be matched and are counted against coverage.</p>
+<p>The totals the shares below are based on. Profiles without a key have no time or position, so they never match.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -4058,7 +3804,7 @@ in that order. See
 </table>
 </div>
 <p><strong>Coverage of other products</strong></p>
-<p>One row per other product. “Platform coverage” is the share of this product’s platforms the other also has; “Profile coverage” the share of its profiles. Among the profiles found in both, “Same obs” carry the same number of observations in each product and “Diff obs” differ, which separates the same profiles cleaned differently from genuinely different ones; “Obs agreement” is the share of matched profiles that are the same.</p>
+<p>One row per other product: the share of this product’s platforms and profiles it also has. Of the profiles in both, “Same obs” have the same number of observations in each product and “Diff obs” do not. “Obs agreement” is the share that are the same.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -4074,16 +3820,7 @@ in that order. See
 <h1 id="full-casts-downcasts-and-upcasts"><a class="header" href="#full-casts-downcasts-and-upcasts">Full casts: downcasts and upcasts</a></h1>
 <h2 id="by-product"><a class="header" href="#by-product">By product</a></h2>
 <p>Full CTD casts in the cleaned data of every product: found in the source order of each file before the merge sorted it by pressure (<code>markpres</code>), and counted after the QC and region filters (<code>markpass</code>), so the counts are those of the data that is kept. The upcast is kept apart from the downcast, as a profile of its own, or dropped when the pipeline asks for it: the levels after the deepest one for a cast in one record, the upcast records for a cast split over records of the same file, platform, time and position, and the A records of a cast whose records the pressures cannot tell apart but the direction marks can. Groups of upcast records only are kept as upcasts, and a cast is kept whole (and marked mixed) when one of its passes would be left without the temperature or salinity the other has. Each product’s own page breaks these down further.</p>
-<ul>
-<li>File: <code>report/clean/markpass/nrt_ar_ar.casts.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_ar_gl.casts.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/cora_ar.casts.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_bo_bo.casts.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/cora_bo.casts.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_mo_mo.casts.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_mo_gl.casts.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/cora_mo.casts.summary.tsv</code></li>
-</ul>
+<p>Files: <code>report/clean/markpass/nrt_ar_ar.casts.summary.tsv</code>, <code>report/clean/markpass/nrt_ar_gl.casts.summary.tsv</code>, <code>report/clean/markpass/cora_ar.casts.summary.tsv</code>, <code>report/clean/markpass/nrt_bo_bo.casts.summary.tsv</code>, <code>report/clean/markpass/cora_bo.casts.summary.tsv</code>, <code>report/clean/markpass/nrt_mo_mo.casts.summary.tsv</code>, <code>report/clean/markpass/nrt_mo_gl.casts.summary.tsv</code>, <code>report/clean/markpass/cora_mo.casts.summary.tsv</code></p>
 <p>Settings: at least 5 levels per pass, rising at least 0.5 of the record’s pressure range and at least 5 dbar.</p>
 <div class="table-wrapper">
 <table>
@@ -4105,16 +3842,7 @@ in that order. See
 </div>
 <h2 id="direction-marks-8"><a class="header" href="#direction-marks-8">Direction marks</a></h2>
 <p>The direction mark of every source record (<code>DIRECTION</code>: A ascending, D descending, U unknown), over whole files before the QC and region filters. A mark disagrees with the stored pressures when an A record is stored going down (its last pressure deeper than its first) or a D record going up. The pressures decide which records form a cast’s upcast; the marks decide only where the pressures cannot, splitting a group of D and A records stored the same way. Products that share source files (the global NRT files feed every region they visit) count those records in each, so the rows are not summed.</p>
-<ul>
-<li>File: <code>report/convert/upcast/nrt_ar_ar.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_ar_gl.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/cora_ar.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_bo_bo.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/cora_bo.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_mo_mo.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_mo_gl.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/cora_mo.direction.tsv</code></li>
-</ul>
+<p>Files: <code>report/convert/upcast/nrt_ar_ar.direction.tsv</code>, <code>report/convert/upcast/nrt_ar_gl.direction.tsv</code>, <code>report/convert/upcast/cora_ar.direction.tsv</code>, <code>report/convert/upcast/nrt_bo_bo.direction.tsv</code>, <code>report/convert/upcast/cora_bo.direction.tsv</code>, <code>report/convert/upcast/nrt_mo_mo.direction.tsv</code>, <code>report/convert/upcast/nrt_mo_gl.direction.tsv</code>, <code>report/convert/upcast/cora_mo.direction.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -4134,9 +3862,7 @@ in that order. See
 </div>
 <h2 id="settings"><a class="header" href="#settings">Settings</a></h2>
 <p>The counts over whole files, before the region and QC filters, at the defaults and with one setting changed at a time. “Levels” is the fewest levels a pass needs (<code>--min-upcast-levels</code>), “Rise” the smallest share of the record’s pressure range it must span (<code>--min-upcast-rise</code>), and “Floor” the smallest rise in dbar (<code>--min-upcast-dbar</code>). The pairs of a downcast and an upcast record are clear cut, so the split count should barely move; the count of full casts in one record should change little between neighbouring settings. The records whose outcome changes are plotted on the Full casts: records that change page.</p>
-<ul>
-<li>File: <code>report/convert/upcast/sweep</code></li>
-</ul>
+<p>Files: <code>report/convert/upcast/sweep</code></p>
 <p><strong>Arctic Ocean: Near Real Time, regional product (AR)</strong></p>
 <div class="table-wrapper">
 <table>
@@ -4278,17 +4004,7 @@ in that order. See
 </div>
 <h2 id="casts-to-check"><a class="header" href="#casts-to-check">Casts to check</a></h2>
 <p>Casts picked for checking by hand, with what <code>markpres</code> decided for them over whole files, at the settings of the product table. A record not in a product’s upcast list was not handled: it is sorted as before.</p>
-<ul>
-<li>File: <code>report/convert/upcast/check.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_ar_ar.profiles.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_ar_gl.profiles.tsv</code></li>
-<li>File: <code>report/convert/upcast/cora_ar.profiles.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_bo_bo.profiles.tsv</code></li>
-<li>File: <code>report/convert/upcast/cora_bo.profiles.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_mo_mo.profiles.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_mo_gl.profiles.tsv</code></li>
-<li>File: <code>report/convert/upcast/cora_mo.profiles.tsv</code></li>
-</ul>
+<p>Files: <code>report/convert/upcast/check.tsv</code>, <code>report/convert/upcast/nrt_ar_ar.profiles.tsv</code>, <code>report/convert/upcast/nrt_ar_gl.profiles.tsv</code>, <code>report/convert/upcast/cora_ar.profiles.tsv</code>, <code>report/convert/upcast/nrt_bo_bo.profiles.tsv</code>, <code>report/convert/upcast/cora_bo.profiles.tsv</code>, <code>report/convert/upcast/nrt_mo_mo.profiles.tsv</code>, <code>report/convert/upcast/nrt_mo_gl.profiles.tsv</code>, <code>report/convert/upcast/cora_mo.profiles.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
