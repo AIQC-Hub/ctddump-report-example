@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-83a410a5.js";
+            window.path_to_searchindex_js = "searchindex-7c29a95d.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-0cb9b218.js"></script>
@@ -177,16 +177,7 @@
                         <h1 id="full-casts-downcasts-and-upcasts"><a class="header" href="#full-casts-downcasts-and-upcasts">Full casts: downcasts and upcasts</a></h1>
 <h2 id="by-product"><a class="header" href="#by-product">By product</a></h2>
 <p>Full CTD casts in the cleaned data of every product: found in the source order of each file before the merge sorted it by pressure (<code>markpres</code>), and counted after the QC and region filters (<code>markpass</code>), so the counts are those of the data that is kept. The upcast is kept apart from the downcast, as a profile of its own, or dropped when the pipeline asks for it: the levels after the deepest one for a cast in one record, the upcast records for a cast split over records of the same file, platform, time and position, and the A records of a cast whose records the pressures cannot tell apart but the direction marks can. Groups of upcast records only are kept as upcasts, and a cast is kept whole (and marked mixed) when one of its passes would be left without the temperature or salinity the other has. Each product’s own page breaks these down further.</p>
-<ul>
-<li>File: <code>report/clean/markpass/nrt_ar_ar.casts.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_ar_gl.casts.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/cora_ar.casts.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_bo_bo.casts.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/cora_bo.casts.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_mo_mo.casts.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/nrt_mo_gl.casts.summary.tsv</code></li>
-<li>File: <code>report/clean/markpass/cora_mo.casts.summary.tsv</code></li>
-</ul>
+<p>Files: <code>report/clean/markpass/nrt_ar_ar.casts.summary.tsv</code>, <code>report/clean/markpass/nrt_ar_gl.casts.summary.tsv</code>, <code>report/clean/markpass/cora_ar.casts.summary.tsv</code>, <code>report/clean/markpass/nrt_bo_bo.casts.summary.tsv</code>, <code>report/clean/markpass/cora_bo.casts.summary.tsv</code>, <code>report/clean/markpass/nrt_mo_mo.casts.summary.tsv</code>, <code>report/clean/markpass/nrt_mo_gl.casts.summary.tsv</code>, <code>report/clean/markpass/cora_mo.casts.summary.tsv</code></p>
 <p>Settings: at least 5 levels per pass, rising at least 0.5 of the record’s pressure range and at least 5 dbar.</p>
 <div class="table-wrapper">
 <table>
@@ -208,38 +199,27 @@
 </div>
 <h2 id="direction-marks"><a class="header" href="#direction-marks">Direction marks</a></h2>
 <p>The direction mark of every source record (<code>DIRECTION</code>: A ascending, D descending, U unknown), over whole files before the QC and region filters. A mark disagrees with the stored pressures when an A record is stored going down (its last pressure deeper than its first) or a D record going up. The pressures decide which records form a cast’s upcast; the marks decide only where the pressures cannot, splitting a group of D and A records stored the same way. Products that share source files (the global NRT files feed every region they visit) count those records in each, so the rows are not summed.</p>
-<ul>
-<li>File: <code>report/convert/upcast/nrt_ar_ar.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_ar_gl.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/cora_ar.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_bo_bo.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/cora_bo.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_mo_mo.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_mo_gl.direction.tsv</code></li>
-<li>File: <code>report/convert/upcast/cora_mo.direction.tsv</code></li>
-</ul>
+<p>Files: <code>report/convert/upcast/nrt_ar_ar.direction.tsv</code>, <code>report/convert/upcast/nrt_ar_gl.direction.tsv</code>, <code>report/convert/upcast/cora_ar.direction.tsv</code>, <code>report/convert/upcast/nrt_bo_bo.direction.tsv</code>, <code>report/convert/upcast/cora_bo.direction.tsv</code>, <code>report/convert/upcast/nrt_mo_mo.direction.tsv</code>, <code>report/convert/upcast/nrt_mo_gl.direction.tsv</code>, <code>report/convert/upcast/cora_mo.direction.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Product</th><th>Records</th><th>A</th><th>D</th><th>U</th><th>None</th><th>A stored down</th><th>% of A</th><th>D stored up</th><th>% of D</th></tr>
+<tr><th>Product</th><th>Records</th><th>A</th><th>D</th><th>U</th><th>Fill</th><th>No variable</th><th>A stored down</th><th>% of A</th><th>D stored up</th><th>% of D</th></tr>
 </thead>
 <tbody>
-<tr><td>Arctic Ocean: Near Real Time, regional product (AR)</td><td>358,351</td><td>0</td><td>0</td><td>0</td><td>358,351</td><td>0</td><td></td><td>0</td><td></td></tr>
-<tr><td>Arctic Ocean: Near Real Time, global product (GL)</td><td>753,991</td><td>16,760</td><td>597,641</td><td>138,937</td><td>653</td><td>11,135</td><td>66.4%</td><td>14</td><td>&lt;0.1%</td></tr>
-<tr><td>Arctic Ocean: CORA reanalysis</td><td>502,841</td><td>0</td><td>0</td><td>0</td><td>502,841</td><td>0</td><td></td><td>0</td><td></td></tr>
-<tr><td>Baltic Sea: Near Real Time, regional product (BO)</td><td>113,277</td><td>0</td><td>0</td><td>0</td><td>113,277</td><td>0</td><td></td><td>0</td><td></td></tr>
-<tr><td>Baltic Sea: CORA reanalysis</td><td>234,621</td><td>0</td><td>0</td><td>0</td><td>234,621</td><td>0</td><td></td><td>0</td><td></td></tr>
-<tr><td>Mediterranean Sea: Near Real Time, regional product (MO)</td><td>1,655</td><td>84</td><td>505</td><td>0</td><td>1,066</td><td>84</td><td>100.0%</td><td>0</td><td>0.0%</td></tr>
-<tr><td>Mediterranean Sea: Near Real Time, global product (GL)</td><td>433,306</td><td>26,057</td><td>342,785</td><td>64,462</td><td>2</td><td>14,148</td><td>54.3%</td><td>14</td><td>&lt;0.1%</td></tr>
-<tr><td>Mediterranean Sea: CORA reanalysis</td><td>100,158</td><td>0</td><td>0</td><td>0</td><td>100,158</td><td>0</td><td></td><td>0</td><td></td></tr>
+<tr><td>Arctic Ocean: Near Real Time, regional product (AR)</td><td>358,351</td><td>0</td><td>0</td><td>0</td><td>0</td><td>358,351</td><td>0</td><td></td><td>0</td><td></td></tr>
+<tr><td>Arctic Ocean: Near Real Time, global product (GL)</td><td>753,991</td><td>16,760</td><td>597,641</td><td>138,937</td><td>8</td><td>645</td><td>11,135</td><td>66.4%</td><td>14</td><td>&lt;0.1%</td></tr>
+<tr><td>Arctic Ocean: CORA reanalysis</td><td>502,841</td><td>0</td><td>0</td><td>0</td><td>0</td><td>502,841</td><td>0</td><td></td><td>0</td><td></td></tr>
+<tr><td>Baltic Sea: Near Real Time, regional product (BO)</td><td>113,277</td><td>0</td><td>0</td><td>0</td><td>0</td><td>113,277</td><td>0</td><td></td><td>0</td><td></td></tr>
+<tr><td>Baltic Sea: CORA reanalysis</td><td>234,621</td><td>0</td><td>0</td><td>0</td><td>0</td><td>234,621</td><td>0</td><td></td><td>0</td><td></td></tr>
+<tr><td>Mediterranean Sea: Near Real Time, regional product (MO)</td><td>1,655</td><td>84</td><td>505</td><td>0</td><td>0</td><td>1,066</td><td>84</td><td>100.0%</td><td>0</td><td>0.0%</td></tr>
+<tr><td>Mediterranean Sea: Near Real Time, global product (GL)</td><td>433,306</td><td>26,057</td><td>342,785</td><td>64,462</td><td>2</td><td>0</td><td>14,148</td><td>54.3%</td><td>14</td><td>&lt;0.1%</td></tr>
+<tr><td>Mediterranean Sea: CORA reanalysis</td><td>100,158</td><td>0</td><td>0</td><td>0</td><td>0</td><td>100,158</td><td>0</td><td></td><td>0</td><td></td></tr>
 </tbody>
 </table>
 </div>
 <h2 id="settings"><a class="header" href="#settings">Settings</a></h2>
 <p>The counts over whole files, before the region and QC filters, at the defaults and with one setting changed at a time. “Levels” is the fewest levels a pass needs (<code>--min-upcast-levels</code>), “Rise” the smallest share of the record’s pressure range it must span (<code>--min-upcast-rise</code>), and “Floor” the smallest rise in dbar (<code>--min-upcast-dbar</code>). The pairs of a downcast and an upcast record are clear cut, so the split count should barely move; the count of full casts in one record should change little between neighbouring settings. The records whose outcome changes are plotted on the Full casts: records that change page.</p>
-<ul>
-<li>File: <code>report/convert/upcast/sweep</code></li>
-</ul>
+<p>Files: <code>report/convert/upcast/sweep</code></p>
 <p><strong>Arctic Ocean: Near Real Time, regional product (AR)</strong></p>
 <div class="table-wrapper">
 <table>
@@ -381,17 +361,7 @@
 </div>
 <h2 id="casts-to-check"><a class="header" href="#casts-to-check">Casts to check</a></h2>
 <p>Casts picked for checking by hand, with what <code>markpres</code> decided for them over whole files, at the settings of the product table. A record not in a product’s upcast list was not handled: it is sorted as before.</p>
-<ul>
-<li>File: <code>report/convert/upcast/check.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_ar_ar.profiles.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_ar_gl.profiles.tsv</code></li>
-<li>File: <code>report/convert/upcast/cora_ar.profiles.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_bo_bo.profiles.tsv</code></li>
-<li>File: <code>report/convert/upcast/cora_bo.profiles.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_mo_mo.profiles.tsv</code></li>
-<li>File: <code>report/convert/upcast/nrt_mo_gl.profiles.tsv</code></li>
-<li>File: <code>report/convert/upcast/cora_mo.profiles.tsv</code></li>
-</ul>
+<p>Files: <code>report/convert/upcast/check.tsv</code>, <code>report/convert/upcast/nrt_ar_ar.profiles.tsv</code>, <code>report/convert/upcast/nrt_ar_gl.profiles.tsv</code>, <code>report/convert/upcast/cora_ar.profiles.tsv</code>, <code>report/convert/upcast/nrt_bo_bo.profiles.tsv</code>, <code>report/convert/upcast/cora_bo.profiles.tsv</code>, <code>report/convert/upcast/nrt_mo_mo.profiles.tsv</code>, <code>report/convert/upcast/nrt_mo_gl.profiles.tsv</code>, <code>report/convert/upcast/cora_mo.profiles.tsv</code></p>
 <div class="table-wrapper">
 <table>
 <thead>
