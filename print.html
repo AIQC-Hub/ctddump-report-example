@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-83a410a5.js";
+            window.path_to_searchindex_js = "searchindex-ba78b18e.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-0cb9b218.js"></script>
@@ -185,7 +185,7 @@ a pressure value are dropped. Every count on these pages is taken from data
 in that order. See
 <a href="https://aiqc-hub.github.io/ctddump/output-schema.html#row-order-and-numbering">Row order and numbering</a>.</p>
 <p>Regions in this build: arctic baltic mediterranean.</p>
-<p>Generated on 2026-12-01 from <code>summary</code>.</p>
+<p>Generated on 2026-12-03 from <code>summary</code>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="arctic-ocean-near-real-time-regional-product-ar"><a class="header" href="#arctic-ocean-near-real-time-regional-product-ar">Arctic Ocean: Near Real Time, regional product (AR)</a></h1>
 <blockquote>
@@ -269,6 +269,7 @@ in that order. See
 <p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
 <ul>
 <li>File: <code>report/convert/upcast/nrt_ar_ar.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/nrt_ar_ar.direction_files.tsv</code></li>
 </ul>
 <div class="table-wrapper">
 <table>
@@ -279,8 +280,24 @@ in that order. See
 <tr><td>A (ascending)</td><td>0</td><td>0.0%</td></tr>
 <tr><td>D (descending)</td><td>0</td><td>0.0%</td></tr>
 <tr><td>U (unknown)</td><td>0</td><td>0.0%</td></tr>
-<tr><td>None</td><td>358,351</td><td>100.0%</td></tr>
+<tr><td>Fill value</td><td>0</td><td>0.0%</td></tr>
+<tr><td>No variable</td><td>358,351</td><td>100.0%</td></tr>
 <tr><td>All records</td><td>358,351</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Files</strong></p>
+<p>Source files with and without a direction variable. A record of a file with the variable can still hold the fill value in its cell.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Files</th><th>Count</th></tr>
+</thead>
+<tbody>
+<tr><td>With a direction variable</td><td>0</td></tr>
+<tr><td>Without one</td><td>204</td></tr>
+<tr><td>With a fill cell</td><td>0</td></tr>
+<tr><td>Records with a fill cell</td><td>0</td></tr>
 </tbody>
 </table>
 </div>
@@ -364,13 +381,36 @@ in that order. See
 <tr><th>Mark</th><th>Profiles</th><th>Share</th></tr>
 </thead>
 <tbody>
-<tr><td>Down</td><td>313,123</td><td>99.75%</td></tr>
+<tr><td>Down</td><td>311,120</td><td>99.11%</td></tr>
 <tr><td>Up</td><td>0</td><td>0.00%</td></tr>
-<tr><td>Mixed</td><td>776</td><td>0.25%</td></tr>
+<tr><td>Mixed</td><td>2,779</td><td>0.89%</td></tr>
 <tr><td>Mixed: stored order</td><td>0</td><td>0.00%</td></tr>
 <tr><td>Mixed: repeated pressures</td><td>0</td><td>0.00%</td></tr>
 <tr><td>Mixed: interleaved passes</td><td>776</td><td>0.25%</td></tr>
+<tr><td>Mixed: two branches</td><td>1,795</td><td>0.57%</td></tr>
+<tr><td>Mixed: dense passes</td><td>1,537</td><td>0.49%</td></tr>
 <tr><td>All profiles</td><td>313,899</td><td>100.00%</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Passes the direction marks do not describe</strong></p>
+<p>Profiles whose passes a user cannot tell apart from the file (<code>pass_severity</code>, <code>pass_reason</code>). Every mixed profile is an error: one direction mark per record cannot describe two passes, and the reason says how the file marks it (no direction variable, fill value, U, one A or D for several passes, several marks). A down or up profile is a warning when its rows carry several marks, when a down profile is marked A or an up profile D, or when an up profile has no A or D. A profile can have several reasons.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Severity and reason</th><th>Profiles</th><th>Share</th><th>Platforms</th></tr>
+</thead>
+<tbody>
+<tr><td>Errors (mixed)</td><td>2,779</td><td>0.89%</td><td>55</td></tr>
+<tr><td>Warnings</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: no direction variable</td><td>2,779</td><td>0.89%</td><td>55</td></tr>
+<tr><td>Error: fill value</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: marked U</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: one mark for several passes</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: several marks</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Warning: several marks</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Warning: mark against the order</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Warning: upcast with no A or D</td><td>0</td><td>0.00%</td><td>0</td></tr>
 </tbody>
 </table>
 </div>
@@ -379,19 +419,19 @@ in that order. See
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Platform</th><th>Profiles</th><th>Up</th><th>Mixed</th><th>Stored order</th><th>Repeated pressures</th><th>Interleaved</th></tr>
+<tr><th>Platform</th><th>Profiles</th><th>Up</th><th>Mixed</th><th>Stored order</th><th>Repeated pressures</th><th>Interleaved</th><th>Two branches</th><th>Dense</th><th>Warnings</th></tr>
 </thead>
 <tbody>
-<tr><td>LCLJ</td><td>4,012</td><td>0</td><td>361</td><td>0</td><td>0</td><td>361</td></tr>
-<tr><td>3YAR</td><td>1,610</td><td>0</td><td>144</td><td>0</td><td>0</td><td>144</td></tr>
-<tr><td>JWXY</td><td>708</td><td>0</td><td>94</td><td>0</td><td>0</td><td>94</td></tr>
-<tr><td>LADU5</td><td>224</td><td>0</td><td>70</td><td>0</td><td>0</td><td>70</td></tr>
-<tr><td>58C7</td><td>3,787</td><td>0</td><td>53</td><td>0</td><td>0</td><td>53</td></tr>
-<tr><td>LF6055</td><td>16</td><td>0</td><td>7</td><td>0</td><td>0</td><td>7</td></tr>
-<tr><td>58JR</td><td>9,896</td><td>0</td><td>5</td><td>0</td><td>0</td><td>5</td></tr>
-<tr><td>ITP-9</td><td>1,227</td><td>0</td><td>5</td><td>0</td><td>0</td><td>5</td></tr>
-<tr><td>TOP-15</td><td>2,223</td><td>0</td><td>4</td><td>0</td><td>0</td><td>4</td></tr>
-<tr><td>58GT</td><td>15,613</td><td>0</td><td>3</td><td>0</td><td>0</td><td>3</td></tr>
+<tr><td>LCLJ</td><td>4,012</td><td>0</td><td>1,209</td><td>0</td><td>0</td><td>361</td><td>821</td><td>1,014</td><td>0</td></tr>
+<tr><td>3YAR</td><td>1,610</td><td>0</td><td>512</td><td>0</td><td>0</td><td>144</td><td>430</td><td>76</td><td>0</td></tr>
+<tr><td>58HG</td><td>3,253</td><td>0</td><td>248</td><td>0</td><td>0</td><td>2</td><td>0</td><td>246</td><td>0</td></tr>
+<tr><td>58C7</td><td>3,787</td><td>0</td><td>242</td><td>0</td><td>0</td><td>53</td><td>170</td><td>142</td><td>0</td></tr>
+<tr><td>JWXY</td><td>708</td><td>0</td><td>185</td><td>0</td><td>0</td><td>94</td><td>106</td><td>33</td><td>0</td></tr>
+<tr><td>LADU5</td><td>224</td><td>0</td><td>91</td><td>0</td><td>0</td><td>70</td><td>27</td><td>17</td><td>0</td></tr>
+<tr><td>TOP-4</td><td>7,014</td><td>0</td><td>57</td><td>0</td><td>0</td><td>0</td><td>57</td><td>0</td><td>0</td></tr>
+<tr><td>TOP-7</td><td>6,312</td><td>0</td><td>23</td><td>0</td><td>0</td><td>0</td><td>23</td><td>0</td><td>0</td></tr>
+<tr><td>TOP-8</td><td>4,691</td><td>0</td><td>19</td><td>0</td><td>0</td><td>0</td><td>19</td><td>0</td><td>0</td></tr>
+<tr><td>TOP-5</td><td>3,094</td><td>0</td><td>18</td><td>0</td><td>0</td><td>0</td><td>18</td><td>0</td><td>0</td></tr>
 </tbody>
 </table>
 </div>
@@ -662,6 +702,7 @@ in that order. See
 <p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
 <ul>
 <li>File: <code>report/convert/upcast/nrt_ar_gl.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/nrt_ar_gl.direction_files.tsv</code></li>
 </ul>
 <div class="table-wrapper">
 <table>
@@ -672,8 +713,24 @@ in that order. See
 <tr><td>A (ascending)</td><td>16,760</td><td>2.2%</td></tr>
 <tr><td>D (descending)</td><td>597,641</td><td>79.3%</td></tr>
 <tr><td>U (unknown)</td><td>138,937</td><td>18.4%</td></tr>
-<tr><td>None</td><td>653</td><td>0.1%</td></tr>
+<tr><td>Fill value</td><td>8</td><td>&lt;0.1%</td></tr>
+<tr><td>No variable</td><td>645</td><td>0.1%</td></tr>
 <tr><td>All records</td><td>753,991</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Files</strong></p>
+<p>Source files with and without a direction variable. A record of a file with the variable can still hold the fill value in its cell.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Files</th><th>Count</th></tr>
+</thead>
+<tbody>
+<tr><td>With a direction variable</td><td>557</td></tr>
+<tr><td>Without one</td><td>3</td></tr>
+<tr><td>With a fill cell</td><td>3</td></tr>
+<tr><td>Records with a fill cell</td><td>8</td></tr>
 </tbody>
 </table>
 </div>
@@ -688,7 +745,8 @@ in that order. See
 <tr><td>A (ascending)</td><td>16,760</td><td>11,135</td><td>5,620</td><td>5</td><td>0</td><td>11,135</td><td>66.4%</td></tr>
 <tr><td>D (descending)</td><td>597,641</td><td>596,906</td><td>14</td><td>721</td><td>0</td><td>14</td><td>&lt;0.1%</td></tr>
 <tr><td>U (unknown)</td><td>138,937</td><td>126,190</td><td>0</td><td>12,747</td><td>0</td><td></td><td></td></tr>
-<tr><td>None</td><td>653</td><td>8</td><td>0</td><td>645</td><td>0</td><td></td><td></td></tr>
+<tr><td>Fill value</td><td>8</td><td>8</td><td>0</td><td>0</td><td>0</td><td></td><td></td></tr>
+<tr><td>No variable</td><td>645</td><td>0</td><td>0</td><td>645</td><td>0</td><td></td><td></td></tr>
 </tbody>
 </table>
 </div>
@@ -795,13 +853,36 @@ in that order. See
 <tr><th>Mark</th><th>Profiles</th><th>Share</th></tr>
 </thead>
 <tbody>
-<tr><td>Down</td><td>209,693</td><td>99.72%</td></tr>
+<tr><td>Down</td><td>208,958</td><td>99.37%</td></tr>
 <tr><td>Up</td><td>1</td><td>0.00%</td></tr>
-<tr><td>Mixed</td><td>587</td><td>0.28%</td></tr>
+<tr><td>Mixed</td><td>1,322</td><td>0.63%</td></tr>
 <tr><td>Mixed: stored order</td><td>44</td><td>0.02%</td></tr>
 <tr><td>Mixed: repeated pressures</td><td>100</td><td>0.05%</td></tr>
 <tr><td>Mixed: interleaved passes</td><td>555</td><td>0.26%</td></tr>
+<tr><td>Mixed: two branches</td><td>396</td><td>0.19%</td></tr>
+<tr><td>Mixed: dense passes</td><td>647</td><td>0.31%</td></tr>
 <tr><td>All profiles</td><td>210,281</td><td>100.00%</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Passes the direction marks do not describe</strong></p>
+<p>Profiles whose passes a user cannot tell apart from the file (<code>pass_severity</code>, <code>pass_reason</code>). Every mixed profile is an error: one direction mark per record cannot describe two passes, and the reason says how the file marks it (no direction variable, fill value, U, one A or D for several passes, several marks). A down or up profile is a warning when its rows carry several marks, when a down profile is marked A or an up profile D, or when an up profile has no A or D. A profile can have several reasons.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Severity and reason</th><th>Profiles</th><th>Share</th><th>Platforms</th></tr>
+</thead>
+<tbody>
+<tr><td>Errors (mixed)</td><td>1,322</td><td>0.63%</td><td>102</td></tr>
+<tr><td>Warnings</td><td>30</td><td>0.01%</td><td>7</td></tr>
+<tr><td>Error: no direction variable</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: fill value</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: marked U</td><td>205</td><td>0.10%</td><td>31</td></tr>
+<tr><td>Error: one mark for several passes</td><td>1,117</td><td>0.53%</td><td>78</td></tr>
+<tr><td>Error: several marks</td><td>66</td><td>0.03%</td><td>3</td></tr>
+<tr><td>Warning: several marks</td><td>16</td><td>0.01%</td><td>4</td></tr>
+<tr><td>Warning: mark against the order</td><td>14</td><td>0.01%</td><td>3</td></tr>
+<tr><td>Warning: upcast with no A or D</td><td>0</td><td>0.00%</td><td>0</td></tr>
 </tbody>
 </table>
 </div>
@@ -810,19 +891,19 @@ in that order. See
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Platform</th><th>Profiles</th><th>Up</th><th>Mixed</th><th>Stored order</th><th>Repeated pressures</th><th>Interleaved</th></tr>
+<tr><th>Platform</th><th>Profiles</th><th>Up</th><th>Mixed</th><th>Stored order</th><th>Repeated pressures</th><th>Interleaved</th><th>Two branches</th><th>Dense</th><th>Warnings</th></tr>
 </thead>
 <tbody>
-<tr><td>DBFP</td><td>5,724</td><td>1</td><td>79</td><td>5</td><td>5</td><td>79</td></tr>
-<tr><td>VRBI2</td><td>1,808</td><td>0</td><td>57</td><td>0</td><td>0</td><td>57</td></tr>
-<tr><td>OCL0128</td><td>135</td><td>0</td><td>54</td><td>0</td><td>0</td><td>54</td></tr>
-<tr><td>OCL0114</td><td>120</td><td>0</td><td>53</td><td>0</td><td>0</td><td>53</td></tr>
-<tr><td>TFEA</td><td>7,390</td><td>0</td><td>43</td><td>0</td><td>1</td><td>42</td></tr>
-<tr><td>OCL0077</td><td>109</td><td>0</td><td>29</td><td>0</td><td>0</td><td>29</td></tr>
-<tr><td>DBBH</td><td>1,322</td><td>0</td><td>25</td><td>0</td><td>0</td><td>25</td></tr>
-<tr><td>MXHR6</td><td>5,393</td><td>0</td><td>19</td><td>0</td><td>0</td><td>19</td></tr>
-<tr><td>OCL0446</td><td>147</td><td>0</td><td>19</td><td>0</td><td>19</td><td>13</td></tr>
-<tr><td>EXIC0003</td><td>506</td><td>0</td><td>16</td><td>14</td><td>11</td><td>16</td></tr>
+<tr><td>SHIP</td><td>9,730</td><td>0</td><td>191</td><td>0</td><td>5</td><td>8</td><td>9</td><td>174</td><td>0</td></tr>
+<tr><td>DBFP</td><td>5,724</td><td>1</td><td>129</td><td>5</td><td>5</td><td>79</td><td>28</td><td>71</td><td>3</td></tr>
+<tr><td>OW2252</td><td>16,718</td><td>0</td><td>109</td><td>0</td><td>0</td><td>3</td><td>2</td><td>106</td><td>0</td></tr>
+<tr><td>TFEA</td><td>7,390</td><td>0</td><td>62</td><td>0</td><td>1</td><td>42</td><td>32</td><td>33</td><td>0</td></tr>
+<tr><td>VRBI2</td><td>1,808</td><td>0</td><td>59</td><td>0</td><td>0</td><td>57</td><td>37</td><td>0</td><td>0</td></tr>
+<tr><td>OCL0128</td><td>135</td><td>0</td><td>57</td><td>0</td><td>0</td><td>54</td><td>8</td><td>0</td><td>0</td></tr>
+<tr><td>UPUI</td><td>448</td><td>0</td><td>57</td><td>0</td><td>0</td><td>0</td><td>0</td><td>57</td><td>0</td></tr>
+<tr><td>OCL0114</td><td>120</td><td>0</td><td>56</td><td>0</td><td>0</td><td>53</td><td>6</td><td>0</td><td>0</td></tr>
+<tr><td>FNBA</td><td>168</td><td>0</td><td>54</td><td>0</td><td>0</td><td>0</td><td>0</td><td>54</td><td>0</td></tr>
+<tr><td>STATION-M-1</td><td>11,952</td><td>0</td><td>54</td><td>0</td><td>6</td><td>1</td><td>47</td><td>1</td><td>0</td></tr>
 </tbody>
 </table>
 </div>
@@ -1144,6 +1225,7 @@ in that order. See
 <p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
 <ul>
 <li>File: <code>report/convert/upcast/cora_ar.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/cora_ar.direction_files.tsv</code></li>
 </ul>
 <div class="table-wrapper">
 <table>
@@ -1154,8 +1236,24 @@ in that order. See
 <tr><td>A (ascending)</td><td>0</td><td>0.0%</td></tr>
 <tr><td>D (descending)</td><td>0</td><td>0.0%</td></tr>
 <tr><td>U (unknown)</td><td>0</td><td>0.0%</td></tr>
-<tr><td>None</td><td>502,841</td><td>100.0%</td></tr>
+<tr><td>Fill value</td><td>0</td><td>0.0%</td></tr>
+<tr><td>No variable</td><td>502,841</td><td>100.0%</td></tr>
 <tr><td>All records</td><td>502,841</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Files</strong></p>
+<p>Source files with and without a direction variable. A record of a file with the variable can still hold the fill value in its cell.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Files</th><th>Count</th></tr>
+</thead>
+<tbody>
+<tr><td>With a direction variable</td><td>0</td></tr>
+<tr><td>Without one</td><td>20,974</td></tr>
+<tr><td>With a fill cell</td><td>0</td></tr>
+<tr><td>Records with a fill cell</td><td>0</td></tr>
 </tbody>
 </table>
 </div>
@@ -1241,13 +1339,36 @@ in that order. See
 <tr><th>Mark</th><th>Profiles</th><th>Share</th></tr>
 </thead>
 <tbody>
-<tr><td>Down</td><td>486,176</td><td>99.59%</td></tr>
+<tr><td>Down</td><td>483,470</td><td>99.04%</td></tr>
 <tr><td>Up</td><td>499</td><td>0.10%</td></tr>
-<tr><td>Mixed</td><td>1,486</td><td>0.30%</td></tr>
+<tr><td>Mixed</td><td>4,192</td><td>0.86%</td></tr>
 <tr><td>Mixed: stored order</td><td>56</td><td>0.01%</td></tr>
 <tr><td>Mixed: repeated pressures</td><td>109</td><td>0.02%</td></tr>
 <tr><td>Mixed: interleaved passes</td><td>1,443</td><td>0.30%</td></tr>
+<tr><td>Mixed: two branches</td><td>2,191</td><td>0.45%</td></tr>
+<tr><td>Mixed: dense passes</td><td>2,216</td><td>0.45%</td></tr>
 <tr><td>All profiles</td><td>488,161</td><td>100.00%</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Passes the direction marks do not describe</strong></p>
+<p>Profiles whose passes a user cannot tell apart from the file (<code>pass_severity</code>, <code>pass_reason</code>). Every mixed profile is an error: one direction mark per record cannot describe two passes, and the reason says how the file marks it (no direction variable, fill value, U, one A or D for several passes, several marks). A down or up profile is a warning when its rows carry several marks, when a down profile is marked A or an up profile D, or when an up profile has no A or D. A profile can have several reasons.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Severity and reason</th><th>Profiles</th><th>Share</th><th>Platforms</th></tr>
+</thead>
+<tbody>
+<tr><td>Errors (mixed)</td><td>4,192</td><td>0.86%</td><td>150</td></tr>
+<tr><td>Warnings</td><td>499</td><td>0.10%</td><td>7</td></tr>
+<tr><td>Error: no direction variable</td><td>4,192</td><td>0.86%</td><td>150</td></tr>
+<tr><td>Error: fill value</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: marked U</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: one mark for several passes</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: several marks</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Warning: several marks</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Warning: mark against the order</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Warning: upcast with no A or D</td><td>499</td><td>0.10%</td><td>7</td></tr>
 </tbody>
 </table>
 </div>
@@ -1256,19 +1377,19 @@ in that order. See
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Platform</th><th>Profiles</th><th>Up</th><th>Mixed</th><th>Stored order</th><th>Repeated pressures</th><th>Interleaved</th></tr>
+<tr><th>Platform</th><th>Profiles</th><th>Up</th><th>Mixed</th><th>Stored order</th><th>Repeated pressures</th><th>Interleaved</th><th>Two branches</th><th>Dense</th><th>Warnings</th></tr>
 </thead>
 <tbody>
-<tr><td>LCLJ</td><td>3,811</td><td>0</td><td>361</td><td>0</td><td>0</td><td>361</td></tr>
-<tr><td>3YAR</td><td>1,606</td><td>0</td><td>144</td><td>0</td><td>0</td><td>144</td></tr>
-<tr><td>VRBI2</td><td>1,716</td><td>0</td><td>96</td><td>0</td><td>4</td><td>95</td></tr>
-<tr><td>DBFP</td><td>5,571</td><td>1</td><td>95</td><td>5</td><td>6</td><td>95</td></tr>
-<tr><td>JWXY</td><td>443</td><td>0</td><td>94</td><td>0</td><td>0</td><td>94</td></tr>
-<tr><td>LADU5</td><td>222</td><td>0</td><td>70</td><td>0</td><td>0</td><td>70</td></tr>
-<tr><td>TFEA</td><td>7,333</td><td>0</td><td>57</td><td>0</td><td>1</td><td>56</td></tr>
-<tr><td>OCL0128</td><td>135</td><td>0</td><td>54</td><td>0</td><td>0</td><td>54</td></tr>
-<tr><td>58C7</td><td>3,776</td><td>0</td><td>53</td><td>0</td><td>0</td><td>53</td></tr>
-<tr><td>OCL0114</td><td>120</td><td>0</td><td>53</td><td>0</td><td>0</td><td>53</td></tr>
+<tr><td>LCLJ</td><td>3,811</td><td>0</td><td>1,186</td><td>0</td><td>0</td><td>361</td><td>821</td><td>989</td><td>0</td></tr>
+<tr><td>3YAR</td><td>1,606</td><td>0</td><td>512</td><td>0</td><td>0</td><td>144</td><td>430</td><td>76</td><td>0</td></tr>
+<tr><td>OW2252</td><td>16,348</td><td>0</td><td>478</td><td>0</td><td>0</td><td>3</td><td>3</td><td>474</td><td>0</td></tr>
+<tr><td>58C7</td><td>3,776</td><td>0</td><td>235</td><td>0</td><td>0</td><td>53</td><td>170</td><td>135</td><td>0</td></tr>
+<tr><td>SHIP</td><td>9,718</td><td>0</td><td>190</td><td>0</td><td>5</td><td>8</td><td>9</td><td>173</td><td>0</td></tr>
+<tr><td>JWXY</td><td>443</td><td>0</td><td>172</td><td>0</td><td>0</td><td>94</td><td>106</td><td>14</td><td>0</td></tr>
+<tr><td>DBFP</td><td>5,571</td><td>1</td><td>164</td><td>5</td><td>6</td><td>95</td><td>29</td><td>99</td><td>1</td></tr>
+<tr><td>VRBI2</td><td>1,716</td><td>0</td><td>98</td><td>0</td><td>4</td><td>95</td><td>64</td><td>0</td><td>0</td></tr>
+<tr><td>LADU5</td><td>222</td><td>0</td><td>91</td><td>0</td><td>0</td><td>70</td><td>27</td><td>17</td><td>0</td></tr>
+<tr><td>TFEA</td><td>7,333</td><td>0</td><td>82</td><td>0</td><td>1</td><td>56</td><td>42</td><td>43</td><td>0</td></tr>
 </tbody>
 </table>
 </div>
@@ -1594,6 +1715,7 @@ in that order. See
 <p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
 <ul>
 <li>File: <code>report/convert/upcast/nrt_bo_bo.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/nrt_bo_bo.direction_files.tsv</code></li>
 </ul>
 <div class="table-wrapper">
 <table>
@@ -1604,8 +1726,24 @@ in that order. See
 <tr><td>A (ascending)</td><td>0</td><td>0.0%</td></tr>
 <tr><td>D (descending)</td><td>0</td><td>0.0%</td></tr>
 <tr><td>U (unknown)</td><td>0</td><td>0.0%</td></tr>
-<tr><td>None</td><td>113,277</td><td>100.0%</td></tr>
+<tr><td>Fill value</td><td>0</td><td>0.0%</td></tr>
+<tr><td>No variable</td><td>113,277</td><td>100.0%</td></tr>
 <tr><td>All records</td><td>113,277</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Files</strong></p>
+<p>Source files with and without a direction variable. A record of a file with the variable can still hold the fill value in its cell.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Files</th><th>Count</th></tr>
+</thead>
+<tbody>
+<tr><td>With a direction variable</td><td>0</td></tr>
+<tr><td>Without one</td><td>753</td></tr>
+<tr><td>With a fill cell</td><td>0</td></tr>
+<tr><td>Records with a fill cell</td><td>0</td></tr>
 </tbody>
 </table>
 </div>
@@ -1691,13 +1829,36 @@ in that order. See
 <tr><th>Mark</th><th>Profiles</th><th>Share</th></tr>
 </thead>
 <tbody>
-<tr><td>Down</td><td>105,228</td><td>98.00%</td></tr>
+<tr><td>Down</td><td>104,711</td><td>97.52%</td></tr>
 <tr><td>Up</td><td>70</td><td>0.07%</td></tr>
-<tr><td>Mixed</td><td>2,079</td><td>1.94%</td></tr>
+<tr><td>Mixed</td><td>2,596</td><td>2.42%</td></tr>
 <tr><td>Mixed: stored order</td><td>1,758</td><td>1.64%</td></tr>
 <tr><td>Mixed: repeated pressures</td><td>82</td><td>0.08%</td></tr>
 <tr><td>Mixed: interleaved passes</td><td>364</td><td>0.34%</td></tr>
+<tr><td>Mixed: two branches</td><td>1,019</td><td>0.95%</td></tr>
+<tr><td>Mixed: dense passes</td><td>89</td><td>0.08%</td></tr>
 <tr><td>All profiles</td><td>107,377</td><td>100.00%</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Passes the direction marks do not describe</strong></p>
+<p>Profiles whose passes a user cannot tell apart from the file (<code>pass_severity</code>, <code>pass_reason</code>). Every mixed profile is an error: one direction mark per record cannot describe two passes, and the reason says how the file marks it (no direction variable, fill value, U, one A or D for several passes, several marks). A down or up profile is a warning when its rows carry several marks, when a down profile is marked A or an up profile D, or when an up profile has no A or D. A profile can have several reasons.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Severity and reason</th><th>Profiles</th><th>Share</th><th>Platforms</th></tr>
+</thead>
+<tbody>
+<tr><td>Errors (mixed)</td><td>2,596</td><td>2.42%</td><td>244</td></tr>
+<tr><td>Warnings</td><td>70</td><td>0.07%</td><td>26</td></tr>
+<tr><td>Error: no direction variable</td><td>2,596</td><td>2.42%</td><td>244</td></tr>
+<tr><td>Error: fill value</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: marked U</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: one mark for several passes</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: several marks</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Warning: several marks</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Warning: mark against the order</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Warning: upcast with no A or D</td><td>70</td><td>0.07%</td><td>26</td></tr>
 </tbody>
 </table>
 </div>
@@ -1706,19 +1867,19 @@ in that order. See
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Platform</th><th>Profiles</th><th>Up</th><th>Mixed</th><th>Stored order</th><th>Repeated pressures</th><th>Interleaved</th></tr>
+<tr><th>Platform</th><th>Profiles</th><th>Up</th><th>Mixed</th><th>Stored order</th><th>Repeated pressures</th><th>Interleaved</th><th>Two branches</th><th>Dense</th><th>Warnings</th></tr>
 </thead>
 <tbody>
-<tr><td>DMU413</td><td>196</td><td>0</td><td>87</td><td>87</td><td>0</td><td>0</td></tr>
-<tr><td>DMU403</td><td>177</td><td>0</td><td>84</td><td>84</td><td>0</td><td>0</td></tr>
-<tr><td>DMU925</td><td>180</td><td>0</td><td>83</td><td>83</td><td>0</td><td>1</td></tr>
-<tr><td>DMU935</td><td>162</td><td>0</td><td>83</td><td>83</td><td>0</td><td>0</td></tr>
-<tr><td>DMU954</td><td>177</td><td>1</td><td>83</td><td>83</td><td>0</td><td>0</td></tr>
-<tr><td>DMU905</td><td>166</td><td>0</td><td>82</td><td>82</td><td>0</td><td>0</td></tr>
-<tr><td>DMU939</td><td>182</td><td>0</td><td>82</td><td>82</td><td>0</td><td>1</td></tr>
-<tr><td>DMU418</td><td>138</td><td>0</td><td>62</td><td>62</td><td>0</td><td>1</td></tr>
-<tr><td>DMU1007</td><td>135</td><td>0</td><td>58</td><td>57</td><td>0</td><td>1</td></tr>
-<tr><td>DMU952</td><td>191</td><td>0</td><td>57</td><td>56</td><td>0</td><td>1</td></tr>
+<tr><td>DMU413</td><td>196</td><td>0</td><td>87</td><td>87</td><td>0</td><td>0</td><td>11</td><td>0</td><td>0</td></tr>
+<tr><td>DMU403</td><td>177</td><td>0</td><td>84</td><td>84</td><td>0</td><td>0</td><td>21</td><td>0</td><td>0</td></tr>
+<tr><td>DMU935</td><td>162</td><td>0</td><td>84</td><td>83</td><td>0</td><td>0</td><td>13</td><td>0</td><td>0</td></tr>
+<tr><td>DMU905</td><td>166</td><td>0</td><td>83</td><td>82</td><td>0</td><td>0</td><td>9</td><td>0</td><td>0</td></tr>
+<tr><td>DMU925</td><td>180</td><td>0</td><td>83</td><td>83</td><td>0</td><td>1</td><td>11</td><td>0</td><td>0</td></tr>
+<tr><td>DMU954</td><td>177</td><td>1</td><td>83</td><td>83</td><td>0</td><td>0</td><td>25</td><td>0</td><td>1</td></tr>
+<tr><td>DMU939</td><td>182</td><td>0</td><td>82</td><td>82</td><td>0</td><td>1</td><td>24</td><td>0</td><td>0</td></tr>
+<tr><td>DMU418</td><td>138</td><td>0</td><td>63</td><td>62</td><td>0</td><td>1</td><td>14</td><td>0</td><td>0</td></tr>
+<tr><td>DMU1007</td><td>135</td><td>0</td><td>58</td><td>57</td><td>0</td><td>1</td><td>16</td><td>0</td><td>0</td></tr>
+<tr><td>DMU952</td><td>191</td><td>0</td><td>58</td><td>56</td><td>0</td><td>1</td><td>25</td><td>0</td><td>0</td></tr>
 </tbody>
 </table>
 </div>
@@ -2043,6 +2204,7 @@ in that order. See
 <p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
 <ul>
 <li>File: <code>report/convert/upcast/cora_bo.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/cora_bo.direction_files.tsv</code></li>
 </ul>
 <div class="table-wrapper">
 <table>
@@ -2053,8 +2215,24 @@ in that order. See
 <tr><td>A (ascending)</td><td>0</td><td>0.0%</td></tr>
 <tr><td>D (descending)</td><td>0</td><td>0.0%</td></tr>
 <tr><td>U (unknown)</td><td>0</td><td>0.0%</td></tr>
-<tr><td>None</td><td>234,621</td><td>100.0%</td></tr>
+<tr><td>Fill value</td><td>0</td><td>0.0%</td></tr>
+<tr><td>No variable</td><td>234,621</td><td>100.0%</td></tr>
 <tr><td>All records</td><td>234,621</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Files</strong></p>
+<p>Source files with and without a direction variable. A record of a file with the variable can still hold the fill value in its cell.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Files</th><th>Count</th></tr>
+</thead>
+<tbody>
+<tr><td>With a direction variable</td><td>0</td></tr>
+<tr><td>Without one</td><td>12,482</td></tr>
+<tr><td>With a fill cell</td><td>0</td></tr>
+<tr><td>Records with a fill cell</td><td>0</td></tr>
 </tbody>
 </table>
 </div>
@@ -2140,13 +2318,36 @@ in that order. See
 <tr><th>Mark</th><th>Profiles</th><th>Share</th></tr>
 </thead>
 <tbody>
-<tr><td>Down</td><td>185,166</td><td>98.05%</td></tr>
+<tr><td>Down</td><td>184,315</td><td>97.60%</td></tr>
 <tr><td>Up</td><td>171</td><td>0.09%</td></tr>
-<tr><td>Mixed</td><td>3,509</td><td>1.86%</td></tr>
+<tr><td>Mixed</td><td>4,360</td><td>2.31%</td></tr>
 <tr><td>Mixed: stored order</td><td>2,342</td><td>1.24%</td></tr>
 <tr><td>Mixed: repeated pressures</td><td>386</td><td>0.20%</td></tr>
 <tr><td>Mixed: interleaved passes</td><td>947</td><td>0.50%</td></tr>
+<tr><td>Mixed: two branches</td><td>1,068</td><td>0.57%</td></tr>
+<tr><td>Mixed: dense passes</td><td>317</td><td>0.17%</td></tr>
 <tr><td>All profiles</td><td>188,846</td><td>100.00%</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Passes the direction marks do not describe</strong></p>
+<p>Profiles whose passes a user cannot tell apart from the file (<code>pass_severity</code>, <code>pass_reason</code>). Every mixed profile is an error: one direction mark per record cannot describe two passes, and the reason says how the file marks it (no direction variable, fill value, U, one A or D for several passes, several marks). A down or up profile is a warning when its rows carry several marks, when a down profile is marked A or an up profile D, or when an up profile has no A or D. A profile can have several reasons.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Severity and reason</th><th>Profiles</th><th>Share</th><th>Platforms</th></tr>
+</thead>
+<tbody>
+<tr><td>Errors (mixed)</td><td>4,360</td><td>2.31%</td><td>329</td></tr>
+<tr><td>Warnings</td><td>171</td><td>0.09%</td><td>47</td></tr>
+<tr><td>Error: no direction variable</td><td>4,360</td><td>2.31%</td><td>329</td></tr>
+<tr><td>Error: fill value</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: marked U</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: one mark for several passes</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: several marks</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Warning: several marks</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Warning: mark against the order</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Warning: upcast with no A or D</td><td>171</td><td>0.09%</td><td>47</td></tr>
 </tbody>
 </table>
 </div>
@@ -2155,19 +2356,19 @@ in that order. See
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Platform</th><th>Profiles</th><th>Up</th><th>Mixed</th><th>Stored order</th><th>Repeated pressures</th><th>Interleaved</th></tr>
+<tr><th>Platform</th><th>Profiles</th><th>Up</th><th>Mixed</th><th>Stored order</th><th>Repeated pressures</th><th>Interleaved</th><th>Two branches</th><th>Dense</th><th>Warnings</th></tr>
 </thead>
 <tbody>
-<tr><td>EXO13346</td><td>11,148</td><td>0</td><td>284</td><td>0</td><td>227</td><td>57</td></tr>
-<tr><td>OXBH</td><td>536</td><td>3</td><td>235</td><td>166</td><td>2</td><td>69</td></tr>
-<tr><td>58GD</td><td>6,469</td><td>32</td><td>225</td><td>225</td><td>0</td><td>0</td></tr>
-<tr><td>OHLV</td><td>6,831</td><td>19</td><td>94</td><td>83</td><td>0</td><td>11</td></tr>
-<tr><td>DMU403</td><td>177</td><td>0</td><td>84</td><td>84</td><td>0</td><td>0</td></tr>
-<tr><td>DMU925</td><td>180</td><td>0</td><td>83</td><td>83</td><td>0</td><td>1</td></tr>
-<tr><td>DMU935</td><td>162</td><td>0</td><td>83</td><td>83</td><td>0</td><td>0</td></tr>
-<tr><td>DMU954</td><td>177</td><td>1</td><td>83</td><td>83</td><td>0</td><td>0</td></tr>
-<tr><td>DMU905</td><td>166</td><td>0</td><td>82</td><td>82</td><td>0</td><td>0</td></tr>
-<tr><td>DMU939</td><td>182</td><td>0</td><td>82</td><td>82</td><td>0</td><td>1</td></tr>
+<tr><td>EXO13346</td><td>11,148</td><td>0</td><td>303</td><td>0</td><td>227</td><td>57</td><td>19</td><td>0</td><td>0</td></tr>
+<tr><td>OXBH</td><td>536</td><td>3</td><td>235</td><td>166</td><td>2</td><td>69</td><td>0</td><td>0</td><td>3</td></tr>
+<tr><td>58GD</td><td>6,469</td><td>32</td><td>231</td><td>225</td><td>0</td><td>0</td><td>6</td><td>0</td><td>32</td></tr>
+<tr><td>LCLJ</td><td>288</td><td>0</td><td>115</td><td>0</td><td>0</td><td>66</td><td>73</td><td>0</td><td>0</td></tr>
+<tr><td>SNGH</td><td>2,822</td><td>1</td><td>109</td><td>5</td><td>6</td><td>60</td><td>9</td><td>54</td><td>1</td></tr>
+<tr><td>OHLV</td><td>6,831</td><td>19</td><td>107</td><td>83</td><td>0</td><td>11</td><td>3</td><td>13</td><td>19</td></tr>
+<tr><td>OYTJ</td><td>3,981</td><td>0</td><td>88</td><td>0</td><td>46</td><td>11</td><td>7</td><td>25</td><td>0</td></tr>
+<tr><td>DMU403</td><td>177</td><td>0</td><td>84</td><td>84</td><td>0</td><td>0</td><td>21</td><td>0</td><td>0</td></tr>
+<tr><td>DMU935</td><td>162</td><td>0</td><td>84</td><td>83</td><td>0</td><td>0</td><td>13</td><td>0</td><td>0</td></tr>
+<tr><td>DMU905</td><td>166</td><td>0</td><td>83</td><td>82</td><td>0</td><td>0</td><td>9</td><td>0</td><td>0</td></tr>
 </tbody>
 </table>
 </div>
@@ -2484,6 +2685,7 @@ in that order. See
 <p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
 <ul>
 <li>File: <code>report/convert/upcast/nrt_mo_mo.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/nrt_mo_mo.direction_files.tsv</code></li>
 </ul>
 <div class="table-wrapper">
 <table>
@@ -2494,8 +2696,24 @@ in that order. See
 <tr><td>A (ascending)</td><td>84</td><td>5.1%</td></tr>
 <tr><td>D (descending)</td><td>505</td><td>30.5%</td></tr>
 <tr><td>U (unknown)</td><td>0</td><td>0.0%</td></tr>
-<tr><td>None</td><td>1,066</td><td>64.4%</td></tr>
+<tr><td>Fill value</td><td>0</td><td>0.0%</td></tr>
+<tr><td>No variable</td><td>1,066</td><td>64.4%</td></tr>
 <tr><td>All records</td><td>1,655</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Files</strong></p>
+<p>Source files with and without a direction variable. A record of a file with the variable can still hold the fill value in its cell.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Files</th><th>Count</th></tr>
+</thead>
+<tbody>
+<tr><td>With a direction variable</td><td>78</td></tr>
+<tr><td>Without one</td><td>1</td></tr>
+<tr><td>With a fill cell</td><td>0</td></tr>
+<tr><td>Records with a fill cell</td><td>0</td></tr>
 </tbody>
 </table>
 </div>
@@ -2509,7 +2727,7 @@ in that order. See
 <tbody>
 <tr><td>A (ascending)</td><td>84</td><td>84</td><td>0</td><td>0</td><td>0</td><td>84</td><td>100.0%</td></tr>
 <tr><td>D (descending)</td><td>505</td><td>505</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.0%</td></tr>
-<tr><td>None</td><td>1,066</td><td>1,051</td><td>15</td><td>0</td><td>0</td><td></td><td></td></tr>
+<tr><td>No variable</td><td>1,066</td><td>1,051</td><td>15</td><td>0</td><td>0</td><td></td><td></td></tr>
 </tbody>
 </table>
 </div>
@@ -2614,7 +2832,30 @@ in that order. See
 <tr><td>Mixed: stored order</td><td>0</td><td>0.00%</td></tr>
 <tr><td>Mixed: repeated pressures</td><td>0</td><td>0.00%</td></tr>
 <tr><td>Mixed: interleaved passes</td><td>4</td><td>0.25%</td></tr>
+<tr><td>Mixed: two branches</td><td>3</td><td>0.18%</td></tr>
+<tr><td>Mixed: dense passes</td><td>0</td><td>0.00%</td></tr>
 <tr><td>All profiles</td><td>1,630</td><td>100.00%</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Passes the direction marks do not describe</strong></p>
+<p>Profiles whose passes a user cannot tell apart from the file (<code>pass_severity</code>, <code>pass_reason</code>). Every mixed profile is an error: one direction mark per record cannot describe two passes, and the reason says how the file marks it (no direction variable, fill value, U, one A or D for several passes, several marks). A down or up profile is a warning when its rows carry several marks, when a down profile is marked A or an up profile D, or when an up profile has no A or D. A profile can have several reasons.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Severity and reason</th><th>Profiles</th><th>Share</th><th>Platforms</th></tr>
+</thead>
+<tbody>
+<tr><td>Errors (mixed)</td><td>4</td><td>0.25%</td><td>2</td></tr>
+<tr><td>Warnings</td><td>97</td><td>5.95%</td><td>3</td></tr>
+<tr><td>Error: no direction variable</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: fill value</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: marked U</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: one mark for several passes</td><td>4</td><td>0.25%</td><td>2</td></tr>
+<tr><td>Error: several marks</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Warning: several marks</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Warning: mark against the order</td><td>84</td><td>5.15%</td><td>2</td></tr>
+<tr><td>Warning: upcast with no A or D</td><td>13</td><td>0.80%</td><td>1</td></tr>
 </tbody>
 </table>
 </div>
@@ -2623,11 +2864,11 @@ in that order. See
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Platform</th><th>Profiles</th><th>Up</th><th>Mixed</th><th>Stored order</th><th>Repeated pressures</th><th>Interleaved</th></tr>
+<tr><th>Platform</th><th>Profiles</th><th>Up</th><th>Mixed</th><th>Stored order</th><th>Repeated pressures</th><th>Interleaved</th><th>Two branches</th><th>Dense</th><th>Warnings</th></tr>
 </thead>
 <tbody>
-<tr><td>SicilyChannel</td><td>36</td><td>0</td><td>3</td><td>0</td><td>0</td><td>3</td></tr>
-<tr><td>OOCS</td><td>100</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>SicilyChannel</td><td>36</td><td>0</td><td>3</td><td>0</td><td>0</td><td>3</td><td>3</td><td>0</td><td>0</td></tr>
+<tr><td>OOCS</td><td>100</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
 </tbody>
 </table>
 </div>
@@ -2915,6 +3156,7 @@ in that order. See
 <p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
 <ul>
 <li>File: <code>report/convert/upcast/nrt_mo_gl.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/nrt_mo_gl.direction_files.tsv</code></li>
 </ul>
 <div class="table-wrapper">
 <table>
@@ -2925,8 +3167,24 @@ in that order. See
 <tr><td>A (ascending)</td><td>26,057</td><td>6.0%</td></tr>
 <tr><td>D (descending)</td><td>342,785</td><td>79.1%</td></tr>
 <tr><td>U (unknown)</td><td>64,462</td><td>14.9%</td></tr>
-<tr><td>None</td><td>2</td><td>&lt;0.1%</td></tr>
+<tr><td>Fill value</td><td>2</td><td>&lt;0.1%</td></tr>
+<tr><td>No variable</td><td>0</td><td>0.0%</td></tr>
 <tr><td>All records</td><td>433,306</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Files</strong></p>
+<p>Source files with and without a direction variable. A record of a file with the variable can still hold the fill value in its cell.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Files</th><th>Count</th></tr>
+</thead>
+<tbody>
+<tr><td>With a direction variable</td><td>187</td></tr>
+<tr><td>Without one</td><td>0</td></tr>
+<tr><td>With a fill cell</td><td>1</td></tr>
+<tr><td>Records with a fill cell</td><td>2</td></tr>
 </tbody>
 </table>
 </div>
@@ -2941,7 +3199,7 @@ in that order. See
 <tr><td>A (ascending)</td><td>26,057</td><td>14,148</td><td>11,900</td><td>9</td><td>0</td><td>14,148</td><td>54.3%</td></tr>
 <tr><td>D (descending)</td><td>342,785</td><td>342,458</td><td>14</td><td>313</td><td>0</td><td>14</td><td>&lt;0.1%</td></tr>
 <tr><td>U (unknown)</td><td>64,462</td><td>52,776</td><td>0</td><td>11,686</td><td>0</td><td></td><td></td></tr>
-<tr><td>None</td><td>2</td><td>2</td><td>0</td><td>0</td><td>0</td><td></td><td></td></tr>
+<tr><td>Fill value</td><td>2</td><td>2</td><td>0</td><td>0</td><td>0</td><td></td><td></td></tr>
 </tbody>
 </table>
 </div>
@@ -3048,13 +3306,36 @@ in that order. See
 <tr><th>Mark</th><th>Profiles</th><th>Share</th></tr>
 </thead>
 <tbody>
-<tr><td>Down</td><td>90,645</td><td>93.41%</td></tr>
+<tr><td>Down</td><td>89,863</td><td>92.61%</td></tr>
 <tr><td>Up</td><td>5,933</td><td>6.11%</td></tr>
-<tr><td>Mixed</td><td>458</td><td>0.47%</td></tr>
+<tr><td>Mixed</td><td>1,240</td><td>1.28%</td></tr>
 <tr><td>Mixed: stored order</td><td>190</td><td>0.20%</td></tr>
 <tr><td>Mixed: repeated pressures</td><td>238</td><td>0.25%</td></tr>
 <tr><td>Mixed: interleaved passes</td><td>314</td><td>0.32%</td></tr>
+<tr><td>Mixed: two branches</td><td>328</td><td>0.34%</td></tr>
+<tr><td>Mixed: dense passes</td><td>685</td><td>0.71%</td></tr>
 <tr><td>All profiles</td><td>97,036</td><td>100.00%</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Passes the direction marks do not describe</strong></p>
+<p>Profiles whose passes a user cannot tell apart from the file (<code>pass_severity</code>, <code>pass_reason</code>). Every mixed profile is an error: one direction mark per record cannot describe two passes, and the reason says how the file marks it (no direction variable, fill value, U, one A or D for several passes, several marks). A down or up profile is a warning when its rows carry several marks, when a down profile is marked A or an up profile D, or when an up profile has no A or D. A profile can have several reasons.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Severity and reason</th><th>Profiles</th><th>Share</th><th>Platforms</th></tr>
+</thead>
+<tbody>
+<tr><td>Errors (mixed)</td><td>1,240</td><td>1.28%</td><td>61</td></tr>
+<tr><td>Warnings</td><td>6,563</td><td>6.76%</td><td>25</td></tr>
+<tr><td>Error: no direction variable</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: fill value</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: marked U</td><td>533</td><td>0.55%</td><td>26</td></tr>
+<tr><td>Error: one mark for several passes</td><td>704</td><td>0.73%</td><td>41</td></tr>
+<tr><td>Error: several marks</td><td>452</td><td>0.47%</td><td>10</td></tr>
+<tr><td>Warning: several marks</td><td>277</td><td>0.29%</td><td>9</td></tr>
+<tr><td>Warning: mark against the order</td><td>6,296</td><td>6.49%</td><td>18</td></tr>
+<tr><td>Warning: upcast with no A or D</td><td>1</td><td>0.00%</td><td>1</td></tr>
 </tbody>
 </table>
 </div>
@@ -3063,19 +3344,19 @@ in that order. See
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Platform</th><th>Profiles</th><th>Up</th><th>Mixed</th><th>Stored order</th><th>Repeated pressures</th><th>Interleaved</th></tr>
+<tr><th>Platform</th><th>Profiles</th><th>Up</th><th>Mixed</th><th>Stored order</th><th>Repeated pressures</th><th>Interleaved</th><th>Two branches</th><th>Dense</th><th>Warnings</th></tr>
 </thead>
 <tbody>
-<tr><td>OCL0179</td><td>366</td><td>0</td><td>111</td><td>107</td><td>108</td><td>49</td></tr>
-<tr><td>FMCY</td><td>2,860</td><td>1,114</td><td>83</td><td>0</td><td>7</td><td>76</td></tr>
-<tr><td>FGTO</td><td>10,816</td><td>2,748</td><td>64</td><td>3</td><td>30</td><td>34</td></tr>
-<tr><td>EGES</td><td>254</td><td>0</td><td>35</td><td>34</td><td>35</td><td>25</td></tr>
-<tr><td>FKJB</td><td>3,496</td><td>885</td><td>28</td><td>0</td><td>0</td><td>28</td></tr>
-<tr><td>FNCM</td><td>10,035</td><td>1,168</td><td>26</td><td>1</td><td>1</td><td>26</td></tr>
-<tr><td>EDSV</td><td>242</td><td>1</td><td>21</td><td>19</td><td>21</td><td>4</td></tr>
-<tr><td>EA7637</td><td>910</td><td>6</td><td>16</td><td>4</td><td>11</td><td>16</td></tr>
-<tr><td>SHIP</td><td>6,203</td><td>0</td><td>13</td><td>0</td><td>0</td><td>13</td></tr>
-<tr><td>EXEC0016</td><td>991</td><td>1</td><td>12</td><td>11</td><td>11</td><td>5</td></tr>
+<tr><td>FNCM</td><td>10,035</td><td>1,168</td><td>189</td><td>1</td><td>1</td><td>26</td><td>36</td><td>132</td><td>2,876</td></tr>
+<tr><td>FGTO</td><td>10,816</td><td>2,748</td><td>145</td><td>3</td><td>30</td><td>34</td><td>19</td><td>81</td><td>30</td></tr>
+<tr><td>FNOY</td><td>385</td><td>0</td><td>114</td><td>0</td><td>0</td><td>0</td><td>1</td><td>113</td><td>11</td></tr>
+<tr><td>OCL0179</td><td>366</td><td>0</td><td>111</td><td>107</td><td>108</td><td>49</td><td>30</td><td>100</td><td>0</td></tr>
+<tr><td>FMCY</td><td>2,860</td><td>1,114</td><td>86</td><td>0</td><td>7</td><td>76</td><td>1</td><td>2</td><td>7</td></tr>
+<tr><td>FZVN</td><td>2,079</td><td>0</td><td>75</td><td>0</td><td>0</td><td>1</td><td>9</td><td>66</td><td>50</td></tr>
+<tr><td>IQSU</td><td>2,150</td><td>0</td><td>57</td><td>5</td><td>0</td><td>2</td><td>20</td><td>31</td><td>8</td></tr>
+<tr><td>FKJB</td><td>3,496</td><td>885</td><td>48</td><td>0</td><td>0</td><td>28</td><td>11</td><td>11</td><td>34</td></tr>
+<tr><td>EXEC0094</td><td>8,702</td><td>0</td><td>44</td><td>0</td><td>0</td><td>9</td><td>35</td><td>0</td><td>0</td></tr>
+<tr><td>DBCK</td><td>154</td><td>0</td><td>35</td><td>0</td><td>1</td><td>1</td><td>0</td><td>35</td><td>119</td></tr>
 </tbody>
 </table>
 </div>
@@ -3403,6 +3684,7 @@ in that order. See
 <p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
 <ul>
 <li>File: <code>report/convert/upcast/cora_mo.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/cora_mo.direction_files.tsv</code></li>
 </ul>
 <div class="table-wrapper">
 <table>
@@ -3413,8 +3695,24 @@ in that order. See
 <tr><td>A (ascending)</td><td>0</td><td>0.0%</td></tr>
 <tr><td>D (descending)</td><td>0</td><td>0.0%</td></tr>
 <tr><td>U (unknown)</td><td>0</td><td>0.0%</td></tr>
-<tr><td>None</td><td>100,158</td><td>100.0%</td></tr>
+<tr><td>Fill value</td><td>0</td><td>0.0%</td></tr>
+<tr><td>No variable</td><td>100,158</td><td>100.0%</td></tr>
 <tr><td>All records</td><td>100,158</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Files</strong></p>
+<p>Source files with and without a direction variable. A record of a file with the variable can still hold the fill value in its cell.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Files</th><th>Count</th></tr>
+</thead>
+<tbody>
+<tr><td>With a direction variable</td><td>0</td></tr>
+<tr><td>Without one</td><td>7,905</td></tr>
+<tr><td>With a fill cell</td><td>0</td></tr>
+<tr><td>Records with a fill cell</td><td>0</td></tr>
 </tbody>
 </table>
 </div>
@@ -3500,13 +3798,36 @@ in that order. See
 <tr><th>Mark</th><th>Profiles</th><th>Share</th></tr>
 </thead>
 <tbody>
-<tr><td>Down</td><td>81,269</td><td>92.69%</td></tr>
+<tr><td>Down</td><td>80,537</td><td>91.85%</td></tr>
 <tr><td>Up</td><td>5,974</td><td>6.81%</td></tr>
-<tr><td>Mixed</td><td>439</td><td>0.50%</td></tr>
+<tr><td>Mixed</td><td>1,171</td><td>1.34%</td></tr>
 <tr><td>Mixed: stored order</td><td>190</td><td>0.22%</td></tr>
 <tr><td>Mixed: repeated pressures</td><td>237</td><td>0.27%</td></tr>
 <tr><td>Mixed: interleaved passes</td><td>295</td><td>0.34%</td></tr>
+<tr><td>Mixed: two branches</td><td>292</td><td>0.33%</td></tr>
+<tr><td>Mixed: dense passes</td><td>672</td><td>0.77%</td></tr>
 <tr><td>All profiles</td><td>87,682</td><td>100.00%</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Passes the direction marks do not describe</strong></p>
+<p>Profiles whose passes a user cannot tell apart from the file (<code>pass_severity</code>, <code>pass_reason</code>). Every mixed profile is an error: one direction mark per record cannot describe two passes, and the reason says how the file marks it (no direction variable, fill value, U, one A or D for several passes, several marks). A down or up profile is a warning when its rows carry several marks, when a down profile is marked A or an up profile D, or when an up profile has no A or D. A profile can have several reasons.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Severity and reason</th><th>Profiles</th><th>Share</th><th>Platforms</th></tr>
+</thead>
+<tbody>
+<tr><td>Errors (mixed)</td><td>1,171</td><td>1.34%</td><td>61</td></tr>
+<tr><td>Warnings</td><td>5,974</td><td>6.81%</td><td>12</td></tr>
+<tr><td>Error: no direction variable</td><td>1,171</td><td>1.34%</td><td>61</td></tr>
+<tr><td>Error: fill value</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: marked U</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: one mark for several passes</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: several marks</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Warning: several marks</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Warning: mark against the order</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Warning: upcast with no A or D</td><td>5,974</td><td>6.81%</td><td>12</td></tr>
 </tbody>
 </table>
 </div>
@@ -3515,19 +3836,19 @@ in that order. See
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Platform</th><th>Profiles</th><th>Up</th><th>Mixed</th><th>Stored order</th><th>Repeated pressures</th><th>Interleaved</th></tr>
+<tr><th>Platform</th><th>Profiles</th><th>Up</th><th>Mixed</th><th>Stored order</th><th>Repeated pressures</th><th>Interleaved</th><th>Two branches</th><th>Dense</th><th>Warnings</th></tr>
 </thead>
 <tbody>
-<tr><td>OCL0179</td><td>366</td><td>0</td><td>111</td><td>107</td><td>108</td><td>49</td></tr>
-<tr><td>FMCY</td><td>2,816</td><td>1,114</td><td>83</td><td>0</td><td>7</td><td>76</td></tr>
-<tr><td>FGTO</td><td>10,319</td><td>2,747</td><td>62</td><td>3</td><td>30</td><td>32</td></tr>
-<tr><td>EGES</td><td>254</td><td>0</td><td>35</td><td>34</td><td>35</td><td>25</td></tr>
-<tr><td>FNCM</td><td>8,498</td><td>1,168</td><td>26</td><td>1</td><td>1</td><td>26</td></tr>
-<tr><td>EDSV</td><td>242</td><td>1</td><td>21</td><td>19</td><td>21</td><td>4</td></tr>
-<tr><td>EA7637</td><td>909</td><td>6</td><td>16</td><td>4</td><td>11</td><td>16</td></tr>
-<tr><td>FKJB</td><td>3,442</td><td>885</td><td>16</td><td>0</td><td>0</td><td>16</td></tr>
-<tr><td>SHIP</td><td>6,203</td><td>0</td><td>13</td><td>0</td><td>0</td><td>13</td></tr>
-<tr><td>EXEC0016</td><td>991</td><td>1</td><td>12</td><td>11</td><td>11</td><td>5</td></tr>
+<tr><td>FNCM</td><td>8,498</td><td>1,168</td><td>163</td><td>1</td><td>1</td><td>26</td><td>36</td><td>106</td><td>1,168</td></tr>
+<tr><td>FGTO</td><td>10,319</td><td>2,747</td><td>127</td><td>3</td><td>30</td><td>32</td><td>18</td><td>66</td><td>2,747</td></tr>
+<tr><td>OCL0179</td><td>366</td><td>0</td><td>111</td><td>107</td><td>108</td><td>49</td><td>30</td><td>100</td><td>0</td></tr>
+<tr><td>FMCY</td><td>2,816</td><td>1,114</td><td>86</td><td>0</td><td>7</td><td>76</td><td>1</td><td>2</td><td>1,114</td></tr>
+<tr><td>FNOY</td><td>417</td><td>0</td><td>82</td><td>0</td><td>0</td><td>0</td><td>1</td><td>81</td><td>0</td></tr>
+<tr><td>TMFK</td><td>303</td><td>0</td><td>76</td><td>0</td><td>0</td><td>0</td><td>0</td><td>76</td><td>0</td></tr>
+<tr><td>FZVN</td><td>2,110</td><td>0</td><td>57</td><td>0</td><td>0</td><td>1</td><td>7</td><td>50</td><td>0</td></tr>
+<tr><td>FNFP</td><td>915</td><td>31</td><td>54</td><td>0</td><td>0</td><td>0</td><td>0</td><td>54</td><td>31</td></tr>
+<tr><td>IQSU</td><td>2,165</td><td>0</td><td>45</td><td>5</td><td>0</td><td>2</td><td>20</td><td>18</td><td>0</td></tr>
+<tr><td>DBCK</td><td>154</td><td>0</td><td>35</td><td>0</td><td>1</td><td>1</td><td>0</td><td>35</td><td>0</td></tr>
 </tbody>
 </table>
 </div>
@@ -3797,17 +4118,17 @@ in that order. See
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Product</th><th>Records</th><th>A</th><th>D</th><th>U</th><th>None</th><th>A stored down</th><th>% of A</th><th>D stored up</th><th>% of D</th></tr>
+<tr><th>Product</th><th>Records</th><th>A</th><th>D</th><th>U</th><th>Fill</th><th>No variable</th><th>A stored down</th><th>% of A</th><th>D stored up</th><th>% of D</th></tr>
 </thead>
 <tbody>
-<tr><td>Arctic Ocean: Near Real Time, regional product (AR)</td><td>358,351</td><td>0</td><td>0</td><td>0</td><td>358,351</td><td>0</td><td></td><td>0</td><td></td></tr>
-<tr><td>Arctic Ocean: Near Real Time, global product (GL)</td><td>753,991</td><td>16,760</td><td>597,641</td><td>138,937</td><td>653</td><td>11,135</td><td>66.4%</td><td>14</td><td>&lt;0.1%</td></tr>
-<tr><td>Arctic Ocean: CORA reanalysis</td><td>502,841</td><td>0</td><td>0</td><td>0</td><td>502,841</td><td>0</td><td></td><td>0</td><td></td></tr>
-<tr><td>Baltic Sea: Near Real Time, regional product (BO)</td><td>113,277</td><td>0</td><td>0</td><td>0</td><td>113,277</td><td>0</td><td></td><td>0</td><td></td></tr>
-<tr><td>Baltic Sea: CORA reanalysis</td><td>234,621</td><td>0</td><td>0</td><td>0</td><td>234,621</td><td>0</td><td></td><td>0</td><td></td></tr>
-<tr><td>Mediterranean Sea: Near Real Time, regional product (MO)</td><td>1,655</td><td>84</td><td>505</td><td>0</td><td>1,066</td><td>84</td><td>100.0%</td><td>0</td><td>0.0%</td></tr>
-<tr><td>Mediterranean Sea: Near Real Time, global product (GL)</td><td>433,306</td><td>26,057</td><td>342,785</td><td>64,462</td><td>2</td><td>14,148</td><td>54.3%</td><td>14</td><td>&lt;0.1%</td></tr>
-<tr><td>Mediterranean Sea: CORA reanalysis</td><td>100,158</td><td>0</td><td>0</td><td>0</td><td>100,158</td><td>0</td><td></td><td>0</td><td></td></tr>
+<tr><td>Arctic Ocean: Near Real Time, regional product (AR)</td><td>358,351</td><td>0</td><td>0</td><td>0</td><td>0</td><td>358,351</td><td>0</td><td></td><td>0</td><td></td></tr>
+<tr><td>Arctic Ocean: Near Real Time, global product (GL)</td><td>753,991</td><td>16,760</td><td>597,641</td><td>138,937</td><td>8</td><td>645</td><td>11,135</td><td>66.4%</td><td>14</td><td>&lt;0.1%</td></tr>
+<tr><td>Arctic Ocean: CORA reanalysis</td><td>502,841</td><td>0</td><td>0</td><td>0</td><td>0</td><td>502,841</td><td>0</td><td></td><td>0</td><td></td></tr>
+<tr><td>Baltic Sea: Near Real Time, regional product (BO)</td><td>113,277</td><td>0</td><td>0</td><td>0</td><td>0</td><td>113,277</td><td>0</td><td></td><td>0</td><td></td></tr>
+<tr><td>Baltic Sea: CORA reanalysis</td><td>234,621</td><td>0</td><td>0</td><td>0</td><td>0</td><td>234,621</td><td>0</td><td></td><td>0</td><td></td></tr>
+<tr><td>Mediterranean Sea: Near Real Time, regional product (MO)</td><td>1,655</td><td>84</td><td>505</td><td>0</td><td>0</td><td>1,066</td><td>84</td><td>100.0%</td><td>0</td><td>0.0%</td></tr>
+<tr><td>Mediterranean Sea: Near Real Time, global product (GL)</td><td>433,306</td><td>26,057</td><td>342,785</td><td>64,462</td><td>2</td><td>0</td><td>14,148</td><td>54.3%</td><td>14</td><td>&lt;0.1%</td></tr>
+<tr><td>Mediterranean Sea: CORA reanalysis</td><td>100,158</td><td>0</td><td>0</td><td>0</td><td>0</td><td>100,158</td><td>0</td><td></td><td>0</td><td></td></tr>
 </tbody>
 </table>
 </div>

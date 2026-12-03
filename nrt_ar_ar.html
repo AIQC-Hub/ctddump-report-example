@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-83a410a5.js";
+            window.path_to_searchindex_js = "searchindex-ba78b18e.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-0cb9b218.js"></script>
@@ -256,6 +256,7 @@
 <p>The direction mark each source record carries in the file (<code>DIRECTION</code>: A ascending, D descending, U unknown), set against the order of its stored pressures: a record is stored going down when its last pressure is deeper than its first, going up when it is shallower, and flat when they are equal. A mark disagrees when an A record is stored going down or a D record going up. ctddump reports the marks but never uses them: which pass of a full cast is kept is decided from the pressures. The counts are over whole source files, before the QC and region filters; a record is one profile of one file, before the merge.</p>
 <ul>
 <li>File: <code>report/convert/upcast/nrt_ar_ar.direction.tsv</code></li>
+<li>File: <code>report/convert/upcast/nrt_ar_ar.direction_files.tsv</code></li>
 </ul>
 <div class="table-wrapper">
 <table>
@@ -266,8 +267,24 @@
 <tr><td>A (ascending)</td><td>0</td><td>0.0%</td></tr>
 <tr><td>D (descending)</td><td>0</td><td>0.0%</td></tr>
 <tr><td>U (unknown)</td><td>0</td><td>0.0%</td></tr>
-<tr><td>None</td><td>358,351</td><td>100.0%</td></tr>
+<tr><td>Fill value</td><td>0</td><td>0.0%</td></tr>
+<tr><td>No variable</td><td>358,351</td><td>100.0%</td></tr>
 <tr><td>All records</td><td>358,351</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Files</strong></p>
+<p>Source files with and without a direction variable. A record of a file with the variable can still hold the fill value in its cell.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Files</th><th>Count</th></tr>
+</thead>
+<tbody>
+<tr><td>With a direction variable</td><td>0</td></tr>
+<tr><td>Without one</td><td>204</td></tr>
+<tr><td>With a fill cell</td><td>0</td></tr>
+<tr><td>Records with a fill cell</td><td>0</td></tr>
 </tbody>
 </table>
 </div>
@@ -351,13 +368,36 @@
 <tr><th>Mark</th><th>Profiles</th><th>Share</th></tr>
 </thead>
 <tbody>
-<tr><td>Down</td><td>313,123</td><td>99.75%</td></tr>
+<tr><td>Down</td><td>311,120</td><td>99.11%</td></tr>
 <tr><td>Up</td><td>0</td><td>0.00%</td></tr>
-<tr><td>Mixed</td><td>776</td><td>0.25%</td></tr>
+<tr><td>Mixed</td><td>2,779</td><td>0.89%</td></tr>
 <tr><td>Mixed: stored order</td><td>0</td><td>0.00%</td></tr>
 <tr><td>Mixed: repeated pressures</td><td>0</td><td>0.00%</td></tr>
 <tr><td>Mixed: interleaved passes</td><td>776</td><td>0.25%</td></tr>
+<tr><td>Mixed: two branches</td><td>1,795</td><td>0.57%</td></tr>
+<tr><td>Mixed: dense passes</td><td>1,537</td><td>0.49%</td></tr>
 <tr><td>All profiles</td><td>313,899</td><td>100.00%</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Passes the direction marks do not describe</strong></p>
+<p>Profiles whose passes a user cannot tell apart from the file (<code>pass_severity</code>, <code>pass_reason</code>). Every mixed profile is an error: one direction mark per record cannot describe two passes, and the reason says how the file marks it (no direction variable, fill value, U, one A or D for several passes, several marks). A down or up profile is a warning when its rows carry several marks, when a down profile is marked A or an up profile D, or when an up profile has no A or D. A profile can have several reasons.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Severity and reason</th><th>Profiles</th><th>Share</th><th>Platforms</th></tr>
+</thead>
+<tbody>
+<tr><td>Errors (mixed)</td><td>2,779</td><td>0.89%</td><td>55</td></tr>
+<tr><td>Warnings</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: no direction variable</td><td>2,779</td><td>0.89%</td><td>55</td></tr>
+<tr><td>Error: fill value</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: marked U</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: one mark for several passes</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Error: several marks</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Warning: several marks</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Warning: mark against the order</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr><td>Warning: upcast with no A or D</td><td>0</td><td>0.00%</td><td>0</td></tr>
 </tbody>
 </table>
 </div>
@@ -366,19 +406,19 @@
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Platform</th><th>Profiles</th><th>Up</th><th>Mixed</th><th>Stored order</th><th>Repeated pressures</th><th>Interleaved</th></tr>
+<tr><th>Platform</th><th>Profiles</th><th>Up</th><th>Mixed</th><th>Stored order</th><th>Repeated pressures</th><th>Interleaved</th><th>Two branches</th><th>Dense</th><th>Warnings</th></tr>
 </thead>
 <tbody>
-<tr><td>LCLJ</td><td>4,012</td><td>0</td><td>361</td><td>0</td><td>0</td><td>361</td></tr>
-<tr><td>3YAR</td><td>1,610</td><td>0</td><td>144</td><td>0</td><td>0</td><td>144</td></tr>
-<tr><td>JWXY</td><td>708</td><td>0</td><td>94</td><td>0</td><td>0</td><td>94</td></tr>
-<tr><td>LADU5</td><td>224</td><td>0</td><td>70</td><td>0</td><td>0</td><td>70</td></tr>
-<tr><td>58C7</td><td>3,787</td><td>0</td><td>53</td><td>0</td><td>0</td><td>53</td></tr>
-<tr><td>LF6055</td><td>16</td><td>0</td><td>7</td><td>0</td><td>0</td><td>7</td></tr>
-<tr><td>58JR</td><td>9,896</td><td>0</td><td>5</td><td>0</td><td>0</td><td>5</td></tr>
-<tr><td>ITP-9</td><td>1,227</td><td>0</td><td>5</td><td>0</td><td>0</td><td>5</td></tr>
-<tr><td>TOP-15</td><td>2,223</td><td>0</td><td>4</td><td>0</td><td>0</td><td>4</td></tr>
-<tr><td>58GT</td><td>15,613</td><td>0</td><td>3</td><td>0</td><td>0</td><td>3</td></tr>
+<tr><td>LCLJ</td><td>4,012</td><td>0</td><td>1,209</td><td>0</td><td>0</td><td>361</td><td>821</td><td>1,014</td><td>0</td></tr>
+<tr><td>3YAR</td><td>1,610</td><td>0</td><td>512</td><td>0</td><td>0</td><td>144</td><td>430</td><td>76</td><td>0</td></tr>
+<tr><td>58HG</td><td>3,253</td><td>0</td><td>248</td><td>0</td><td>0</td><td>2</td><td>0</td><td>246</td><td>0</td></tr>
+<tr><td>58C7</td><td>3,787</td><td>0</td><td>242</td><td>0</td><td>0</td><td>53</td><td>170</td><td>142</td><td>0</td></tr>
+<tr><td>JWXY</td><td>708</td><td>0</td><td>185</td><td>0</td><td>0</td><td>94</td><td>106</td><td>33</td><td>0</td></tr>
+<tr><td>LADU5</td><td>224</td><td>0</td><td>91</td><td>0</td><td>0</td><td>70</td><td>27</td><td>17</td><td>0</td></tr>
+<tr><td>TOP-4</td><td>7,014</td><td>0</td><td>57</td><td>0</td><td>0</td><td>0</td><td>57</td><td>0</td><td>0</td></tr>
+<tr><td>TOP-7</td><td>6,312</td><td>0</td><td>23</td><td>0</td><td>0</td><td>0</td><td>23</td><td>0</td><td>0</td></tr>
+<tr><td>TOP-8</td><td>4,691</td><td>0</td><td>19</td><td>0</td><td>0</td><td>0</td><td>19</td><td>0</td><td>0</td></tr>
+<tr><td>TOP-5</td><td>3,094</td><td>0</td><td>18</td><td>0</td><td>0</td><td>0</td><td>18</td><td>0</td><td>0</td></tr>
 </tbody>
 </table>
 </div>
